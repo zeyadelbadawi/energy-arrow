@@ -2,7 +2,7 @@
 """Encode one generated shot into a scroll-scrubbed scene.
 
 Usage:
-  python3 scripts/encode-scene.py SHOT.mp4 OUT_DIR [--end-frame N] [--reverse] [--focal 0.5] [--draft]
+  python3 scripts/encode-scene.py SHOT.mp4 OUT_DIR [--end-frame N] [--reverse] [--focal 0.5] [--sharpen 0.5] [--draft]
 
 Writes to OUT_DIR (e.g. public/videos/home.section.r1/):
   desktop.mp4   1920x1080 16:9, CRF 26
@@ -152,6 +152,7 @@ def main() -> None:
     ap.add_argument("--fps", type=float, default=24)
     ap.add_argument("--draft", action="store_true", help="960x540 / 432x540, CRF 33")
     ap.add_argument("--id", default=None)
+    ap.add_argument("--sharpen", type=float, default=0.0, help="unsharp amount after scaling, e.g. 0.5")
     args = ap.parse_args()
 
     os.makedirs(args.out, exist_ok=True)
@@ -161,9 +162,10 @@ def main() -> None:
     mw, mh = (432, 540) if args.draft else (864, 1080)
     dcrf, mcrf = (33, 34) if args.draft else (26, 27)
 
-    desktop_vf = f"{pre}scale={dw}:{dh}:force_original_aspect_ratio=increase:flags=lanczos,crop={dw}:{dh}"
+    post = f",unsharp=5:5:{args.sharpen}:5:5:0" if args.sharpen else ""
+    desktop_vf = f"{pre}scale={dw}:{dh}:force_original_aspect_ratio=increase:flags=lanczos,crop={dw}:{dh}{post}"
     mobile_vf = (f"{pre}crop=ih*4/5:ih:(iw-ih*4/5)*{args.focal}:0,"
-                 f"scale={mw}:{mh}:flags=lanczos")
+                 f"scale={mw}:{mh}:flags=lanczos{post}")
 
     desktop = os.path.join(args.out, "desktop.mp4")
     mobile = os.path.join(args.out, "mobile.mp4")

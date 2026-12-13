@@ -2,7 +2,7 @@
  * Home scroll scene: shared constants, manifest types and the inline boot script.
  * Files live in revision folders (never overwritten), see scripts/encode-scene.py.
  */
-export const SCENE_REV = "home-section.r1";
+export const SCENE_REV = "home-section.r2";
 export const SCENE_BASE = `/videos/${SCENE_REV}/`;
 /** Pages that carry the scene: "/" (Arabic) and "/en". */
 export const SCENE_PATH_RE = "^\\/(en\\/?)?$";

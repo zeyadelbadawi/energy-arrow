@@ -1106,16 +1106,17 @@ img {
   justify-self: center;
   inline-size: min(100% - 2 * var(--gutter), 1320px);
   aspect-ratio: 16 / 9;
-  margin-top: -4%;
 }
 .scene-media {
   position: absolute;
   inset: 0;
 }
-.scene-drawing {
+.scene-still img {
+  position: absolute;
+  inset: 0;
   inline-size: 100%;
   block-size: 100%;
-  color: var(--color-ice);
+  object-fit: cover;
 }
 .scene-media video,
 .scene-media canvas,
@@ -1412,16 +1413,27 @@ img {
     padding: 0;
   }
   html[data-motion="on"] .scene-stage::before {
-    /* wash under the copy, so the headline reads on the brightest frame */
+    /* scrim on the copy side, so the headline reads on a bright sunrise frame; it lifts with the copy */
     content: "";
     position: absolute;
     z-index: 1;
-    inset-inline: 0;
-    inset-block-start: 0;
-    block-size: min(70%, 34rem);
-    background: linear-gradient(to bottom, rgb(6 24 39 / 0.94), rgb(6 24 39 / 0.78) 50%, rgb(6 24 39 / 0));
+    inset: 0;
+    background:
+      linear-gradient(to left, rgb(6 24 39 / 0.9), rgb(6 24 39 / 0.72) 34%, rgb(6 24 39 / 0.18) 62%, rgb(6 24 39 / 0)),
+      linear-gradient(to bottom, rgb(6 24 39 / 0.45), rgb(6 24 39 / 0) 40%);
     pointer-events: none;
     opacity: clamp(0, calc(1 - (var(--seq-progress, 0) - 0.08) * 4), 1);
+  }
+  html[data-motion="on"][dir="ltr"] .scene-stage::before {
+    background:
+      linear-gradient(to right, rgb(6 24 39 / 0.9), rgb(6 24 39 / 0.72) 34%, rgb(6 24 39 / 0.18) 62%, rgb(6 24 39 / 0)),
+      linear-gradient(to bottom, rgb(6 24 39 / 0.45), rgb(6 24 39 / 0) 40%);
+  }
+  @media (max-aspect-ratio: 9/10) {
+    html[data-motion="on"] .scene-stage::before,
+    html[data-motion="on"][dir="ltr"] .scene-stage::before {
+      background: linear-gradient(to bottom, rgb(6 24 39 / 0.9), rgb(6 24 39 / 0.7) 45%, rgb(6 24 39 / 0) 75%);
+    }
   }
   html[data-motion="on"] .scene-copy {
     position: absolute;
@@ -1448,7 +1460,7 @@ img {
     isolation: isolate;
     overflow: hidden;
   }
-  html[data-motion="on"] .scene-drawing {
+  html[data-motion="on"] .scene-still {
     display: none;
   }
   html[data-motion="on"] .scene-poster,
@@ -1464,8 +1476,6 @@ img {
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
-    /* the studio black becomes the page navy */
-    mix-blend-mode: lighten;
   }
   .scene-canvas,
   .scene-video {
@@ -1491,33 +1501,10 @@ img {
     translate: -50% -50%;
   }
   html[data-motion="on"] .callout {
-    left: var(--fx);
-    top: var(--fy);
     transition:
       opacity 320ms ease,
       translate 320ms ease,
       visibility 0s;
-  }
-  html[data-motion="on"] .callout[data-fside="c"] {
-    transform: translate(-50%, calc(-100% - 22px));
-  }
-  html[data-motion="on"] .callout[data-fside="l"] {
-    transform: translate(-1.5rem, calc(-100% - 22px));
-  }
-  html[data-motion="on"] .callout[data-fside="r"] {
-    transform: translate(calc(-100% + 1.5rem), calc(-100% - 22px));
-  }
-  html[data-motion="on"] .callout[data-fside="c"]::after {
-    left: 50%;
-    right: auto;
-  }
-  html[data-motion="on"] .callout[data-fside="l"]::after {
-    left: 1.5rem;
-    right: auto;
-  }
-  html[data-motion="on"] .callout[data-fside="r"]::after {
-    left: auto;
-    right: 1.5rem;
   }
   html[data-motion="on"] .callout[data-shown="false"] {
     opacity: 0;
