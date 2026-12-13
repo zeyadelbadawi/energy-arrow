@@ -2,7 +2,7 @@
 """Encode one generated shot into a scroll-scrubbed scene.
 
 Usage:
-  python3 scripts/encode-scene.py SHOT.mp4 OUT_DIR [--reverse] [--focal 0.5] [--draft]
+  python3 scripts/encode-scene.py SHOT.mp4 OUT_DIR [--end-frame N] [--reverse] [--focal 0.5] [--draft]
 
 Writes to OUT_DIR (e.g. public/videos/home.section.r1/):
   desktop.mp4   1920x1080 16:9, CRF 26
@@ -146,6 +146,7 @@ def main() -> None:
     ap.add_argument("shot")
     ap.add_argument("out")
     ap.add_argument("--reverse", action="store_true", help="play the shot backwards")
+    ap.add_argument("--end-frame", type=int, default=None, help="keep source frames 0..N only")
     ap.add_argument("--focal", type=float, default=0.5, help="phone crop centre, 0..1 of width")
     ap.add_argument("--focal-y", type=float, default=0.5)
     ap.add_argument("--fps", type=float, default=24)
@@ -154,7 +155,8 @@ def main() -> None:
     args = ap.parse_args()
 
     os.makedirs(args.out, exist_ok=True)
-    pre = "reverse," if args.reverse else ""
+    pre = f"trim=end_frame={args.end_frame + 1},setpts=PTS-STARTPTS," if args.end_frame is not None else ""
+    pre += "reverse," if args.reverse else ""
     dw, dh = (960, 540) if args.draft else (1920, 1080)
     mw, mh = (432, 540) if args.draft else (864, 1080)
     dcrf, mcrf = (33, 34) if args.draft else (26, 27)

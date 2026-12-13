@@ -168,12 +168,14 @@ export function ScenePlayer({ label }: { label: string }) {
       const p = progress();
       const frames = Math.min(1, Math.max(0, (p - fStart) / (fEnd - fStart)));
       const hold = Math.min(1, Math.max(0, (p - fEnd) / (1 - fEnd)));
-      if (Math.abs(frames - lastP) > 0.0005) {
+      if (Math.abs(frames - lastP) > 0.0005 || Math.abs(hold - lastHold) > 0.0005) {
         lastP = frames;
         section.style.setProperty("--seq-progress", frames.toFixed(4));
         section.toggleAttribute("data-past-copy", frames > 0.3);
+        // marks reveal on one axis: 0..1 over the move, then 1..2 over the hold
+        const t = frames < 1 ? frames : 1 + hold;
         for (const c of callouts) {
-          const on = frames >= Number(c.dataset.reveal ?? 0);
+          const on = t >= Number(c.dataset.reveal ?? 0);
           if ((c.dataset.shown === "true") !== on) {
             c.dataset.shown = String(on);
             c.toggleAttribute("inert", !on);

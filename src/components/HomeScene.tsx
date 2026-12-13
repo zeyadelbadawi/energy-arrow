@@ -17,14 +17,15 @@ import { SCENE_BASE } from "@/lib/scene";
  * x/y place a callout on the drawing (still tier); fx/fy place it on the last frame of the footage,
  * in % of the 16:9 frame. `at` orders them; on the footage they reveal near the end of the move.
  */
-type Callout = { slug: string; path: string; x: number; y: number; fx?: number; fy?: number; side: "l" | "c" | "r"; at: number; label: T; note: T };
+type Side = "l" | "c" | "r";
+type Callout = { slug: string; path: string; x: number; y: number; side: Side; fx: number; fy: number; fside: Side; at: number; label: T; note: T };
 export const callouts: Callout[] = [
-  { slug: "electrical-networks", path: "/services/electrical-networks", x: 24.1, y: 61.5, side: "c", at: 0.14, label: { ar: "شبكات الكهرباء", en: "Electrical networks" }, note: { ar: "كابلات 13.8 و33 ك.ف", en: "13.8 and 33 kV cables" } },
-  { slug: "water-sewerage", path: "/services/water-sewerage", x: 47.5, y: 70, side: "c", at: 0.28, label: { ar: "المياه والصرف الصحي", en: "Water & sewerage" }, note: { ar: "خط مياه وخط صرف انسيابي", en: "Water main and gravity sewer" } },
-  { slug: "roads-asphalt", path: "/services/roads-asphalt", x: 9, y: 47.8, side: "l", at: 0.42, label: { ar: "الطرق والأسفلت", en: "Roads & asphalt" }, note: { ar: "تربة، ردم، أساس، أسفلت", en: "Subgrade, backfill, base, asphalt" } },
-  { slug: "civil-fit-out", path: "/services/civil-fit-out", x: 71, y: 17.8, side: "c", at: 0.6, label: { ar: "الأعمال المدنية والتشطيبات", en: "Civil & fit-out" }, note: { ar: "من الهيكل حتى الواجهة", en: "Structure to façade" } },
-  { slug: "domo", path: "/domo", x: 78.1, y: 41.5, side: "c", at: 0.74, label: { ar: "دومو للأثاث والأخشاب", en: "Domo joinery" }, note: { ar: "أعمال خشبية من مصنعنا", en: "Woodwork from our factory" } },
-  { slug: "industrial", path: "/services/industrial", x: 93.5, y: 27.5, side: "r", at: 0.84, label: { ar: "المقاولات الصناعية", en: "Industrial" }, note: { ar: "منشآت حول التشغيل", en: "Built around operations" } },
+  { slug: "electrical-networks", path: "/services/electrical-networks", x: 24.1, y: 61.5, side: "c", fx: 50.4, fy: 50.4, fside: "c", at: 0.14, label: { ar: "شبكات الكهرباء", en: "Electrical networks" }, note: { ar: "كابلات 13.8 و33 ك.ف", en: "13.8 and 33 kV cables" } },
+  { slug: "water-sewerage", path: "/services/water-sewerage", x: 47.5, y: 70, side: "c", fx: 62.9, fy: 58.8, fside: "c", at: 0.28, label: { ar: "المياه والصرف الصحي", en: "Water & sewerage" }, note: { ar: "خط مياه وخط صرف انسيابي", en: "Water main and gravity sewer" } },
+  { slug: "roads-asphalt", path: "/services/roads-asphalt", x: 9, y: 47.8, side: "l", fx: 26.2, fy: 39.8, fside: "r", at: 0.42, label: { ar: "الطرق والأسفلت", en: "Roads & asphalt" }, note: { ar: "تربة، ردم، أساس، أسفلت", en: "Subgrade, backfill, base, asphalt" } },
+  { slug: "civil-fit-out", path: "/services/civil-fit-out", x: 71, y: 17.8, side: "c", fx: 38.4, fy: 20.5, fside: "r", at: 0.6, label: { ar: "الأعمال المدنية والتشطيبات", en: "Civil & fit-out" }, note: { ar: "من الهيكل حتى الواجهة", en: "Structure to façade" } },
+  { slug: "domo", path: "/domo", x: 78.1, y: 41.5, side: "c", fx: 54.6, fy: 20.8, fside: "l", at: 0.74, label: { ar: "دومو للأثاث والأخشاب", en: "Domo joinery" }, note: { ar: "أعمال خشبية من مصنعنا", en: "Woodwork from our factory" } },
+  { slug: "industrial", path: "/services/industrial", x: 93.5, y: 27.5, side: "r", fx: 70.2, fy: 23.6, fside: "l", at: 0.84, label: { ar: "المقاولات الصناعية", en: "Industrial" }, note: { ar: "منشآت حول التشغيل", en: "Built around operations" } },
 ];
 
 const copy = {
@@ -47,8 +48,11 @@ const copy = {
   loading: { ar: "جارٍ تحميل المقطع", en: "Loading the section" },
 };
 
-/** Reveal point on the footage (0..1 of the camera move). */
-const reveal = (at: number) => (0.6 + at * 0.4).toFixed(3);
+/**
+ * Reveal point on the footage: 0..1 is the camera move, 1..2 the hold on the last frame.
+ * Marks sit on the final framing, so they come in as the camera settles and early in the hold.
+ */
+const reveal = (at: number) => (0.9 + at * 0.4).toFixed(3);
 
 export function HomeScene({ lang }: { lang: Locale }) {
   return (
@@ -84,9 +88,10 @@ export function HomeScene({ lang }: { lang: Locale }) {
               key={c.slug}
               className="callout"
               data-side={c.side}
+              data-fside={c.fside}
               data-at={c.at}
               data-reveal={reveal(c.at)}
-              style={{ "--x": `${c.x}%`, "--y": `${c.y}%`, "--fx": `${c.fx ?? c.x}%`, "--fy": `${c.fy ?? c.y}%` } as React.CSSProperties}
+              style={{ "--x": `${c.x}%`, "--y": `${c.y}%`, "--fx": `${c.fx}%`, "--fy": `${c.fy}%` } as React.CSSProperties}
             >
               <Link href={href(lang, c.path)} dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
                 <span className="callout-label">{c.label[lang]}</span>

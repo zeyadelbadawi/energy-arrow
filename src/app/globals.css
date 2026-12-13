@@ -1498,6 +1498,27 @@ img {
       translate 320ms ease,
       visibility 0s;
   }
+  html[data-motion="on"] .callout[data-fside="c"] {
+    transform: translate(-50%, calc(-100% - 22px));
+  }
+  html[data-motion="on"] .callout[data-fside="l"] {
+    transform: translate(-1.5rem, calc(-100% - 22px));
+  }
+  html[data-motion="on"] .callout[data-fside="r"] {
+    transform: translate(calc(-100% + 1.5rem), calc(-100% - 22px));
+  }
+  html[data-motion="on"] .callout[data-fside="c"]::after {
+    left: 50%;
+    right: auto;
+  }
+  html[data-motion="on"] .callout[data-fside="l"]::after {
+    left: 1.5rem;
+    right: auto;
+  }
+  html[data-motion="on"] .callout[data-fside="r"]::after {
+    left: auto;
+    right: 1.5rem;
+  }
   html[data-motion="on"] .callout[data-shown="false"] {
     opacity: 0;
     translate: 0 8px;
