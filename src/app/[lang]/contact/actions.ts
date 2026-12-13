@@ -11,11 +11,8 @@ const MIN_FILL_MS = 2500;
  * domain must be verified with SPF/DKIM on energy-arrow.com).
  */
 export async function sendEnquiry(_prev: ContactState, form: FormData): Promise<ContactState> {
-  // Honeypot and minimum fill time: quiet success for bots.
+  // Honeypot: quiet success for bots that fill every field.
   if (String(form.get("website") ?? "") !== "") return { status: "ok" };
-  const started = Number(form.get("t") ?? 0);
-  // `t` is set after hydration; without JavaScript it stays 0 and is not checked.
-  if (started > 0 && Date.now() - started < MIN_FILL_MS) return { status: "ok" };
 
   const raw = Object.fromEntries(form);
   // Echo the visitor's input back so a failed attempt never wipes the form.
@@ -28,6 +25,12 @@ export async function sendEnquiry(_prev: ContactState, form: FormData): Promise<
     return { status: "invalid", fields, values };
   }
   const d = parsed.data;
+
+  // Minimum fill time. A person using autofill can be this fast too, so they are never told
+  // "sent" when nothing went out: they get the retry message with our address instead.
+  // `t` is set after hydration; without JavaScript it stays 0 and is not checked.
+  const started = Number(form.get("t") ?? 0);
+  if (started > 0 && Date.now() - started < MIN_FILL_MS) return { status: "error", values };
 
   const key = process.env.RESEND_API_KEY;
   if (!key) {

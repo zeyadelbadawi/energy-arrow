@@ -256,68 +256,47 @@ The first deliverable is a type specimen, testing:
 
 ---
 
-## 7. The scroll scene: "the sectional model"
+## 7. The scroll scene: "the corridor" (as built, revision r2)
 
-**Concept.** A physical sectional model at 1:50 of a Saudi street, cut cleanly, on a dark plinth in a black studio, shot like product photography. It is not a smart-city render.
-- **Materials:** Najdi sand subgrade, gravel, charcoal asphalt, a machined cut face, and a building in oak and basswood (the link to Domo).
-- **Layers, top to bottom:**
-  - asphalt layers;
-  - a street-light pole;
-  - a fitted commercial building with an industrial unit at its edge;
-  - below ground: MV cable ducts, a water main, and a sewer deepest.
-- **Engineering check:** depths and clearances must be signed off by the client's engineer or PrimeGrid.
+The first concept, a 1:50 sectional model in a black studio, was built and then rejected by the owner: it looked artificial and the idea did not land. It was replaced with real-looking footage of people at work.
 
-**Start frame.** Medium-close on the cut face of the duct bank: three ducts, the water main, the sewer pipe, gravel bedding, and the road layers visible above. It is no more than about 4× tighter than the end frame, and is generated from the 4K end frame used as reference.
+**Concept.** A drone shot at sunrise over an infrastructure corridor on the edge of Riyadh. In one frame: a trench with HDPE pipes and precast manholes, the crew, an excavator, a newly paved road with a roller, overhead lines with a distribution kiosk, and the Riyadh skyline in the haze.
 
-**End frame.** The whole model with the plinth edges visible. The calm copy zone is **vertical**: dark deep ground below, black studio above. That composition works identically in Arabic and English, so the footage is never mirrored.
+**Camera.** About 10 s, played as the visitor scrolls: it starts low and close behind a crew member at a manhole, then rises and pulls back until the whole corridor and the city are in view. (The shot was generated as a push-in from the wide keyframe and is played reversed, so the wide end frame is the sharpest frame and the one the visitor rests on.)
 
-**Camera.** A slow pull-back and rise, about 10 s, with no orbit.
+**Overlay.** Four marks on the end frame, revealed as the camera settles and early in the hold:
 
-**Lighting change** (the only change; no objects appear). A cold raking work-light becomes energised. **One** thin steel-blue light travels along the MV cable and up the street-light pole, and the building interior glows warm. This is "the arrow".
-
-**Overlay choreography.** These are targets only; the final percentages are re-keyed from the rendered frames.
-
-| Progress | What appears |
+| Mark | Element in the frame |
 |---|---|
-| Lead | H1 and the offer line |
-| 8–14% | H1 fades out |
-| 14% | Electrical networks |
-| 28% | Water & sewerage |
-| 42% | Roads & asphalt (subgrade / backfill / base course / asphalt) |
-| 60% | Civil & fit-out |
-| 74% | Domo joinery |
-| 84% | Industrial |
+| Water & sewerage | the manholes |
+| Roads & asphalt | the new carriageway |
+| Electrical networks | the distribution kiosk under the lines |
+| Civil & buildings | the city on the horizon |
 
-How the callouts behave:
-- They **accumulate** like a real annotated section; they do not fade away.
-- They are not links and cannot take focus while the camera moves.
-- **In the hold** the frame is static: an SVG line drawing traces the model, the A–A mark draws in, the labels become links, and the CTAs appear.
-- **Handoff:** the model's layer lines run out of the frame as the rules of the next block, and the page turns light ("from underground to daylight").
-- Scene copy and frame labels use physical positions matched to the footage. This is the one exception to the logical-properties rule.
+Domo and Industrial are not in the shot; they are in the divisions list right below it.
+
+How the marks behave:
+- They are links, hidden and inert until their reveal point.
+- Copy and marks use physical positions matched to the footage (the one exception to the logical-properties rule).
+- The headline sits on a scrim on the copy side that lifts as the camera moves.
 
 **Scroll length.**
 - Desktop: lead 10vh, move 170vh, hold 40vh, about 220vh in total.
 - Phone: about 150vh.
 - A level-mark progress rail runs alongside.
 
-**Phone.** A 4:5 crop shows only about 26% of the 16:9 width on a 390 px phone. Two options:
-- **Recommended:** a separate 9:16 portrait shot of the same model, about 60 credits.
-- **Fallback:** compose a centred vertical column in the 16:9 frame.
+**Phone.** Phones get a 4:5 centre crop of the same shot (the crew, the manholes and the excavator stay in frame); the marks are hidden there.
 
-**Still tier.** Reduced motion, Save-Data and 2G get the end-frame poster with every label in its final state, in normal flow, with no splash.
+**Still tier.** Reduced motion, Save-Data and 2G get the end frame as a still image with every mark in place, in normal flow, with no splash.
 
 **Splash** (home only; inner pages are never gated). The logo's bands fill one stratum at a time as bytes arrive, then the bolt cut appears as a blade of light. On exit, the bolt's tip extends downward and lands on the cable light in the start frame.
 - No percentage and no "loading" text.
 - Return visits get a 0.25 s cover.
 - After 8 s with no progress a way out appears. On a slow line the site switches to stills.
 
-**Alternatives considered and rejected:**
-- **(B) A real street descending into a trench:** Arabic signage, number plates and faces mean fake lettering and morphing.
-- **(C) A drone shot of a road at night:** the generic shot every contractor already has.
-
 ### Generation (as built)
 
-All keyframes, the scene shot and its upscale run on the owner's GenStudio service ("Zoz Studio"): qwen-image-2512 for keyframes, ltx-2.5 for the shot, SeedVR2 for upscaling. Higgsfield and Magnific are not used. Every cut is encoded with `scripts/encode-scene.py` into a new revision folder under `public/videos/`.
+All keyframes, the scene shot and the site's generated cover images run on the owner's GenStudio service ("Zoz Studio"): qwen-image-2512 for stills, ltx-2.5 for the shot (1280×704, scaled to 1080p with light sharpening at encode time, as video upscaling is not enabled on the service). Higgsfield and Magnific are not used. Every cut is encoded with `scripts/encode-scene.py` into a new revision folder under `public/videos/`.
 
 ---|---|
 | Nano Banana 2.1 4K keyframe | 3 each |
