@@ -74,9 +74,20 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
 
           {p.gallery.length > 0 && (
             <div className="mt-16 grid gap-4 sm:grid-cols-2">
-              {p.gallery.map((g) => (
-                <Photo key={g.src} src={g.src} alt={g.alt[lang]} ratio="4 / 3" sizes="(min-width: 640px) 33vw, 100vw" />
-              ))}
+              {p.gallery.map((g, i, all) => {
+                // an odd last photo takes the full row, so the grid never ends on a gap
+                const wide = all.length % 2 === 1 && i === all.length - 1;
+                return (
+                  <Photo
+                    key={g.src}
+                    src={g.src}
+                    alt={g.alt[lang]}
+                    ratio={wide ? "21 / 9" : "4 / 3"}
+                    className={wide ? "sm:col-span-2" : undefined}
+                    sizes={wide ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 640px) 33vw, 100vw"}
+                  />
+                );
+              })}
             </div>
           )}
         </div>

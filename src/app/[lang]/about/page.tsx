@@ -155,7 +155,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           <section id="message" aria-labelledby="message-h" className="on-dark -mx-[var(--gutter)] bg-[var(--color-navy)] px-[var(--gutter)] py-16 text-white md:py-20">
             <h2 id="message-h" className="level mb-10">{S.message[lang]}</h2>
             <figure className="grid gap-10 md:grid-cols-[1fr_1.6fr] md:items-end">
-              <Photo src="/images/site/water-trench-pipe.jpg" alt="" ratio="4 / 5" sizes="(min-width: 768px) 30vw, 100vw" />
+              <Photo src="/images/site/hero-about.jpg" alt="" ratio="4 / 5" sizes="(min-width: 768px) 30vw, 100vw" />
               <div>
                 <blockquote className="t-h3 !font-light !leading-[1.6]">
                   <p>

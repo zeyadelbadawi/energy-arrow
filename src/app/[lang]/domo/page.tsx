@@ -61,7 +61,7 @@ export default async function DomoPage({ params }: PageProps<"/[lang]/domo">) {
                 <a href="#work" className="btn btn-outline">{lang === "ar" ? "شاهد أعمال دومو" : "See Domo’s work"}</a>
               </div>
             </div>
-            <Photo src="/images/site/domo-taif-suite.jpg" alt={lang === "ar" ? "جناح في فندق الطائف بأعمال خشبية ونحاسية من دومو" : "Taif Hotel suite with Domo timber and brass joinery"} ratio="4 / 5" priority sizes="(min-width: 768px) 40vw, 100vw" />
+            <Photo src="/images/site/hero-domo-portrait.jpg" alt={lang === "ar" ? "جناح فندقي بتكسية من خشب الجوز ومشربية خشبية" : "Hotel suite with walnut panelling and a timber mashrabiya screen"} ratio="4 / 5" priority sizes="(min-width: 768px) 40vw, 100vw" />
           </div>
         </div>
       </section>

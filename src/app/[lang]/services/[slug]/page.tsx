@@ -74,7 +74,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
       {/* Above the datum: the finished work */}
       <section className="wrap pt-12 md:pt-16" aria-label={lang === "ar" ? "صور من الموقع" : "Site photographs"}>
         <div className="grid gap-4 md:grid-cols-[2fr_1fr]">
-          <Photo src={s.hero} alt={s.gallery[0]?.alt[lang] ?? s.name[lang]} ratio="16 / 9" className="bolt-crop" priority sizes="(min-width: 768px) 66vw, 100vw" />
+          <Photo src={s.hero} alt={s.heroAlt[lang]} ratio="16 / 9" className="bolt-crop" priority sizes="(min-width: 768px) 66vw, 100vw" />
           <div className="hidden gap-4 md:grid">
             {s.gallery.slice(0, 2).map((g) => (
               <Photo key={g.src} src={g.src} alt={g.alt[lang]} ratio="16 / 10" sizes="33vw" />

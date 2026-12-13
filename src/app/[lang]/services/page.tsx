@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/services">
 
 export default async function ServicesPage({ params }: PageProps<"/[lang]/services">) {
   const lang = (await params).lang as Locale;
-  const rows = [...services, { ...domoDivision, hero: "/images/site/domo-taif-suite.jpg", lead: domoDivision.intro }];
+  const rows = [...services, { ...domoDivision, hero: "/images/site/hero-villa-alt.jpg", lead: domoDivision.intro }];
   return (
     <>
       <PageHead lang={lang} crumbs={[{ label: copy.kicker[lang] }]} kicker={copy.kicker[lang]} title={copy.title[lang]} intro={copy.intro[lang]} />

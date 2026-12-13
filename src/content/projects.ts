@@ -21,6 +21,7 @@ export type Project = {
   status: T;
   summary: T;
   scope: T[];
+  /** Generated cover image (illustrative); the real project photos are in `gallery`. */
   hero: string;
   gallery: { src: string; alt: T }[];
 };
@@ -47,8 +48,9 @@ export const projects: Project[] = [
       { ar: "الربط على الشبكات القائمة", en: "Connections to existing networks" },
       { ar: "الردم والدمك وإعادة السطح كما كان", en: "Backfilling, compaction and reinstatement to original condition" },
     ],
-    hero: "/images/site/water-manhole-precast.jpg",
+    hero: "/images/site/hero-zulfi.jpg",
     gallery: [
+      { src: "/images/site/water-manhole-precast.jpg", alt: { ar: "غرفة تفتيش مسبقة الصب في الخندق", en: "Precast manhole set in the trench" } },
       { src: "/images/site/water-trench-pipe.jpg", alt: { ar: "خط أنابيب في الخندق قبل الردم", en: "Pipeline in the trench before backfill" } },
       { src: "/images/site/water-manhole-lift.jpg", alt: { ar: "تركيب حلقة غرفة تفتيش", en: "Placing a manhole ring" } },
       { src: "/images/site/water-trench-geotag.jpg", alt: { ar: "صورة خندق موثقة بالإحداثيات", en: "Trench photo with geo-tag record" } },
@@ -75,8 +77,11 @@ export const projects: Project[] = [
       { ar: "المتطلبات الفنية وتنسيق الخدمات", en: "Technical requirements and services coordination" },
       { ar: "الاختبار والتسليم للجاهزية التشغيلية", en: "Testing and handover for operational readiness" },
     ],
-    hero: "/images/site/ind-food-kitchen.jpg",
-    gallery: [{ src: "/images/site/ind-food-line.jpg", alt: { ar: "منطقة تجهيز بتشطيبات من الستانلس", en: "Preparation area with stainless finishes" } }],
+    hero: "/images/site/hero-sultan.jpg",
+    gallery: [
+      { src: "/images/site/ind-food-kitchen.jpg", alt: { ar: "مطبخ مركزي بعد التجهيز", en: "Central kitchen after fit-out" } },
+      { src: "/images/site/ind-food-line.jpg", alt: { ar: "منطقة تجهيز بتشطيبات من الستانلس", en: "Preparation area with stainless finishes" } },
+    ],
   },
   {
     slug: "nawah-center-dammam",
@@ -100,8 +105,9 @@ export const projects: Project[] = [
       { ar: "تمديدات مكافحة الحريق", en: "Fire-fighting piping" },
       { ar: "الأثاث وطاولات العمل وأحواض النباتات الخشبية", en: "Furniture, work benches and timber planters" },
     ],
-    hero: "/images/site/nawah-lounge.jpg",
+    hero: "/images/site/hero-nawah.jpg",
     gallery: [
+      { src: "/images/site/nawah-lounge.jpg", alt: { ar: "صالة الاستقبال في نموذج مركز نواة", en: "Lounge in the Nawah Center mock-up" } },
       { src: "/images/site/nawah-lab.jpg", alt: { ar: "مساحة عمل بطاولات وإنارة مسارية", en: "Workspace with benches and track lighting" } },
       { src: "/images/site/nawah-corridor.jpg", alt: { ar: "ممر زجاجي بإنارة خطية", en: "Glazed corridor with linear lighting" } },
     ],
@@ -125,8 +131,9 @@ export const projects: Project[] = [
       { ar: "أبواب خشبية", en: "Wooden doors" },
       { ar: "التشطيب الداخلي والتركيب", en: "Interior finishing and installation" },
     ],
-    hero: "/images/site/domo-taif-lounge.jpg",
+    hero: "/images/site/hero-taif.jpg",
     gallery: [
+      { src: "/images/site/domo-taif-lounge.jpg", alt: { ar: "صالة الفندق بعد التأثيث", en: "Hotel lounge after furnishing" } },
       { src: "/images/site/domo-taif-room.jpg", alt: { ar: "غرفة نزلاء بعد التأثيث", en: "Guest room after furnishing" } },
       { src: "/images/site/domo-taif-suite.jpg", alt: { ar: "جناح بفواصل خشبية ونحاسية", en: "Suite with timber and brass screens" } },
       { src: "/images/site/domo-taif-entry.jpg", alt: { ar: "مدخل غرفة بتكسية خشبية", en: "Room entrance with timber panelling" } },
@@ -151,8 +158,9 @@ export const projects: Project[] = [
       { ar: "مكتب ومكتبة خشبية", en: "Study and timber shelving" },
       { ar: "التشطيب الداخلي", en: "Interior finishing" },
     ],
-    hero: "/images/site/domo-villa-dining.jpg",
+    hero: "/images/site/hero-villa.jpg",
     gallery: [
+      { src: "/images/site/domo-villa-dining.jpg", alt: { ar: "غرفة الطعام في الفيلا", en: "Villa dining room" } },
       { src: "/images/site/domo-villa-bedroom.jpg", alt: { ar: "غرفة نوم في الفيلا", en: "Villa bedroom" } },
       { src: "/images/site/domo-villa-study.jpg", alt: { ar: "مكتب بأرفف خشبية", en: "Study with timber shelving" } },
     ],
@@ -176,8 +184,9 @@ export const projects: Project[] = [
       { ar: "الأعمال الخشبية", en: "Woodwork" },
       { ar: "التسليم جاهزًا للتشغيل", en: "Handover ready to operate" },
     ],
-    hero: "/images/site/fitout-bunbastic.jpg",
+    hero: "/images/site/hero-restaurant.jpg",
     gallery: [
+      { src: "/images/site/fitout-bunbastic.jpg", alt: { ar: "واجهة مطعم بنباستك ليلًا", en: "Bunbastic restaurant façade at night" } },
       { src: "/images/site/fitout-sultan-delight.jpg", alt: { ar: "فرع سلطان دي لايت برجر", en: "Sultan Delight Burger branch" } },
       { src: "/images/site/fitout-tndr-corner.jpg", alt: { ar: "فرع تندر", en: "TNDR branch" } },
       { src: "/images/site/fitout-foil-burger.jpg", alt: { ar: "فرع فويل برجر", en: "Foil Burger branch" } },

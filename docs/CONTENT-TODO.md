@@ -16,10 +16,11 @@ Everything below is a placeholder on the live pages until the client sends the r
 - **Years** are placeholders (2024–2026), marked with an asterisk and the note "Placeholder value, to be replaced with confirmed data". Send the start and completion year for each project.
 - **Al Zulfi, Sultan Food, Nawah Center:** scope lines come from the profile. Send the contract value range (if publishable), the duration and a client reference if the client allows it.
 - **Photos:** the profile photos are low resolution (some only 720 px wide). Send the originals where they exist.
+- **Cover images:** the cover (hero) image of each service and project, the Domo page photo and the About photo are generated illustrations (`public/images/site/hero-*.jpg`), not photos of the actual projects. The real project photos are in each gallery. Replace a cover with a real photo whenever a good one is available.
 
 ## About page
 
-- **GM message:** the photo next to it is a site photo standing in for a portrait. Send a portrait of the General Manager (or confirm that none is wanted).
+- **GM message:** the photo next to it is a generated site image standing in for a portrait. Send a portrait of the General Manager (or confirm that none is wanted).
 
 ## Quality & credentials page
 

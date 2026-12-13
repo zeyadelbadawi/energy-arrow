@@ -20,7 +20,9 @@ export type Service = {
   testing: T[];
   /** Case-study slugs. Empty means we say so honestly. */
   projects: string[];
+  /** Generated cover image (illustrative); the real site photos are in `gallery`. */
   hero: string;
+  heroAlt: T;
   gallery: { src: string; alt: T }[];
 };
 
@@ -77,8 +79,10 @@ export const services: Service[] = [
       { ar: "تسجيل نتائج الاختبار وتسليمها مع المخططات النهائية", en: "Test records handed over with as-built drawings" },
     ],
     projects: [],
-    hero: "/images/site/elec-switchgear-crew.jpg",
+    hero: "/images/site/hero-electrical.jpg",
+    heroAlt: { ar: "فنيّان يتفقدان محطة توزيع كهرباء عند الغروب", en: "Two technicians inspecting a distribution substation at sunset" },
     gallery: [
+      { src: "/images/site/elec-switchgear-crew.jpg", alt: { ar: "فريق العمل أمام لوحات الجهد المتوسط", en: "Crew at the medium-voltage switchgear" } },
       { src: "/images/site/elec-rmu-panel.jpg", alt: { ar: "فني يعمل على لوحة توزيع جهد متوسط", en: "Technician working on a medium-voltage ring main unit" } },
       { src: "/images/site/elec-feeder-pillar.jpg", alt: { ar: "تركيب لوحة توزيع في الموقع", en: "Feeder pillar installation on site" } },
       { src: "/images/site/elec-cabinet-wiring.jpg", alt: { ar: "توصيلات داخل خزانة كهربائية", en: "Wiring inside an electrical cabinet" } },
@@ -133,8 +137,10 @@ export const services: Service[] = [
       { ar: "توثيق التقدم بصور ذات إحداثيات جغرافية", en: "Progress documented with geo-tagged photographs" },
     ],
     projects: ["al-zulfi-water-sewerage"],
-    hero: "/images/site/water-trench-pipe.jpg",
+    hero: "/images/site/hero-water.jpg",
+    heroAlt: { ar: "مهندس موقع يراجع المخططات على حافة خندق أنابيب", en: "Site engineer checking drawings at the edge of a pipe trench" },
     gallery: [
+      { src: "/images/site/water-trench-pipe.jpg", alt: { ar: "خط أنابيب في الخندق قبل الردم", en: "Pipeline in the trench before backfill" } },
       { src: "/images/site/water-manhole-precast.jpg", alt: { ar: "غرفة تفتيش مسبقة الصب في الخندق", en: "Precast manhole set in the trench" } },
       { src: "/images/site/water-manhole-lift.jpg", alt: { ar: "رفع حلقة غرفة تفتيش إلى موقعها", en: "Lifting a manhole ring into position" } },
       { src: "/images/site/water-trench-narrow.jpg", alt: { ar: "خندق أنابيب موثق بإحداثيات الموقع", en: "Pipe trench documented with site coordinates" } },
@@ -187,8 +193,10 @@ export const services: Service[] = [
       { ar: "اختبارات خلطة الأسفلت وسماكته", en: "Asphalt mix and thickness tests" },
     ],
     projects: [],
-    hero: "/images/site/roads-paver-fleet.jpg",
+    hero: "/images/site/hero-roads.jpg",
+    heroAlt: { ar: "هرّاسة وعمّال يدمكون طبقة أسفلت جديدة عند الغروب", en: "Roller and crew compacting a fresh asphalt layer at sunset" },
     gallery: [
+      { src: "/images/site/roads-paver-fleet.jpg", alt: { ar: "أسطول الفرد والدمك في الموقع", en: "Paving and compaction fleet on site" } },
       { src: "/images/site/roads-asphalt-rollers.jpg", alt: { ar: "هراسات تدمك طبقة الأسفلت", en: "Rollers compacting the asphalt layer" } },
       { src: "/images/site/roads-base-course.jpg", alt: { ar: "فرش طبقة الأساس قبل الأسفلت", en: "Base course laid before asphalt" } },
       { src: "/images/site/roads-milling.jpg", alt: { ar: "كشط الطبقة القديمة وتحميلها", en: "Milling the old surface into a truck" } },
@@ -224,8 +232,10 @@ export const services: Service[] = [
       { ar: "قائمة ملاحظات واستلام موقّعة مع العميل", en: "Snag list and signed acceptance with the client" },
     ],
     projects: ["restaurant-chains", "nawah-center-dammam"],
-    hero: "/images/site/fitout-sultan-delight.jpg",
+    hero: "/images/site/hero-fitout.jpg",
+    heroAlt: { ar: "صالة مطعم بعد اكتمال أعمال التشطيب", en: "Restaurant dining hall after fit-out" },
     gallery: [
+      { src: "/images/site/fitout-sultan-delight.jpg", alt: { ar: "فرع سلطان دي لايت برجر", en: "Sultan Delight Burger branch" } },
       { src: "/images/site/fitout-bunbastic.jpg", alt: { ar: "واجهة مطعم بنباستك ليلًا", en: "Bunbastic restaurant façade at night" } },
       { src: "/images/site/fitout-kabeer-interior.jpg", alt: { ar: "صالة طعام بعد التجهيز", en: "Dining hall after fit-out" } },
       { src: "/images/site/fitout-tndr-facade.jpg", alt: { ar: "واجهة فرع تندر", en: "TNDR branch façade" } },
@@ -259,8 +269,10 @@ export const services: Service[] = [
       { ar: "اختبار الخدمات والمرافق قبل التشغيل", en: "Utilities and services tested before start-up" },
     ],
     projects: ["sultan-food-facility", "nawah-center-dammam"],
-    hero: "/images/site/ind-food-kitchen.jpg",
+    hero: "/images/site/hero-industrial.jpg",
+    heroAlt: { ar: "صالة إنتاج غذائي بتجهيزات من الستانلس قبل التسليم", en: "Food production hall with stainless fittings before handover" },
     gallery: [
+      { src: "/images/site/ind-food-kitchen.jpg", alt: { ar: "مطبخ مركزي في منشأة غذائية", en: "Central kitchen in a food facility" } },
       { src: "/images/site/ind-food-line.jpg", alt: { ar: "خط تجهيز في منشأة غذائية", en: "Preparation line in a food facility" } },
       { src: "/images/site/nawah-lab.jpg", alt: { ar: "مساحة عمل في نموذج مركز نواة", en: "Workspace in the Nawah Center mock-up" } },
       { src: "/images/site/nawah-corridor.jpg", alt: { ar: "ممر بواجهات زجاجية وإنارة خطية", en: "Glazed corridor with linear lighting" } },
