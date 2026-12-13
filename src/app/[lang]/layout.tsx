@@ -8,6 +8,7 @@ import { company } from "@/content/company";
 import { ui } from "@/content/ui";
 import { dir, isLocale, locales, SITE_URL, type Locale } from "@/lib/i18n";
 import { metadataBase } from "@/lib/seo";
+import { bootScript } from "@/lib/scene";
 
 const readex = Readex_Pro({
   subsets: ["arabic", "latin"],
@@ -75,7 +76,11 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   };
 
   return (
-    <html lang={lang} dir={dir(lang)} className={readex.variable}>
+    // The boot script sets data-motion / data-splash on <html> before paint, hence suppressHydrationWarning.
+    <html lang={lang} dir={dir(lang)} className={readex.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript() }} />
+      </head>
       <body>
         <a href="#main" className="sr-only-focusable fixed start-4 top-3 z-[60] bg-[var(--color-navy)] px-4 py-2 text-white">
           {ui.skipToContent[lang]}

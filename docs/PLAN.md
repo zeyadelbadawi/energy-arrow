@@ -1,6 +1,6 @@
 # Energy Arrow: corporate website plan (v1, reviewed)
 
-**Status:** awaiting owner approval. No code has been written and nothing has been generated.
+**Status:** approved by the owner. Built; see the commit history. Decisions taken after approval: imagery and video come from the owner's own GenStudio ("Zoz Studio") service, not Higgsfield or Magnific; DACTVIA is not mentioned anywhere on the site; no careers page.
 
 **Reviews applied:**
 - [UX/IA](reviews/01-ux-ia.md)
@@ -315,10 +315,11 @@ How the callouts behave:
 - **(B) A real street descending into a trench:** Arabic signage, number plates and faces mean fake lettering and morphing.
 - **(C) A drone shot of a road at night:** the generic shot every contractor already has.
 
-### Generation cost (Higgsfield, quoted by the tool today)
+### Generation (as built)
 
-| Item | Credits |
-|---|---|
+All keyframes, the scene shot and its upscale run on the owner's GenStudio service ("Zoz Studio"): qwen-image-2512 for keyframes, ltx-2.5 for the shot, SeedVR2 for upscaling. Higgsfield and Magnific are not used. Every cut is encoded with `scripts/encode-scene.py` into a new revision folder under `public/videos/`.
+
+---|---|
 | Nano Banana 2.1 4K keyframe | 3 each |
 | Kling 3.0 start+end frame, 4K, 10 s, silent | 60 |
 | Same shot at 15 s | 90 |
@@ -342,7 +343,7 @@ How the callouts behave:
 - Strategy and markets.
 - Governance: board, audit committee, legal advisor, and an org chart in HTML.
 - The PrimeGrid partnership.
-- **Group structure:** how EAC, Domo, PrimeGrid and DACTVIA relate.
+- **Group structure:** how EAC, Domo and PrimeGrid relate.
 - Vision 2030 and Saudization, stated only as far as the profile states them.
 
 **Service pages (×5)**

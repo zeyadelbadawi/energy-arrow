@@ -1385,3 +1385,260 @@ img {
 }
 
 }
+
+/* ───────────────────────── Scroll scene (motion tier) ─────────────────────────
+   html[data-motion="on"] is set by the boot script before first paint, so the layout never jumps.
+   Without it (no JS, reduced motion, Save-Data, 2G, or a failed engine) the still tier above applies. */
+@layer components {
+  .scene-poster,
+  .scene-canvas,
+  .scene-video {
+    display: none;
+  }
+  .callout {
+    left: var(--x);
+    top: var(--y);
+  }
+
+  html[data-motion="on"] .scene {
+    block-size: calc(var(--scene-vh, 312) * 1lvh);
+  }
+  html[data-motion="on"] .scene-stage {
+    position: sticky;
+    top: var(--header-h);
+    display: block;
+    block-size: calc(100lvh - var(--header-h));
+    min-block-size: 0;
+    padding: 0;
+  }
+  html[data-motion="on"] .scene-stage::before {
+    /* wash under the copy, so the headline reads on the brightest frame */
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset-inline: 0;
+    inset-block-start: 0;
+    block-size: min(70%, 34rem);
+    background: linear-gradient(to bottom, rgb(6 24 39 / 0.94), rgb(6 24 39 / 0.78) 50%, rgb(6 24 39 / 0));
+    pointer-events: none;
+    opacity: clamp(0, calc(1 - (var(--seq-progress, 0) - 0.08) * 4), 1);
+  }
+  html[data-motion="on"] .scene-copy {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    opacity: clamp(0, calc(1 - (var(--seq-progress, 0) - 0.08) * 5), 1);
+    translate: 0 calc(clamp(0, (var(--seq-progress, 0) - 0.08) * 5, 1) * -1.5rem);
+  }
+  html[data-motion="on"] .scene[data-past-copy] .scene-copy {
+    visibility: hidden;
+  }
+  html[data-motion="on"] .scene-figure {
+    position: absolute;
+    inset: 0;
+    justify-self: stretch;
+    align-self: stretch;
+    inline-size: auto;
+    aspect-ratio: auto;
+    margin: 0;
+    container-type: size;
+  }
+  html[data-motion="on"] .scene-media {
+    background: var(--color-navy);
+    isolation: isolate;
+    overflow: hidden;
+  }
+  html[data-motion="on"] .scene-drawing {
+    display: none;
+  }
+  html[data-motion="on"] .scene-poster,
+  html[data-motion="on"] .scene-canvas,
+  html[data-motion="on"] .scene-video {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+  .scene-poster img,
+  .scene-canvas,
+  .scene-video {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    /* the studio black becomes the page navy */
+    mix-blend-mode: lighten;
+  }
+  .scene-canvas,
+  .scene-video {
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .scene[data-engine="webcodecs"][data-playing] .scene-canvas,
+  .scene[data-engine="video"][data-playing] .scene-video {
+    opacity: 1;
+  }
+  .scene[data-playing] .scene-poster {
+    visibility: hidden;
+    transition: visibility 0s 320ms;
+  }
+
+  /* frame overlay: the full 16:9 frame as object-fit: cover lays it out, so marks stay on the footage */
+  html[data-motion="on"] .scene-callouts {
+    inset: auto;
+    left: 50%;
+    top: 50%;
+    inline-size: max(100cqw, 100cqh * 16 / 9);
+    block-size: max(100cqh, 100cqw * 9 / 16);
+    translate: -50% -50%;
+  }
+  html[data-motion="on"] .callout {
+    left: var(--fx);
+    top: var(--fy);
+    transition:
+      opacity 320ms ease,
+      translate 320ms ease,
+      visibility 0s;
+  }
+  html[data-motion="on"] .callout[data-shown="false"] {
+    opacity: 0;
+    translate: 0 8px;
+    visibility: hidden;
+    transition:
+      opacity 200ms ease,
+      translate 200ms ease,
+      visibility 0s 200ms;
+  }
+  @media (max-aspect-ratio: 9/10) {
+    /* portrait screens get the 4:5 crop; marks are placed on the 16:9 frame, so they stay off */
+    html[data-motion="on"] .scene-callouts {
+      display: none;
+    }
+  }
+  html[data-motion="on"] .scene-skip {
+    z-index: 3;
+    padding: 0.4rem 0.75rem;
+    background: rgb(6 24 39 / 0.7);
+  }
+
+  /* ── splash gate ── */
+  html[data-splash="hold"],
+  html[data-splash="quick"],
+  html[data-splash="leaving"] {
+    overflow: hidden;
+  }
+  html[data-splash="hold"]::after,
+  html[data-splash="quick"]::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: var(--color-navy);
+  }
+  .splash {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    place-content: center;
+    justify-items: center;
+    gap: 1.75rem;
+    background: var(--color-navy);
+    color: var(--color-ice);
+    transition: opacity 700ms ease;
+  }
+  html[data-splash="hold"] .splash,
+  html[data-splash="quick"] .splash,
+  html[data-splash="leaving"] .splash {
+    display: grid;
+  }
+  html[data-splash="leaving"] .splash {
+    opacity: 0;
+    pointer-events: none;
+  }
+  html[data-splash="quick"] .splash {
+    transition-duration: 400ms;
+  }
+  .splash-mark {
+    position: relative;
+    inline-size: 84px;
+    aspect-ratio: 434 / 536;
+    transition: translate 700ms cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  html[data-splash="leaving"] .splash-mark {
+    translate: 0 -28px;
+  }
+  .splash-mark span {
+    position: absolute;
+    inset: 0;
+    -webkit-mask: url(/brand/mark.svg) center / contain no-repeat;
+    mask: url(/brand/mark.svg) center / contain no-repeat;
+  }
+  .splash-mark-base {
+    background: rgb(132 192 228 / 0.16);
+  }
+  .splash-mark-fill {
+    /* the mark fills like a pour as the bytes arrive */
+    background: var(--color-sky);
+    clip-path: inset(calc((1 - var(--p, 0)) * 100%) 0 0 0);
+    transition: clip-path 260ms linear;
+  }
+  .splash-datum {
+    position: relative;
+    inline-size: 220px;
+    block-size: 1px;
+    background: rgb(168 216 228 / 0.3);
+    overflow: visible;
+  }
+  .splash-datum::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inline-size: 48px;
+    background: linear-gradient(90deg, transparent, var(--color-ice), transparent);
+    animation: datum-sweep 1.4s linear infinite;
+  }
+  .splash-datum::before {
+    content: "±0.00";
+    position: absolute;
+    inset-block-start: 8px;
+    left: 0;
+    direction: ltr;
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    color: rgb(168 216 228 / 0.6);
+  }
+  .splash-level {
+    position: absolute;
+    inset-block-end: 4px;
+    left: calc(var(--p, 0) * 100%);
+    translate: -50% 0;
+    direction: ltr;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--color-sky);
+    white-space: nowrap;
+    transition: left 260ms linear;
+  }
+  .splash-label {
+    font-size: 0.875rem;
+    color: var(--color-ice);
+  }
+  html[data-splash="quick"] .splash-datum,
+  html[data-splash="quick"] .splash-label {
+    visibility: hidden;
+  }
+  .splash-skip[hidden] {
+    display: none;
+  }
+  .splash-skip {
+    color: var(--color-sky);
+    font-size: 0.875rem;
+  }
+  @keyframes datum-sweep {
+    from {
+      left: -48px;
+    }
+    to {
+      left: 100%;
+    }
+  }
+}

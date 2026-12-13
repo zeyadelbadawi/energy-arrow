@@ -4,13 +4,21 @@ import { company } from "@/content/company";
 import { ui } from "@/content/ui";
 import { href, type Locale, type T } from "@/lib/i18n";
 import { DownloadIcon } from "./Icons";
+import { ScenePlayer } from "./scene/ScenePlayer";
+import { Splash } from "./scene/Splash";
+import { SCENE_BASE } from "@/lib/scene";
 
 /**
  * Home scene. The H1, offer line and CTAs are real HTML at first paint.
  * Callouts use physical positions matched to the drawing/footage, so they are
  * placed with left/top percentages and never mirrored.
  */
-export const callouts: { slug: string; path: string; x: number; y: number; side: "l" | "c" | "r"; at: number; label: T; note: T }[] = [
+/**
+ * x/y place a callout on the drawing (still tier); fx/fy place it on the last frame of the footage,
+ * in % of the 16:9 frame. `at` orders them; on the footage they reveal near the end of the move.
+ */
+type Callout = { slug: string; path: string; x: number; y: number; fx?: number; fy?: number; side: "l" | "c" | "r"; at: number; label: T; note: T };
+export const callouts: Callout[] = [
   { slug: "electrical-networks", path: "/services/electrical-networks", x: 24.1, y: 61.5, side: "c", at: 0.14, label: { ar: "شبكات الكهرباء", en: "Electrical networks" }, note: { ar: "كابلات 13.8 و33 ك.ف", en: "13.8 and 33 kV cables" } },
   { slug: "water-sewerage", path: "/services/water-sewerage", x: 47.5, y: 70, side: "c", at: 0.28, label: { ar: "المياه والصرف الصحي", en: "Water & sewerage" }, note: { ar: "خط مياه وخط صرف انسيابي", en: "Water main and gravity sewer" } },
   { slug: "roads-asphalt", path: "/services/roads-asphalt", x: 9, y: 47.8, side: "l", at: 0.42, label: { ar: "الطرق والأسفلت", en: "Roads & asphalt" }, note: { ar: "تربة، ردم، أساس، أسفلت", en: "Subgrade, backfill, base, asphalt" } },
@@ -30,7 +38,17 @@ const copy = {
   },
   skip: { ar: "تخطَّ المقطع", en: "Skip the section" },
   primary: { ar: "تعرّف على خدماتنا", en: "Explore our services" },
+  poster: {
+    ar: "مجسّم مقطعي لموقع عمل: طبقات الطريق، وكابلات الكهرباء، وخط المياه، وخط الصرف الصحي تحت مبنى ومنشأة صناعية",
+    en: "Sectional model of a site: road layers, power cables, a water main and a sewer below a building and an industrial unit",
+  },
+  splash: { ar: "سهم الطاقة للمقاولات العامة", en: "Energy Arrow General Contracting" },
+  splashSkip: { ar: "المتابعة دون انتظار", en: "Continue without waiting" },
+  loading: { ar: "جارٍ تحميل المقطع", en: "Loading the section" },
 };
+
+/** Reveal point on the footage (0..1 of the camera move). */
+const reveal = (at: number) => (0.6 + at * 0.4).toFixed(3);
 
 export function HomeScene({ lang }: { lang: Locale }) {
   return (
@@ -50,12 +68,26 @@ export function HomeScene({ lang }: { lang: Locale }) {
 
         <div className="scene-figure">
           <div className="scene-media" data-scene-media>
-            {/* The rendered footage mounts here when available; the drawing is the still tier. */}
+            {/* Still tier: the drawing. Motion tier: the poster, then the scrubbed footage over it. */}
             <SectionDrawing className="scene-drawing" />
+            <picture className="scene-poster">
+              <source media="(max-aspect-ratio: 9/10)" type="image/avif" srcSet={`${SCENE_BASE}mobile-poster.avif`} />
+              <source media="(max-aspect-ratio: 9/10)" type="image/webp" srcSet={`${SCENE_BASE}mobile-poster.webp`} />
+              <source type="image/avif" srcSet={`${SCENE_BASE}poster.avif`} />
+              <img src={`${SCENE_BASE}poster.webp`} alt={copy.poster[lang]} fetchPriority="high" decoding="async" />
+            </picture>
+            <ScenePlayer label={copy.poster[lang]} />
           </div>
         <ol className="scene-callouts" dir="ltr" aria-label={lang === "ar" ? "الأقسام في المقطع" : "Divisions in the section"}>
           {callouts.map((c) => (
-            <li key={c.slug} className="callout" data-side={c.side} data-at={c.at} style={{ left: `${c.x}%`, top: `${c.y}%` }}>
+            <li
+              key={c.slug}
+              className="callout"
+              data-side={c.side}
+              data-at={c.at}
+              data-reveal={reveal(c.at)}
+              style={{ "--x": `${c.x}%`, "--y": `${c.y}%`, "--fx": `${c.fx ?? c.x}%`, "--fy": `${c.fy ?? c.y}%` } as React.CSSProperties}
+            >
               <Link href={href(lang, c.path)} dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
                 <span className="callout-label">{c.label[lang]}</span>
                 <span className="callout-note">{c.note[lang]}</span>
@@ -67,6 +99,7 @@ export function HomeScene({ lang }: { lang: Locale }) {
 
         <a href="#facts" className="scene-skip">{copy.skip[lang]}</a>
       </div>
+      <Splash label={copy.splash[lang]} skip={copy.splashSkip[lang]} loading={copy.loading[lang]} />
     </section>
   );
 }

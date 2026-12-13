@@ -17,6 +17,8 @@ export function pageMeta({
   image?: string;
 }): Metadata {
   const canonical = href(lang, path);
+  // Default share card per language (rendered with the site font; see public/og/).
+  const img = image ?? `/og/${lang}.png`;
   return {
     title,
     description,
@@ -36,9 +38,9 @@ export function pageMeta({
       description,
       locale: lang === "ar" ? "ar_SA" : "en_US",
       alternateLocale: lang === "ar" ? ["en_US"] : ["ar_SA"],
-      ...(image ? { images: [{ url: image, width: 1200, height: 630 }] } : {}),
+      images: [{ url: img, width: 1200, height: 630, alt: title }],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [img] },
   };
 }
 
