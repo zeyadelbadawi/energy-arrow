@@ -24,6 +24,8 @@ const copy = {
   cities: { ar: "مدن الفروع", en: "Branch cities" },
 };
 
+const chainScope = { ar: "تجهيز، أعمال خشبية، تشطيب داخلي، واجهة", en: "Fit-out, woodwork, interiors, façade" };
+
 export async function generateMetadata({ params }: PageProps<"/[lang]/projects">): Promise<Metadata> {
   const lang = (await params).lang as Locale;
   return pageMeta({ lang, path: "/projects", title: copy.kicker[lang], description: copy.intro[lang] });
@@ -41,7 +43,30 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
 
       <section className="wrap section-tight" aria-labelledby="schedule-h">
         <h2 id="schedule-h" className="level level-line mb-8">{copy.schedule[lang]}</h2>
-        <div className="overflow-x-auto" role="region" aria-label={scrollLabel(copy.schedule[lang], lang)} tabIndex={0}>
+        <ol className="sched-cards sm:hidden" data-anim="stagger">
+          {projects.map((p, i) => (
+            <li key={p.slug} className="sched-card">
+              <span className="sc-n tnum" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
+              <Link href={href(lang, `/projects/${p.slug}`)} className="sc-name">
+                {p.name[lang]}
+                <ArrowIcon />
+              </Link>
+              <dl className="sc-facts">
+                <div><dt>{ui.location[lang]}</dt><dd>{p.location[lang]}</dd></div>
+                <div><dt>{ui.sector[lang]}</dt><dd>{p.sector[lang]}</dd></div>
+                <div><dt>{ui.client[lang]}</dt><dd>{p.client?.[lang] ?? "—"}</dd></div>
+                <div>
+                  <dt>{ui.year[lang]}</dt>
+                  <dd className="tnum">
+                    <bdi dir="ltr">{p.year.value}</bdi>
+                    {p.year.placeholder && <span className="placeholder-flag" title={ui.placeholderNote[lang]}>*</span>}
+                  </dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ol>
+        <div className="max-sm:hidden overflow-x-auto" role="region" aria-label={scrollLabel(copy.schedule[lang], lang)} tabIndex={0}>
           <table className="schedule min-w-[44rem]">
             <thead>
               <tr>
@@ -100,7 +125,18 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
       <section className="bg-[var(--color-wash)]" aria-labelledby="chains-h">
         <div className="wrap section-tight">
           <h2 id="chains-h" className="t-h2 max-w-[24ch]">{copy.chainsH[lang]}</h2>
-          <div className="mt-10 overflow-x-auto" role="region" aria-label={scrollLabel(copy.chainsH[lang], lang)} tabIndex={0}>
+          <ul className="sched-cards mt-10 sm:hidden" data-anim="stagger">
+            {chains.map((c) => (
+              <li key={c.name.en} className="sched-card">
+                <span className="sc-name">{c.name[lang]}</span>
+                <dl className="sc-facts">
+                  <div><dt>{copy.cities[lang]}</dt><dd>{c.cities[lang]}</dd></div>
+                  <div><dt>{ui.scope[lang]}</dt><dd>{chainScope[lang]}</dd></div>
+                </dl>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 max-sm:hidden overflow-x-auto" role="region" aria-label={scrollLabel(copy.chainsH[lang], lang)} tabIndex={0}>
             <table className="schedule min-w-[36rem]">
               <thead>
                 <tr>
@@ -114,7 +150,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
                   <tr key={c.name.en}>
                     <td className="font-medium">{c.name[lang]}</td>
                     <td>{c.cities[lang]}</td>
-                    <td className="text-[var(--color-muted)]">{lang === "ar" ? "تجهيز، أعمال خشبية، تشطيب داخلي، واجهة" : "Fit-out, woodwork, interiors, façade"}</td>
+                    <td className="text-[var(--color-muted)]">{chainScope[lang]}</td>
                   </tr>
                 ))}
               </tbody>

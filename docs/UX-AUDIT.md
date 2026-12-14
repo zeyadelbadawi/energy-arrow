@@ -16,7 +16,7 @@ Performance (phone, 4× CPU, slow 4G): /       LCP 1.86s / CLS 0.001 / INP 152ms
                                       /about  LCP 1.36s / CLS 0.000 / INP 144ms
             thresholds 4.0s / 0.25 / 500ms
 
-Findings (after fixes): Critical 0   High 0 open (5 fixed)   Medium 1 open (3 fixed)   Low 1 open (1 fixed)
+Findings (after fixes): Critical 0   High 0 open (5 fixed)   Medium 1 open (3 fixed)   Low 0 open (2 fixed)
 
 Self-critique pass (sub-agent): Drafted: 12  Kept: 10  Generic: 1  Duplicate: 1
 
@@ -30,7 +30,7 @@ TOP 5 (impact × ease):
   2. F2  Card class collision — fixed; it had turned the /projects and /domo grids unreadable.
   3. F3  Tables reachable by keyboard and named — fixed; the schedule is the page a reviewer reads.
   4. F1  Logo link name — fixed; it was the only serious axe failure on every page.
-  5. F10 Schedule as stacked rows on phone — the remaining friction for a reviewer on a phone.
+  5. F10 Schedule as stacked cards on phone — fixed; the last friction for a reviewer on a phone.
 ═══════════════════════════════════════════════════════════
 ```
 
@@ -46,7 +46,7 @@ TOP 5 (impact × ease):
 | Keyboard | Tab ×12 from the top of `/about` | Logical order, visible focus ring on every stop |
 | Widths | 1920 / 1280 / 1024 / 768 / 375 on home, about, a project, contact | No horizontal overflow anywhere |
 
-Thread verdict, as the persona: each one ended clearly (a PDF, a project page, an alert or a confirmation). The site is worth coming back to. The one change that would make it twice as easy is a phone layout for the project schedule (F10).
+Thread verdict, as the persona: each one ended clearly (a PDF, a project page, an alert or a confirmation). The site is worth coming back to. The one change that would have made it twice as easy, a phone layout for the project schedule (F10), is now in.
 
 ## Findings
 
@@ -87,6 +87,11 @@ Thread verdict, as the persona: each one ended clearly (a PDF, a project page, a
 - Cause: the prev/next nav shared the footer's label «الأقسام».
 - Patch: renamed it to «القسم السابق والتالي» / "Previous and next division".
 
+**F10 — Low — the project schedule scrolled sideways on phone**
+- Observed: at 412px the client and year columns sat off-screen behind a horizontal scroll (the restaurant chains table too).
+- Patch: below 40rem both tables render as stacked cards: number, project name and arrow, then location, sector, client and year as label/value rows. The whole card is the tap target, and keyboard focus outlines the card. The table is unchanged from 40rem up (`src/app/[lang]/projects/page.tsx`, `.sched-*` in `globals.css`).
+- Re-walk: tap on the card body opens the project; no horizontal overflow at 375 and 412; axe 0 violations on `/projects` and `/en/projects`, phone and desktop.
+
 **F11 — Low — breadcrumb tap target on phone was 24px tall**
 - Patch: `.crumbs a { padding-block: .6rem; margin-block: -.6rem }`. The target is now 43px tall and the layout doesn't move.
 
@@ -102,12 +107,6 @@ Thread verdict, as the persona: each one ended clearly (a PDF, a project page, a
   1. Set `RESEND_API_KEY`, `CONTACT_FROM` and `CONTACT_TO` in Vercel → Production.
   2. Verify `energy-arrow.com` as a sending domain in Resend.
   3. Send one real enquiry on the live URL and confirm it reaches info@.
-
-**F10 — Low — the project schedule scrolls sideways on phone**
-- Surface: `/projects` at 412px.
-- Observed: the client and value columns sit off-screen behind a horizontal scroll. It is now focusable and named, but it is still work for a reader on a phone.
-- Location: `src/app/[lang]/projects/page.tsx` (schedule table).
-- Patch: below 40rem, render each row as a stacked `<dl>` card (type, client, location, status) and keep the table from 40rem up.
 
 ## Scenario battery
 
@@ -138,7 +137,7 @@ Thread verdict, as the persona: each one ended clearly (a PDF, a project page, a
 ## Perfection roadmap
 
 - **Quick wins (24–48h):** F9 mail verification.
-- **Structural (1–2 weeks):** F10 stacked schedule rows on phone; replace placeholder project data with the real schedule and fill the certificates page when the documents arrive.
+- **Structural (1–2 weeks):** replace placeholder project data with the real schedule and fill the certificates page when the documents arrive.
 - **Advanced polish (post-launch):** real project photography in place of generated covers where the company has it; field data from Vercel Speed Insights to confirm the lab numbers.
 
 ## Hold this in your hands

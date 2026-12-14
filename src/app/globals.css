@@ -419,6 +419,82 @@ img {
   padding: 1rem 0 1rem 1rem;
 }
 
+/* Phone: the same schedule as stacked cards (below 40rem), so nothing scrolls sideways. */
+.sched-cards {
+  display: grid;
+  gap: 0.75rem;
+}
+.sched-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.85rem;
+  padding: 1.1rem 1.1rem 1.2rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-block-start: 2px solid var(--color-navy);
+}
+.sc-n {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-deep);
+  padding-block-start: 0.2rem;
+}
+.sc-name {
+  grid-column: -2 / -1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-navy);
+  text-decoration: none;
+}
+.sc-name:first-child {
+  grid-column: 1 / -1;
+}
+.sc-name .arrow-i {
+  flex: none;
+  margin-block-start: 0.3rem;
+  color: var(--color-deep);
+}
+/* The whole card is the tap target. */
+a.sc-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+a.sc-name:focus-visible {
+  outline: none;
+}
+.sched-card:has(a.sc-name:focus-visible) {
+  outline: 3px solid var(--color-deep);
+  outline-offset: 2px;
+}
+.sc-facts {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.4rem 1rem;
+  margin-block-start: 0.9rem;
+  padding-block-start: 0.8rem;
+  border-block-start: 1px solid var(--color-rule);
+  font-size: 0.9375rem;
+}
+.sc-facts > div {
+  display: contents;
+}
+.sc-facts dt {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  padding-block-start: 0.1rem;
+}
+.sc-facts dd {
+  margin: 0;
+}
+
 /* ───────────────────────── Photos ───────────────────────── */
 .photo {
   position: relative;
