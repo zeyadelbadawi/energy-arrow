@@ -140,6 +140,13 @@
       "source": "greensock/gsap-skills",
       "sourceType": "github"
     },
+    "gsap-scrolltrigger-storytelling": {
+      "commit": "f83641b8d988b3fb63e20365fd3d47d9cb29dbb7",
+      "computedHash": "717c449bfbbb0a976cd0957563eff9e263f44ec0f8f7cf0a77c3a45a4586d279",
+      "skillPath": "agent-skills/web-design/gsap-scrolltrigger-storytelling/SKILL.md",
+      "source": "mengto/skills",
+      "sourceType": "github"
+    },
     "gsap-timeline": {
       "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
       "computedHash": "622140f48b7aa6bcf2f4d4c050b8fa20effa533688a1650854f5ffc1be169a0b",
@@ -222,6 +229,20 @@
       "computedHash": "b705d5e242192822cdb1aa2efb48f3efc1fe10cdb97f444066c37a5fd629db88",
       "skillPath": "skills/site-architecture/SKILL.md",
       "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "ui-design-review": {
+      "commit": "ac3023830834f9c7c181649f31fbfd48c91837d3",
+      "computedHash": "7e0c92b137cbcca16a15adb6a727b13ded8aa11cacaa8ab021af4becff2f4915",
+      "skillPath": "skills/ui-design-review/SKILL.md",
+      "source": "mastepanoski/claude-skills",
+      "sourceType": "github"
+    },
+    "ux-audit": {
+      "commit": "1260fa7439b36b18dbf16648ccc7fb44783f6c23",
+      "computedHash": "d18def8193c5c9b131bf36970382433a33f40f03773db7546072550929d34e7e",
+      "skillPath": "plugins/dev-tools/skills/ux-audit/SKILL.md",
+      "source": "jezweb/claude-skills",
       "sourceType": "github"
     },
     "ux-heuristics": {
