@@ -14,6 +14,13 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "animation-systems": {
+      "commit": "f83641b8d988b3fb63e20365fd3d47d9cb29dbb7",
+      "computedHash": "161c26e7f0b59caa73b5e4109958742075574f137b060381e9cd393eb93ffe57",
+      "skillPath": "agent-skills/web-design/animation-systems/SKILL.md",
+      "source": "mengto/skills",
+      "sourceType": "github"
+    },
     "animation-vocabulary": {
       "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
       "computedHash": "739710f32d704ecacd7fa639ded7cdc725db290c4e9fcca60b7fc9d6e6cfdc5a",
@@ -175,6 +182,13 @@
       "source": "julianoczkowski/designer-skills",
       "sourceType": "github"
     },
+    "motion-system": {
+      "commit": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+      "computedHash": "e9492fe3b1e056d47b0cfd34c64657a3191b6475234b4ce0ad69bdab322c0637",
+      "skillPath": "design-systems/skills/motion-system/SKILL.md",
+      "source": "owl-listener/designer-skills",
+      "sourceType": "github"
+    },
     "no-ai-design-slop": {
       "commit": "f83641b8d988b3fb63e20365fd3d47d9cb29dbb7",
       "computedHash": "9c83a9f3855b69dab04224cec2bfc821107d3f0d1da2f5584bdfc550807446b3",
@@ -256,6 +270,13 @@
       "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
       "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-view-transitions": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "9fd42b262389ec3bf42be149437823e98263c308323e44cebf33a2fe28c4eeb4",
+      "skillPath": "skills/react-view-transitions/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github"
     },

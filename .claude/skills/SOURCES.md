@@ -34,5 +34,8 @@ Licence: "repo" = no licence field in SKILL.md; check the source repo before red
 | no-ai-slop | petergyang/no-ai-slop | 000650b | repo | Writing quality gate |
 | arabic-rtl-best-practices | almubarmij/arabic-ai-skills | 08d3b9d | MIT | RTL. Low install count (~110); read and judged sound, but cross-check against MDN |
 | playwright-best-practices | currents-dev/playwright-best-practices-skill | 0b75b58 | MIT | e2e tests |
+| animation-systems | mengto/skills | f83641b | repo | Motion goals, tokens, choreography per page (added 2026-12-14; `demo/` folder removed) |
+| motion-system | owl-listener/designer-skills | 42241ae | repo | Motion tokens: durations, easing, reduced motion (added 2026-12-14) |
+| vercel-react-view-transitions | vercel-labs/agent-skills | 18e8440 | repo | Page transitions with React `<ViewTransition>` (linked from the Next.js 16 view-transitions guide; added 2026-12-14) |
 
 Rejected during vetting: install-count outliers from `*.surge.sh` sources, mass-forked "superpowers" copies, and a "playwright-stealth" skill (not relevant, suspicious counts). `coreyhaines31/marketingskills@schema-markup` is no longer in that repo, so structured data is covered by `seo-audit`.
