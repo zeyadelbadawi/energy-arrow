@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { Readex_Pro } from "next/font/google";
+import { readex } from "@/lib/fonts";
 import "./globals.css";
-
-const readex = Readex_Pro({ subsets: ["arabic", "latin"], display: "swap", variable: "--font-readex" });
 
 export const metadata: Metadata = {
   title: "الصفحة غير موجودة | Page not found",

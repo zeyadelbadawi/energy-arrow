@@ -32,7 +32,7 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
       <PageHead lang={lang} crumbs={[{ label: copy.kicker[lang] }]} kicker={copy.kicker[lang]} title={copy.title[lang]} intro={copy.intro[lang]} image="/images/site/hero-roads.jpg" />
       <section className="wrap section-tight">
         <ol className="division-index">
-          {rows.map((s, i) => (
+          {rows.map((s) => (
             <li key={s.slug}>
               <Link href={href(lang, s.path)} className="division-row group">
                 <span className="division-glyph"><Glyph kind={s.glyph} className="size-14" /></span>
@@ -44,7 +44,7 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
                   </span>
                 </span>
                 <span className="division-photo">
-                  <Photo src={s.hero} alt="" ratio="16 / 10" sizes="(min-width: 768px) 22rem, 100vw" priority={i < 2} />
+                  <Photo src={s.hero} alt="" ratio="16 / 10" sizes="(min-width: 768px) 22rem, 100vw" />
                 </span>
               </Link>
             </li>

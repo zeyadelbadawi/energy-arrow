@@ -98,7 +98,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <ul className="proj-bento mt-12" data-anim="stagger">
           {featured.map((p, i) => (
             <li key={p.slug} className={i === 0 ? "pb-lead" : undefined}>
-              <Link href={href(lang, `/projects/${p.slug}`)} className="proj-card on-dark">
+              <Link href={href(lang, `/projects/${p.slug}`)} className="home-proj on-dark">
                 <span className="pc-media" data-anim="media">
                   <Image
                     src={p.hero}

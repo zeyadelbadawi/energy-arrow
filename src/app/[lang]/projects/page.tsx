@@ -29,6 +29,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/projects">
   return pageMeta({ lang, path: "/projects", title: copy.kicker[lang], description: copy.intro[lang] });
 }
 
+/** Name for a horizontally scrollable table wrapper, distinct from its section's heading. */
+const scrollLabel = (title: string, lang: Locale) => `${title}${lang === "ar" ? " — جدول قابل للتمرير" : " — scrollable table"}`;
+
 export default async function ProjectsPage({ params }: PageProps<"/[lang]/projects">) {
   const lang = (await params).lang as Locale;
   const divName = (slug: string) => divisions.find((d) => d.slug === slug)?.name[lang] ?? slug;
@@ -38,7 +41,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
 
       <section className="wrap section-tight" aria-labelledby="schedule-h">
         <h2 id="schedule-h" className="level level-line mb-8">{copy.schedule[lang]}</h2>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" role="region" aria-label={scrollLabel(copy.schedule[lang], lang)} tabIndex={0}>
           <table className="schedule min-w-[44rem]">
             <thead>
               <tr>
@@ -74,10 +77,10 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
 
       <section className="wrap section-tight pt-0">
         <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p, i) => (
+          {projects.map((p) => (
             <li key={p.slug}>
               <Link href={href(lang, `/projects/${p.slug}`)} className="proj-card group">
-                <Photo src={p.hero} alt="" ratio="4 / 3" sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw" priority={i < 3} />
+                <Photo src={p.hero} alt="" ratio="4 / 3" sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw" />
                 <span className="mt-5 flex flex-wrap gap-2">
                   {p.divisions.slice(0, 2).map((d) => (
                     <span key={d} className="tag">{divName(d)}</span>
@@ -97,7 +100,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
       <section className="bg-[var(--color-wash)]" aria-labelledby="chains-h">
         <div className="wrap section-tight">
           <h2 id="chains-h" className="t-h2 max-w-[24ch]">{copy.chainsH[lang]}</h2>
-          <div className="mt-10 overflow-x-auto">
+          <div className="mt-10 overflow-x-auto" role="region" aria-label={scrollLabel(copy.chainsH[lang], lang)} tabIndex={0}>
             <table className="schedule min-w-[36rem]">
               <thead>
                 <tr>

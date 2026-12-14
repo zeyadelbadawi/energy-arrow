@@ -552,6 +552,9 @@ img {
 .crumbs a {
   color: var(--color-deep);
   text-decoration: none;
+  /* Larger tap area without moving the line. */
+  padding-block: 0.6rem;
+  margin-block: -0.6rem;
 }
 .crumbs a:hover {
   text-decoration: underline;
@@ -1360,7 +1363,7 @@ img {
 .proj-bento > li {
   display: grid;
 }
-.proj-card {
+.home-proj {
   position: relative;
   isolation: isolate;
   display: flex;
@@ -1373,7 +1376,7 @@ img {
   text-decoration: none;
   background: var(--color-navy);
 }
-.pb-lead .proj-card {
+.pb-lead .home-proj {
   min-block-size: 30rem;
 }
 .pc-media {
@@ -1394,8 +1397,8 @@ img {
   background: linear-gradient(to top, rgb(6 24 39 / 0.94) 0%, rgb(6 24 39 / 0.6) 42%, rgb(6 24 39 / 0.05) 75%);
   transition: opacity 400ms ease;
 }
-.proj-card:hover .pc-media img,
-.proj-card:focus-visible .pc-media img {
+.home-proj:hover .pc-media img,
+.home-proj:focus-visible .pc-media img {
   scale: 1.045;
 }
 .pc-body {
@@ -1444,7 +1447,7 @@ img {
   color: #fff;
   transition: background-color 250ms ease, border-color 250ms ease, transform 250ms ease;
 }
-.proj-card:hover .pc-go {
+.home-proj:hover .pc-go {
   background: var(--color-sky);
   border-color: var(--color-sky);
   color: var(--color-navy);
@@ -1810,7 +1813,11 @@ img {
     opacity: clamp(0, calc(1 - (var(--seq-progress, 0) - 0.08) * 5), 1);
     translate: 0 calc(clamp(0, (var(--seq-progress, 0) - 0.08) * 5, 1) * -1.5rem);
   }
+  /* Faded copy: its links leave the tab order, but the h1 stays in the accessibility tree. */
   html[data-motion="on"] .scene[data-past-copy] .scene-copy {
+    pointer-events: none;
+  }
+  html[data-motion="on"] .scene[data-past-copy] .scene-copy :is(a, button) {
     visibility: hidden;
   }
   html[data-motion="on"] .scene-figure {

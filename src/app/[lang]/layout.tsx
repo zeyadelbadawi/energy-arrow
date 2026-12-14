@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Readex_Pro } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { Header } from "@/components/Header";
@@ -10,14 +9,7 @@ import { dir, isLocale, locales, SITE_URL, type Locale } from "@/lib/i18n";
 import { metadataBase } from "@/lib/seo";
 import { bootScript } from "@/lib/scene";
 import { Motion } from "@/components/Motion";
-
-const readex = Readex_Pro({
-  subsets: ["arabic", "latin"],
-  axes: ["HEXP"],
-  display: "swap",
-  variable: "--font-readex",
-  fallback: ["Alexandria", "Tahoma", "system-ui", "sans-serif"],
-});
+import { readex } from "@/lib/fonts";
 
 export const dynamicParams = false;
 

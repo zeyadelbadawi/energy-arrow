@@ -46,7 +46,7 @@ export function Header({ lang }: { lang: Locale }) {
       className="site-header sticky top-0 z-50"
     >
       <div className="wrap flex h-[var(--header-h)] items-center gap-6">
-        <Link href={href(lang, "/")} className="flex shrink-0 items-center gap-3 no-underline" aria-label={`${company.shortName[lang]}, ${ui.home[lang]}`}>
+        <Link href={href(lang, "/")} className="flex shrink-0 items-center gap-3 no-underline">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/mark.svg" alt="" width={34} height={42} className="h-[42px] w-auto" />
           <span className="leading-tight">
@@ -54,6 +54,7 @@ export function Header({ lang }: { lang: Locale }) {
             <span className="block text-[0.72rem] font-medium tracking-[0.02em] text-[var(--color-muted)]" lang="en">
               Energy Arrow
             </span>
+            <span className="sr-only">{lang === "ar" ? "، " : ", "}{ui.home[lang]}</span>
           </span>
         </Link>
 

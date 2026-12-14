@@ -1,0 +1,107 @@
+[✓] 10:45:54.271 Persona: ministry procurement reviewer, first visit, desktop 1440
+[✓] 10:45:54.710 Landed on / (Arabic, RTL)
+[✓] 10:45:57.527 Clicked "تخطَّ المقطع" (a[href="#facts"]); facts block top now 167px
+[✓] 10:45:57.533 Read CR number in facts: 7042242342
+[✓] 10:45:57.591 Profile PDF link /docs/energy-arrow-company-profile-2026.pdf -> 200 application/pdf
+[✓] 10:45:57.591 Console read after T1: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:45:58.367 Clicked header "خدماتنا" -> /services
+[✓] 10:45:59.313 Opened /services/water-sewerage
+[✓] 10:46:02.669 Opened related project /projects/al-zulfi-water-sewerage
+[✓] 10:46:03.476 Back -> water page; scrollY restored to 0
+[✓] 10:46:03.478 Round trip: elements in view still hidden after Back = 0
+[✓] 10:46:04.983   ... 1.5s later = 0
+[✓] 10:46:05.057 Console read after T2: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:46:05.830 Language switch -> /en/services/water-sewerage, dir=ltr
+[✓] 10:46:06.584 Switched back -> /services/water-sewerage, dir=rtl
+[✓] 10:46:06.584 Console read after T4: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:46:10.045 CTA "اطلب مستندات التأهيل" -> /contact, subject preselected = prequalification
+[✓] 10:46:11.104 Submitted empty -> alert "راجع الحقول المحددة ثم أعد الإرسال.", focus on P
+[✓] 10:46:13.763 Typed real-flavour data (Arabic name with apostrophe/hyphen, em dash, script canary) into 5 fields
+[✓] 10:46:14.744 Primary action Send -> result: "تعذّر إرسال الطلب الآن. راسلنا مباشرة على  info@energy-arrow.com"
+[✓] 10:46:14.751 Script canary rendered as markup: false
+[✓] 10:46:14.751 Console read after T3: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:46:15.285 Keyboard Tab x12 on /about: تخطَّ إلى المحتوى › سهم الطاقة
+Energy  › من نحن › خدماتنا › مشاريعنا › الجودة والتراخيص › دومو › تواصل معنا › English › الملف التعريفي (PD › الرئيسية › نبذة
+[✓] 10:46:21.271 axe on / [desk]: no violations
+[✓] 10:46:21.288 Layout check / [desk] width 1440: overflow=false []
+[✓] 10:46:21.357 Console read after / [desk]: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:46:24.473 axe on /about [desk]: no violations
+[✓] 10:46:24.478 Layout check /about [desk] width 1440: overflow=false []
+[✓] 10:46:24.530 Console read after /about [desk]: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:46:27.324 axe on /services [desk]: no violations
+[✓] 10:46:27.330 Layout check /services [desk] width 1440: overflow=false []
+[✓] 10:46:27.385 Console read after /services [desk]: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:46:30.288 axe on /services/roads-asphalt [desk]: no violations
+[✓] 10:46:30.294 Layout check /services/roads-asphalt [desk] width 1440: overflow=false []
+[✓] 10:46:30.365 Console read after /services/roads-asphalt [desk]: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:46:33.477 axe on /projects [desk]: no violations
+[✓] 10:46:33.484 Layout check /projects [desk] width 1440: overflow=false []
+[✓] 10:46:33.537 Console read after /projects [desk]: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:46:36.299 axe on /projects/al-zulfi-water-sewerage [desk]: no violations
+[✓] 10:46:36.304 Layout check /projects/al-zulfi-water-sewerage [desk] width 1440: overflow=false []
+[✓] 10:46:36.349 Console read after /projects/al-zulfi-water-sewerage [desk]: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:46:39.144 axe on /quality [desk]: no violations
+[✓] 10:46:39.153 Layout check /quality [desk] width 1440: overflow=false []
+[✓] 10:46:39.199 Console read after /quality [desk]: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:46:41.866 axe on /domo [desk]: no violations
+[✓] 10:46:41.870 Layout check /domo [desk] width 1440: overflow=false []
+[✓] 10:46:41.912 Console read after /domo [desk]: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:46:44.522 axe on /contact [desk]: no violations
+[✓] 10:46:44.537 Layout check /contact [desk] width 1440: overflow=false []
+[✓] 10:46:44.598 Console read after /contact [desk]: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:46:47.060 axe on /privacy [desk]: no violations
+[✓] 10:46:47.066 Layout check /privacy [desk] width 1440: overflow=false []
+[✓] 10:46:47.125 Console read after /privacy [desk]: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:46:52.595 axe on /en [desk]: no violations
+[✓] 10:46:52.603 Layout check /en [desk] width 1440: overflow=false []
+[✓] 10:46:52.654 Console read after /en [desk]: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:46:55.762 axe on /en/projects [desk]: no violations
+[✓] 10:46:55.781 Layout check /en/projects [desk] width 1440: overflow=false []
+[✓] 10:46:55.859 Console read after /en/projects [desk]: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:46:55.860 Console read after desktop sweep: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:47:00.651 Layout check /@1920 [desk] width 1920: overflow=false []
+[✓] 10:47:03.351 Layout check /about@1920 [desk] width 1920: overflow=false []
+[✓] 10:47:05.916 Layout check /projects/restaurant-chains@1920 [desk] width 1920: overflow=false []
+[✓] 10:47:08.199 Layout check /contact@1920 [desk] width 1920: overflow=false []
+[✓] 10:47:13.000 Layout check /@1280 [desk] width 1280: overflow=false []
+[✓] 10:47:15.733 Layout check /about@1280 [desk] width 1280: overflow=false []
+[✓] 10:47:18.300 Layout check /projects/restaurant-chains@1280 [desk] width 1280: overflow=false []
+[✓] 10:47:20.632 Layout check /contact@1280 [desk] width 1280: overflow=false []
+[✓] 10:47:24.390 Layout check /@1024 [desk] width 1024: overflow=false []
+[✓] 10:47:27.065 Layout check /about@1024 [desk] width 1024: overflow=false []
+[✓] 10:47:29.499 Layout check /projects/restaurant-chains@1024 [desk] width 1024: overflow=false []
+[✓] 10:47:31.766 Layout check /contact@1024 [desk] width 1024: overflow=false []
+[✓] 10:47:37.465 Layout check /@768 [desk] width 768: overflow=false []
+[✓] 10:47:40.038 Layout check /about@768 [desk] width 768: overflow=false []
+[✓] 10:47:42.414 Layout check /projects/restaurant-chains@768 [desk] width 768: overflow=false []
+[✓] 10:47:44.789 Layout check /contact@768 [desk] width 768: overflow=false []
+[✓] 10:47:49.015 Layout check /@375 [desk] width 375: overflow=false []
+[✓] 10:47:51.901 Layout check /about@375 [desk] width 375: overflow=false []
+[✓] 10:47:54.514 Layout check /projects/restaurant-chains@375 [desk] width 375: overflow=false []
+[✓] 10:47:56.904 Layout check /contact@375 [desk] width 375: overflow=false []
+[✓] 10:47:57.019 Persona switch: same reviewer on a phone (Pixel 7) between meetings
+[✓] 10:47:59.311 Tapped menu button -> dialog open: true, focus inside: true
+[✓] 10:48:00.102 Tapped "مشاريعنا" in menu -> /projects, dialog closed: true
+[✓] 10:48:01.328 Tapped a project card -> /projects/sultan-food-facility
+[✓] 10:48:04.805 Menu reopened then Escape -> dialog visible: false, focus back on toggle: dialog
+[✓] 10:48:07.811 Phone form typed 4 fields; keyboards: phone=tel, email=email
+[✓] 10:48:08.777 Phone Send -> "تعذّر إرسال الطلب الآن. راسلنا مباشرة على  info@energy-arrow.com"
+[✓] 10:48:08.781 Phone tap targets under 24px (outside prose) on /contact: ["الرئيسية:50x24","INPUT:18x18","INPUT:18x18","INPUT:18x18","INPUT:18x18","INPUT:18x18"]
+[✓] 10:48:15.377 axe on / [phone]: no violations
+[✓] 10:48:15.385 Layout check / [phone] width 412: overflow=false []
+[✓] 10:48:15.563 Console read after / [phone]: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:48:18.470 axe on /services/electrical-networks [phone]: no violations
+[✓] 10:48:18.484 Layout check /services/electrical-networks [phone] width 412: overflow=false []
+[✓] 10:48:18.621 Console read after /services/electrical-networks [phone]: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:48:21.822 axe on /projects [phone]: no violations
+[✓] 10:48:21.831 Layout check /projects [phone] width 412: overflow=false []
+[✓] 10:48:21.934 Console read after /projects [phone]: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:48:24.986 axe on /domo [phone]: no violations
+[✓] 10:48:24.992 Layout check /domo [phone] width 412: overflow=false []
+[✓] 10:48:25.119 Console read after /domo [phone]: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:48:28.481 axe on /en/about [phone]: no violations
+[✓] 10:48:28.493 Layout check /en/about [phone] width 412: overflow=false []
+[✓] 10:48:28.600 Console read after /en/about [phone]: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:48:28.600 Console read after phone sweep: 0 errors, 0 warnings, 0 bad responses
+[✓] 10:48:41.181 Perf / phone 4xCPU/slow-4G: LCP 1864ms CLS 0.001 INP 152ms
+[✓] 10:48:52.393 Perf /about phone 4xCPU/slow-4G: LCP 1364ms CLS 0.000 INP 144ms

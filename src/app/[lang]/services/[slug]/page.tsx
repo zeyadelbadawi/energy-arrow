@@ -176,7 +176,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
             )}
           </section>
 
-          <nav className="prevnext" aria-label={lang === "ar" ? "الأقسام" : "Divisions"}>
+          <nav className="prevnext" aria-label={lang === "ar" ? "القسم السابق والتالي" : "Previous and next division"}>
             <Link href={href(lang, prev.path)} rel="prev">
               <span className="t-label">{ui.previousDivision[lang]}</span>
               <span className="block font-medium">{prev.name[lang]}</span>
