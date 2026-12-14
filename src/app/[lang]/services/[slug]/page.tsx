@@ -189,10 +189,13 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         </div>
 
         <aside className="hidden lg:block">
-          <LevelStaff lang={lang} items={staff} />
-          <Link href={href(lang, `/contact?${subject}`)} className="btn btn-primary mt-8 w-full">
-            {L.discuss[lang]}
-          </Link>
+          {/* One sticky block, so the button travels with the side nav instead of scrolling over it. */}
+          <div className="aside-stick">
+            <LevelStaff lang={lang} items={staff} />
+            <Link href={href(lang, `/contact?${subject}`)} className="btn btn-primary mt-8 w-full">
+              {L.discuss[lang]}
+            </Link>
+          </div>
         </aside>
       </div>
 

@@ -9,7 +9,7 @@ import { dir, isLocale, locales, SITE_URL, type Locale } from "@/lib/i18n";
 import { metadataBase } from "@/lib/seo";
 import { bootScript } from "@/lib/scene";
 import { Motion } from "@/components/Motion";
-import { readex } from "@/lib/fonts";
+import { fontVars } from "@/lib/fonts";
 
 export const dynamicParams = false;
 
@@ -70,7 +70,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
 
   return (
     // The boot script sets data-motion / data-splash on <html> before paint, hence suppressHydrationWarning.
-    <html lang={lang} dir={dir(lang)} className={readex.variable} suppressHydrationWarning>
+    <html lang={lang} dir={dir(lang)} className={fontVars} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript() }} />
       </head>

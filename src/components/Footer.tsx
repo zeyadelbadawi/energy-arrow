@@ -50,7 +50,7 @@ export function Footer({ lang }: { lang: Locale }) {
           <div className="tb-cell tb-wide">
             <dt>{ui.legalName[lang]}</dt>
             <dd>
-              <span className="block">{company.legalName.ar}</span>
+              <span className="block" lang="ar">{company.legalName.ar}</span>
               <span className="block text-[var(--color-ice)]" lang="en">{company.legalName.en}</span>
             </dd>
           </div>

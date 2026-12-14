@@ -127,9 +127,9 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         <div className="grid gap-24">
           <section id="overview" aria-labelledby="overview-h">
             <h2 id="overview-h" className="level level-line mb-8">{S.overview[lang]}</h2>
-            <div className="grid gap-12 md:grid-cols-[1.4fr_1fr]">
-              <p className="measure">{c.overview[lang]}</p>
-              <dl className="fact-sheet">
+            <div className="grid gap-10">
+              <p className="t-lead measure">{c.overview[lang]}</p>
+              <dl className="fact-sheet fact-grid">
                 {facts.map((f) => (
                   <div key={f.k.en}>
                     <dt>{f.k[lang]}</dt>

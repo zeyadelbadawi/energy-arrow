@@ -21,6 +21,13 @@ const c = {
   mission: { ar: "تقديم حلول متكاملة في الأثاث والأعمال الخشبية والتشطيبات الداخلية وفق معايير عالية من الجودة والدقة، مع الالتزام باحتياجات العميل ومتطلبات المشروع.", en: "To provide integrated furniture, woodwork and interior finishing to high standards of quality and precision, true to each client’s needs and project requirements." },
 };
 
+/** The three stages named in the intro: Domo designs, makes and installs. */
+const stages: T[] = [
+  { ar: "تصميم", en: "Design" },
+  { ar: "تصنيع", en: "Manufacture" },
+  { ar: "تركيب", en: "Install" },
+];
+
 const lines: { t: T; b: T }[] = [
   { t: { ar: "غرف فندقية", en: "Hotel rooms" }, b: { ar: "أثاث الغرف والأجنحة والتكسيات حسب معايير المشغّل.", en: "Room and suite furniture and panelling to operator standards." } },
   { t: { ar: "غرف منزلية", en: "Residential rooms" }, b: { ar: "غرف نوم ومعيشة تُصنع على مقاس المساحة.", en: "Bedrooms and living rooms made to fit the space." } },
@@ -51,7 +58,7 @@ export default async function DomoPage({ params }: PageProps<"/[lang]/domo">) {
       <section className="on-dark domo-hero">
         <div className="wrap pt-8 pb-16 md:pb-24">
           <Breadcrumbs lang={lang} items={[{ label: c.name[lang] }]} />
-          <div className="mt-12 grid gap-12 md:grid-cols-[1.2fr_1fr] md:items-end">
+          <div className="mt-10 grid gap-12 md:grid-cols-[1.2fr_1fr] md:items-center">
             <div>
               <p className="domo-kicker">{lang === "ar" ? "القسم السادس، مصنعنا الخاص" : "Our sixth division, our own factory"}</p>
               <h1 className="t-display mt-4 max-w-[14ch]">{c.name[lang]}</h1>
@@ -60,16 +67,30 @@ export default async function DomoPage({ params }: PageProps<"/[lang]/domo">) {
                 <Link href={href(lang, "/contact?subject=domo")} className="btn domo-btn">{lang === "ar" ? "اطلب عرض سعر من دومو" : "Request a Domo quotation"}</Link>
                 <a href="#work" className="btn btn-outline">{lang === "ar" ? "شاهد أعمال دومو" : "See Domo’s work"}</a>
               </div>
+              <ol className="domo-stages mt-12" aria-label={lang === "ar" ? "مراحل العمل في دومو" : "How Domo works"}>
+                {stages.map((st, i) => (
+                  <li key={st.en}>
+                    <span className="ds-i tnum" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                    {st[lang]}
+                  </li>
+                ))}
+              </ol>
             </div>
-            <Photo src="/images/site/hero-domo-portrait.jpg" alt={lang === "ar" ? "جناح فندقي بتكسية من خشب الجوز ومشربية خشبية" : "Hotel suite with walnut panelling and a timber mashrabiya screen"} ratio="4 / 5" priority sizes="(min-width: 768px) 40vw, 100vw" />
+            <Photo src="/images/site/hero-domo-portrait.jpg" alt={lang === "ar" ? "جناح فندقي بتكسية من خشب الجوز ومشربية خشبية" : "Hotel suite with walnut panelling and a timber mashrabiya screen"} ratio="1 / 1" priority sizes="(min-width: 768px) 40vw, 100vw" />
           </div>
         </div>
       </section>
 
       <section className="wrap section">
-        <div className="grid gap-12 md:grid-cols-[1fr_1.3fr]">
-          <Glyph kind="joinery" className="size-32 text-[var(--color-domo)]" />
+        <div className="grid gap-12 md:grid-cols-[1fr_1.3fr] md:items-center">
+          <Photo
+            src="/images/site/hero-villa-alt.jpg"
+            alt={lang === "ar" ? "غرفة طعام بتكسية جدران من شرائح الجوز وطاولة وخزائن خشبية" : "Dining room with walnut slat panelling, a timber table and sideboards"}
+            ratio="4 / 5"
+            sizes="(min-width: 768px) 40vw, 100vw"
+          />
           <div>
+            <Glyph kind="joinery" className="mb-6 size-14 text-[var(--color-domo)]" />
             <p className="t-lead">{c.intro[lang]}</p>
             <dl className="mt-10 grid gap-8 sm:grid-cols-2">
               <div>

@@ -50,7 +50,7 @@ export function Header({ lang }: { lang: Locale }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/mark.svg" alt="" width={34} height={42} className="h-[42px] w-auto" />
           <span className="leading-tight">
-            <span className="block text-[1.05rem] font-semibold">{company.shortName.ar}</span>
+            <span className="block text-[1.05rem] font-semibold" lang="ar">{company.shortName.ar}</span>
             <span className="block text-[0.72rem] font-medium tracking-[0.02em] text-[var(--color-muted)]" lang="en">
               Energy Arrow
             </span>

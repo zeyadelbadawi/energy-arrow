@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { readex } from "@/lib/fonts";
+import { fontVars } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ const links = [
 /** Bilingual 404 for any URL that matches no route. */
 export default function GlobalNotFound() {
   return (
-    <html lang="ar" dir="rtl" className={readex.variable}>
+    <html lang="ar" dir="rtl" className={fontVars}>
       <body>
         <main className="wrap grid min-h-svh content-center gap-16 py-20 md:grid-cols-2">
           <section>

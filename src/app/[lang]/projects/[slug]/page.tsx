@@ -89,7 +89,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
           )}
         </div>
 
-        <aside>
+        <aside className="proj-aside">
           <dl className="fact-sheet">
             {facts.map((f) => (
               <div key={f.k}>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/PageHead";
+import { LevelStaff } from "@/components/LevelStaff";
 import { company } from "@/content/company";
 import { formatDate, type Locale, type T } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
@@ -65,11 +66,11 @@ export default async function PrivacyPage({ params }: PageProps<"/[lang]/privacy
   return (
     <>
       <PageHead lang={lang} crumbs={[{ label: c.kicker[lang] }]} title={c.title[lang]} intro={c.intro[lang]} />
-      <div className="wrap py-16">
+      <div className="wrap grid gap-12 py-16 lg:grid-cols-[1fr_15rem] lg:gap-20">
         <div className="measure grid gap-10">
-          {sections.map((s) => (
-            <section key={s.h.en}>
-              <h2 className="t-h3 mb-3">{s.h[lang]}</h2>
+          {sections.map((s, i) => (
+            <section key={s.h.en} id={`p${i + 1}`} aria-labelledby={`p${i + 1}-h`}>
+              <h2 id={`p${i + 1}-h`} className="t-h3 mb-3">{s.h[lang]}</h2>
               <p>{s.b[lang]}</p>
             </section>
           ))}
@@ -78,6 +79,17 @@ export default async function PrivacyPage({ params }: PageProps<"/[lang]/privacy
             {formatDate(company.revision, lang)}
           </p>
         </div>
+        <aside className="hidden lg:block">
+          <div className="aside-stick">
+            <LevelStaff lang={lang} items={sections.map((s, i) => ({ id: `p${i + 1}`, label: s.h[lang] }))} />
+            <div className="honest-note mt-8">
+              <p className="t-small">{lang === "ar" ? "أسئلة عن بياناتك؟" : "Questions about your data?"}</p>
+              <a className="link mt-1 inline-block whitespace-nowrap text-[0.95rem]" href={`mailto:${company.emails.info}`}>
+                <bdi dir="ltr" className="ltr-value">{company.emails.info}</bdi>
+              </a>
+            </div>
+          </div>
+        </aside>
       </div>
     </>
   );

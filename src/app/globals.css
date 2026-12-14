@@ -17,7 +17,8 @@
   --color-domo: #06122a;
   --color-brass: #dcaa46;
 
-  --font-sans: var(--font-readex), "Alexandria", system-ui, sans-serif;
+  --font-sans: var(--font-readex), var(--font-cairo), system-ui, sans-serif;
+  --font-arabic: var(--font-cairo), system-ui, sans-serif;
 
   --breakpoint-xs: 30rem;
 }
@@ -43,7 +44,7 @@ body {
   color: var(--color-navy);
   font-family: var(--font-sans);
   font-size: 1.125rem; /* Arabic body: 18px */
-  line-height: 1.7;
+  line-height: 1.8;
   font-weight: 350;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -56,12 +57,25 @@ body:lang(en) {
   line-height: 1.55;
 }
 
+/* Arabic script in Cairo, Latin in Readex Pro, whichever page it sits on. */
+:lang(ar) {
+  font-family: var(--font-arabic);
+}
+/* Cairo reads thin below 400; Readex keeps its lighter text weights on English pages. */
+body:lang(ar) {
+  font-weight: 400;
+}
+
+:lang(en) {
+  font-family: var(--font-sans);
+}
+
 h1,
 h2,
 h3,
 h4 {
-  font-weight: 560;
-  line-height: 1.2;
+  font-weight: 600;
+  line-height: 1.45;
   text-wrap: balance;
 }
 
@@ -126,21 +140,32 @@ img {
 @layer components {
 /* ───────────────────────── Type scale (major third) ───────────────────────── */
 .t-display {
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  font-weight: 560;
-  line-height: 1.12;
-  font-variation-settings: "HEXP" 30;
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.4;
 }
 :lang(en) .t-display {
-  line-height: 1.04;
+  font-size: clamp(2.25rem, 4.2vw, 3.9rem);
+  font-weight: 560;
+  line-height: 1.06;
   font-variation-settings: "HEXP" 18;
 }
 .t-h2 {
-  font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+  font-size: clamp(1.6rem, 2.6vw, 2.35rem);
+  font-weight: 650;
+  line-height: 1.45;
+}
+:lang(en) .t-h2 {
+  font-size: clamp(1.75rem, 2.9vw, 2.6rem);
   font-weight: 540;
+  line-height: 1.12;
 }
 .t-h3 {
-  font-size: clamp(1.35rem, 1.9vw, 1.6rem);
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  font-weight: 600;
+}
+:lang(en) .t-h3 {
+  font-size: clamp(1.3rem, 1.8vw, 1.55rem);
   font-weight: 520;
 }
 .t-lead {
@@ -148,6 +173,10 @@ img {
   line-height: 1.6;
   font-weight: 330;
   color: var(--color-navy);
+}
+:lang(ar) .t-lead {
+  font-weight: 400;
+  line-height: 1.75;
 }
 .t-small {
   font-size: 0.875rem;
@@ -663,19 +692,6 @@ a.sc-name:focus-visible {
 .page-head .crumbs [aria-current] {
   color: #fff;
 }
-/* Drawing-sheet grid: fine lines every 24px, heavier every 120px, fading out toward the text. */
-.ph-grid {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgb(132 192 228 / 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(132 192 228 / 0.1) 1px, transparent 1px),
-    linear-gradient(rgb(132 192 228 / 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(132 192 228 / 0.045) 1px, transparent 1px);
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-  mask-image: linear-gradient(to bottom, #000, transparent 95%);
-}
 @media (prefers-reduced-motion: no-preference) {
   .page-head [data-anim="title"],
   .page-head [data-anim="item"] {
@@ -690,9 +706,6 @@ a.sc-name:focus-visible {
   .ph-media img {
     animation: ph-settle 1800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-  .ph-grid {
-    animation: ph-fade 1400ms ease both;
-  }
 }
 @keyframes ph-rise {
   from {
@@ -703,11 +716,6 @@ a.sc-name:focus-visible {
 @keyframes ph-settle {
   from {
     scale: 1.1;
-  }
-}
-@keyframes ph-fade {
-  from {
-    opacity: 0;
   }
 }
 .ph-media {
@@ -754,9 +762,28 @@ a.sc-name:focus-visible {
 }
 
 /* ───────────────────────── Level staff ───────────────────────── */
-.staff {
+.staff,
+.aside-stick {
   position: sticky;
   top: calc(var(--header-h) + 2rem);
+}
+.aside-stick .staff {
+  position: static;
+}
+/* Project facts travel with the gallery on desktop; a tall sheet scrolls inside the screen height. */
+@media (min-width: 64rem) {
+  .proj-aside {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    align-self: start;
+    max-height: calc(100svh - var(--header-h) - 3rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    /* room for focus rings inside the scroll box */
+    padding: 4px;
+    margin: -4px;
+  }
 }
 .staff ol {
   border-inline-start: 3px solid var(--color-navy);
@@ -845,9 +872,14 @@ a.sc-name:focus-visible {
   .title-block {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-  .tb-wide {
+  .tb-wide,
+  .tb-mail {
     grid-column: span 2;
   }
+}
+/* The last cell takes two columns, closing its row on phones (2 columns) and desktop (6) alike. */
+.tb-cell:last-child {
+  grid-column: span 2;
 }
 .tb-cell {
   padding: 0.8rem 1rem 1rem;
@@ -938,10 +970,23 @@ a.sc-name:focus-visible {
 }
 
 /* Method: a real sequence on a datum line */
+/* Tablet and up: every step on one datum line, whatever their number. Phone: a list, each step on its own line. */
 .method {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  border-top: 3px solid var(--color-navy);
+  grid-template-columns: minmax(0, 1fr);
+}
+.method > li {
+  border-top: 1px solid var(--color-rule);
+}
+@media (min-width: 48rem) {
+  .method {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    border-top: 3px solid var(--color-navy);
+  }
+  .method > li {
+    border-top: 0;
+  }
 }
 .method > li {
   display: grid;
@@ -1031,6 +1076,18 @@ a.sc-name:focus-visible {
 }
 .fact-sheet dd {
   font-weight: 450;
+}
+/* Facts laid out across the column instead of a tall list beside short text. */
+@media (min-width: 36rem) {
+  .fact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+@media (min-width: 64rem) {
+  .fact-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .fact-sheet .link {
   display: flex;
@@ -1242,6 +1299,25 @@ a.sc-name:focus-visible {
   color: var(--color-brass);
   font-weight: 500;
 }
+.domo-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 30rem;
+  border-block-start: 1px solid rgb(220 170 70 / 0.45);
+}
+.domo-stages li {
+  display: grid;
+  gap: 0.15rem;
+  padding-block-start: 0.9rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #fff;
+}
+.domo-stages .ds-i {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-brass);
+}
 .domo-btn {
   background: var(--color-brass);
   color: var(--color-domo);
@@ -1279,10 +1355,12 @@ a.sc-name:focus-visible {
   padding-top: clamp(2rem, 6vh, 4.5rem);
 }
 .scene-h1 {
-  font-size: clamp(2.1rem, 3.9vw, 3.6rem);
+  font-size: clamp(1.9rem, 3.4vw, 3.1rem);
+  line-height: 1.4;
   max-width: 24ch;
 }
 :lang(en) .scene-h1 {
+  font-size: clamp(2.1rem, 3.9vw, 3.6rem);
   max-width: 22ch;
 }
 .scene-offer {
@@ -1402,11 +1480,22 @@ a.sc-name:focus-visible {
     linear-gradient(var(--color-navy), var(--color-navy)) 0 0 / 100% 3px no-repeat,
     var(--color-paper);
 }
+/* Eight facts: 4 × 2 on desktop, 2 × 4 on tablets, one column on phones, so no row is left half-empty. */
 .facts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   border-top: 2px solid var(--color-navy);
   border-inline-start: 1px solid var(--color-rule);
+}
+@media (min-width: 36rem) {
+  .facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .facts-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .facts-grid > div {
   padding: 1rem 1.1rem 1.2rem;
