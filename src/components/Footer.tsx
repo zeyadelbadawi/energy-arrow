@@ -74,7 +74,7 @@ export function Footer({ lang }: { lang: Locale }) {
               </a>
             </dd>
           </div>
-          <div className="tb-cell">
+          <div className="tb-cell tb-mail">
             <dt>{ui.email[lang]}</dt>
             <dd>
               <a className="footer-link" href={`mailto:${company.emails.info}`}>

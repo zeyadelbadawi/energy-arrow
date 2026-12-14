@@ -26,9 +26,9 @@ export function SaudiMap({ lang }: { lang: Locale }) {
   const names: Record<string, string> = {};
   regions.forEach((r) => r.cities.forEach((c) => (names[keys[c.en]] = c[lang])));
   return (
-    <figure className="relative" dir="ltr">
+    <figure className="relative" dir="ltr" data-anim="map">
       <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="h-auto w-full" role="img" aria-label={lang === "ar" ? "خريطة المملكة العربية السعودية تبين 16 مدينة نفذنا فيها مشاريع" : "Map of Saudi Arabia showing the 16 cities where we have delivered projects"}>
-        <path d={saudiPath} fill="var(--color-wash)" stroke="var(--color-navy)" strokeWidth="1.6" strokeLinejoin="round" />
+        <path data-outline d={saudiPath} fill="var(--color-wash)" stroke="var(--color-navy)" strokeWidth="1.6" strokeLinejoin="round" />
         <g stroke="var(--color-rule)" strokeWidth="0.6">
           {[1, 2, 3, 4, 5].map((i) => (
             <line key={`v${i}`} x1={(MAP_W / 6) * i} y1="0" x2={(MAP_W / 6) * i} y2={MAP_H} strokeDasharray="2 6" />
@@ -37,10 +37,17 @@ export function SaudiMap({ lang }: { lang: Locale }) {
             <line key={`h${i}`} x1="0" y1={(MAP_H / 5) * i} x2={MAP_W} y2={(MAP_H / 5) * i} strokeDasharray="2 6" />
           ))}
         </g>
+        <g stroke="var(--color-steel)" strokeWidth="1" strokeOpacity="0.55" fill="none" aria-hidden="true">
+          {Object.entries(cityXY)
+            .filter(([k]) => k !== "riyadh")
+            .map(([k, [x, y]]) => (
+              <line key={k} data-route x1={cityXY.riyadh[0]} y1={cityXY.riyadh[1]} x2={x} y2={y} />
+            ))}
+        </g>
         {Object.entries(cityXY).map(([k, [x, y]]) => {
           const hq = k === "riyadh";
           return (
-            <g key={k}>
+            <g key={k} data-pin>
               {hq ? (
                 <>
                   <rect x={x - 7} y={y - 7} width="14" height="14" fill="var(--color-deep)" />

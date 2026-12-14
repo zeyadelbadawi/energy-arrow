@@ -9,6 +9,7 @@ import { ui } from "@/content/ui";
 import { dir, isLocale, locales, SITE_URL, type Locale } from "@/lib/i18n";
 import { metadataBase } from "@/lib/seo";
 import { bootScript } from "@/lib/scene";
+import { Motion } from "@/components/Motion";
 
 const readex = Readex_Pro({
   subsets: ["arabic", "latin"],
@@ -89,6 +90,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>
+        <Motion />
         <Footer lang={lang} />
         <script
           type="application/ld+json"

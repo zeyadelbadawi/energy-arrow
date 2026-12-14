@@ -127,14 +127,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <span className="t-h3">{lang === "ar" ? "عشر سلاسل مطاعم، جاهزة للتشغيل في 16 مدينة" : "Ten restaurant chains, ready to operate in 16 cities"}</span>
             <span className="link">{ui.viewProject[lang]} <ArrowIcon /></span>
           </span>
-          <span className="sr-only">{chains.map((c) => c.name[lang]).join(lang === "ar" ? "، " : ", ")}</span>
-          <span className="cb-marquee" aria-hidden="true">
-            {[0, 1].map((k) => (
-              <span key={k} className="cb-track">
-                {chains.map((c) => (
-                  <span key={c.name.en} className="cb-name">{c.name[lang]}</span>
-                ))}
-              </span>
+          <span className="cb-names">
+            {chains.map((c) => (
+              <span key={c.name.en} className="cb-name">{c.name[lang]}</span>
             ))}
           </span>
         </Link>
@@ -147,7 +142,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <h2 id="method-h" className="t-h2 max-w-[22ch]">
             {lang === "ar" ? "مسار واحد منسّق، من الفهم إلى التسليم" : "One coordinated path, from understanding to handover"}
           </h2>
-          <ol className="datum-steps mt-14" data-anim="steps">
+          <div className="ds-wrap mt-14">
+          <span className="ds-rail" aria-hidden="true" />
+          <ol className="datum-steps" data-anim="steps">
             {method.map((m, i) => (
               <li key={m.t.en}>
                 <span className="ds-n tnum">{String(i + 1).padStart(2, "0")}</span>
@@ -156,6 +153,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </li>
             ))}
           </ol>
+          </div>
         </div>
       </section>
 

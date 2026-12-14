@@ -19,7 +19,7 @@ export default defineConfig({
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
-    { name: "phone", use: { ...devices["Pixel 7"] }, testMatch: /scene|a11y/ },
+    { name: "phone", use: { ...devices["Pixel 7"] }, testMatch: /scene|a11y|motion/ },
   ],
   webServer: {
     command: `npx next start -p ${port}`,
