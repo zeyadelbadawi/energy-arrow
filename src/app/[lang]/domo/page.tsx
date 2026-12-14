@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -136,7 +137,9 @@ export default async function DomoPage({ params }: PageProps<"/[lang]/domo">) {
           {work.map((p) => (
             <li key={p.slug}>
               <Link href={href(lang, `/projects/${p.slug}`)} className="proj-card group">
-                <Photo src={p.hero} alt="" ratio="4 / 5" sizes="(min-width: 768px) 30vw, 100vw" />
+                <ViewTransition name={`proj-${p.slug}`} share="morph" default="none">
+                  <Photo src={p.hero} alt="" ratio="4 / 5" sizes="(min-width: 768px) 30vw, 100vw" />
+                </ViewTransition>
                 <span className="t-h3 mt-5 block">{p.name[lang]}</span>
                 <span className="mt-1 block text-[var(--color-muted)]">{p.location[lang]}</span>
                 <span className="link mt-3">{ui.viewProject[lang]} <ArrowIcon /></span>

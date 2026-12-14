@@ -84,6 +84,10 @@ export function ContactForm({ lang }: { lang: Locale }) {
   if (state.status === "ok") {
     return (
       <div ref={okRef} tabIndex={-1} className="form-ok" role="status">
+        <svg className="ok-tick" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" pathLength={1} />
+          <path d="M14 25l7 7 13-15" pathLength={1} />
+        </svg>
         <p className="t-h3">{L.okTitle[lang]}</p>
         <p className="mt-3">{L.okBody[lang]}</p>
         <Link href={href(lang, "/projects")} className="link mt-6">{L.okNext[lang]}</Link>
@@ -184,7 +188,7 @@ export function ContactForm({ lang }: { lang: Locale }) {
       </p>
 
       <div>
-        <button type="submit" className="btn btn-primary min-w-48" disabled={pending} aria-disabled={pending}>
+        <button type="submit" className="btn btn-primary min-w-48" disabled={pending} aria-disabled={pending} aria-busy={pending || undefined}>
           {pending ? L.sending[lang] : L.send[lang]}
         </button>
       </div>

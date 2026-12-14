@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Link from "next/link";
@@ -78,6 +79,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         title={s.name[lang]}
         intro={s.intro[lang]}
         image={s.hero}
+        vt={`svc-${s.slug}`}
       />
 
       {/* Above the datum: the finished work */}
@@ -192,7 +194,9 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
                 {related.map((p) => (
                   <li key={p.slug}>
                     <Link href={href(lang, `/projects/${p.slug}`)} className="proj-card group">
-                      <Photo src={p.hero} alt="" ratio="16 / 10" sizes="(min-width: 640px) 40vw, 100vw" />
+                      <ViewTransition name={`proj-${p.slug}`} share="morph" default="none">
+                  <Photo src={p.hero} alt="" ratio="16 / 10" sizes="(min-width: 640px) 40vw, 100vw" />
+                </ViewTransition>
                       <span className="mt-4 block t-h3">{p.name[lang]}</span>
                       <span className="mt-1 block text-[var(--color-muted)]">{p.location[lang]}</span>
                       <span className="link mt-3">{ui.viewProject[lang]} <ArrowIcon /></span>

@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -109,7 +110,9 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
           {projects.map((p) => (
             <li key={p.slug}>
               <Link href={href(lang, `/projects/${p.slug}`)} className="proj-card group">
-                <Photo src={p.hero} alt="" ratio="4 / 3" sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw" />
+                <ViewTransition name={`proj-${p.slug}`} share="morph" default="none">
+                  <Photo src={p.hero} alt="" ratio="4 / 3" sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw" />
+                </ViewTransition>
                 <span className="mt-5 flex flex-wrap gap-2">
                   {p.divisions.slice(0, 2).map((d) => (
                     <span key={d} className="tag">{divName(d)}</span>

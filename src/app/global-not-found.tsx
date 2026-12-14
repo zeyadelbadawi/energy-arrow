@@ -20,7 +20,7 @@ export default function GlobalNotFound() {
       <body>
         <main className="wrap grid min-h-svh content-center gap-16 py-20 md:grid-cols-2">
           <section>
-            <p className="level mb-6">404</p>
+            <p className="level level-line lost mb-6">404</p>
             <h1 className="t-h2">هذه الصفحة غير موجودة</h1>
             <p className="mt-4 text-[var(--color-muted)]">ربما تغيّر الرابط. اختر وجهتك من هنا:</p>
             <ul className="mt-8 grid gap-3">
@@ -32,7 +32,7 @@ export default function GlobalNotFound() {
             </ul>
           </section>
           <section lang="en" dir="ltr">
-            <p className="level mb-6">404</p>
+            <p className="level level-line lost mb-6">404</p>
             <h2 className="t-h2">This page does not exist</h2>
             <p className="mt-4 text-[var(--color-muted)]">The link may have changed. Choose where to go:</p>
             <ul className="mt-8 grid gap-3">

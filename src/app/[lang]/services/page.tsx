@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHead } from "@/components/PageHead";
@@ -43,7 +44,9 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
                   </span>
                 </span>
                 <span className="division-photo" data-m="wipe">
-                  <Photo src={s.hero} alt="" ratio="16 / 10" sizes="(min-width: 768px) 22rem, 100vw" />
+                  <ViewTransition name={`svc-${s.slug}`} share="morph" default="none">
+                    <Photo src={s.hero} alt="" ratio="16 / 10" sizes="(min-width: 768px) 22rem, 100vw" />
+                  </ViewTransition>
                 </span>
               </Link>
             </li>

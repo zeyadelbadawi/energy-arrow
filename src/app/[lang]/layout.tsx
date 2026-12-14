@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { Header } from "@/components/Header";
@@ -80,7 +81,8 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         </a>
         <Header lang={lang} />
         <main id="main" tabIndex={-1} className="outline-none">
-          {children}
+          {/* Page changes crossfade; shared photos morph (named ViewTransitions); the header stays put. */}
+          <ViewTransition default="page">{children}</ViewTransition>
         </main>
         <Motion />
         <Footer lang={lang} />

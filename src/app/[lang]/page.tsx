@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -102,9 +103,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           {featured.map((p, i) => (
             <li key={p.slug} className={i === 0 ? "trk-lead" : undefined}>
               <Link href={href(lang, `/projects/${p.slug}`)} className="home-proj on-dark">
+                <ViewTransition name={`proj-${p.slug}`} share="morph" default="none">
                 <span className="pc-media">
                   <Image src={p.hero} alt="" fill quality={78} sizes={i === 0 ? "(min-width: 64rem) 46rem, 86vw" : "(min-width: 64rem) 34rem, 86vw"} />
                 </span>
+                </ViewTransition>
                 <span className="pc-body">
                   <span className="pc-sector">
                     <span className="tnum">{String(i + 1).padStart(2, "0")}</span> · {p.sector[lang]}

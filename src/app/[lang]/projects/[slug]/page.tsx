@@ -48,6 +48,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         title={p.name[lang]}
         intro={p.summary[lang]}
         image={p.hero}
+        vt={`proj-${p.slug}`}
       />
 
       <div className="wrap grid gap-14 py-16 lg:grid-cols-[1fr_22rem] lg:gap-20">

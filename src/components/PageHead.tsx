@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { ViewTransition, type ReactNode } from "react";
 import Image from "next/image";
 import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
 import type { Locale } from "@/lib/i18n";
@@ -16,6 +16,7 @@ export function PageHead({
   intro,
   aside,
   image,
+  vt,
   children,
 }: {
   lang: Locale;
@@ -25,14 +26,18 @@ export function PageHead({
   intro?: string;
   aside?: ReactNode;
   image?: string;
+  /** Shared-element name: the card photo that led here grows into this one. */
+  vt?: string;
   children?: ReactNode;
 }) {
   return (
     <div className={`page-head on-dark${image ? " has-media" : ""}`} data-anim="head">
       {image && (
-        <div className="ph-media" aria-hidden="true">
-          <Image src={image} alt="" fill priority sizes="(min-width: 64rem) 60vw, 100vw" quality={80} />
-        </div>
+        <ViewTransition name={vt} share="morph" default="none">
+          <div className="ph-media" aria-hidden="true">
+            <Image src={image} alt="" fill priority sizes="(min-width: 64rem) 60vw, 100vw" quality={80} />
+          </div>
+        </ViewTransition>
       )}
       <div className={`wrap relative flex flex-col pt-8 pb-14 md:pt-10 md:pb-20${image ? " lg:min-h-[min(34rem,72vh)]" : ""}`}>
         <Breadcrumbs lang={lang} items={crumbs} />

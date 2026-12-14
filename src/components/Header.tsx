@@ -21,9 +21,22 @@ export function Header({ lang }: { lang: Locale }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
+  // Steps aside while reading down, comes back on the first scroll up (and near the top).
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      const d = y - last;
+      if (Math.abs(d) < 6) return;
+      // The home scroll scene sits under the header: keep the header while it is on screen.
+      const scene = document.querySelector(".scene");
+      const inScene = !!scene && scene.getBoundingClientRect().bottom > 0;
+      setHidden(d > 0 && y > 320 && !inScene);
+      last = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -42,6 +55,7 @@ export function Header({ lang }: { lang: Locale }) {
     <header
       data-site-header
       data-scrolled={scrolled || undefined}
+      data-hidden={(hidden && !open) || undefined}
       data-home={isHome || undefined}
       className="site-header sticky top-0 z-50"
     >
