@@ -81,7 +81,7 @@ export function HomeScene({ lang }: { lang: Locale }) {
               <source type="image/avif" srcSet={`${SCENE_BASE}poster.avif`} />
               <img src={`${SCENE_BASE}poster.webp`} alt="" fetchPriority="high" decoding="async" />
             </picture>
-            <ScenePlayer label={copy.poster[lang]} />
+            <ScenePlayer />
           </div>
         <ol className="scene-callouts" dir="ltr" aria-label={lang === "ar" ? "الأقسام في المقطع" : "Divisions in the section"}>
           {callouts.map((c) => (

@@ -75,7 +75,7 @@ function startDownload(): BootScene {
   return S;
 }
 
-export function ScenePlayer({ label }: { label: string }) {
+export function ScenePlayer() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -311,7 +311,7 @@ export function ScenePlayer({ label }: { label: string }) {
   return (
     <>
       <canvas ref={canvasRef} className="scene-canvas" aria-hidden="true" />
-      <video ref={videoRef} className="scene-video" aria-hidden="true" muted playsInline tabIndex={-1} title={label} />
+      <video ref={videoRef} className="scene-video" aria-hidden="true" muted playsInline tabIndex={-1} />
     </>
   );
 }
