@@ -1247,15 +1247,17 @@ a.sc-name:focus-visible {
 .sm-steps .method-b {
   grid-column: 2;
 }
-.svc-method[data-live] [data-step],
+/* States change colour, never opacity, so every step keeps readable contrast. */
+.svc-method[data-live] [data-step] > *,
 .svc-method[data-live] [data-step]::before {
-  transition: opacity 320ms var(--ease-precise), background-color 320ms ease, scale 320ms var(--ease-precise);
+  transition: color 320ms var(--ease-precise), background-color 320ms ease, scale 320ms var(--ease-precise);
 }
-.svc-method [data-state="next"] {
-  opacity: 0.38;
+.svc-method [data-state="next"] .method-n,
+.svc-method [data-state="next"] .method-t {
+  color: var(--color-muted);
 }
-.svc-method [data-state="done"] {
-  opacity: 0.75;
+.svc-method [data-state="next"] .method-n {
+  color: #6b7f8e;
 }
 .svc-method [data-state="done"]::before,
 .svc-method [data-state="now"]::before {
@@ -2097,11 +2099,15 @@ a.sc-name:focus-visible {
 .method-band[data-live] [data-step]::before {
   transition: scale 320ms var(--ease-precise), background-color 320ms ease;
 }
-.method-band [data-state="next"] {
-  opacity: 0.36;
+.method-band [data-state="next"] .ds-t {
+  color: rgb(255 255 255 / 0.74);
 }
-.method-band [data-state="done"] {
-  opacity: 0.72;
+.method-band [data-state="next"] .ds-n {
+  color: rgb(132 192 228 / 0.55);
+}
+.method-band[data-live] .ds-t,
+.method-band[data-live] .ds-n {
+  transition: color 320ms var(--ease-precise);
 }
 .method-band [data-state="now"]::before {
   background: #fff;
@@ -3305,4 +3311,8 @@ a.sc-name:focus-visible {
 @keyframes m-rule {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
+}
+/* A sending button stays at full strength: the sweep says it is working. */
+.btn[aria-busy="true"] {
+  opacity: 1;
 }

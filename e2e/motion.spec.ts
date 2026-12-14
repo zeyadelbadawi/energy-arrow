@@ -6,7 +6,12 @@ const hiddenCount = (page: Page) =>
   page.evaluate(
     () =>
       Array.from(document.querySelectorAll<HTMLElement>("#main *")).filter(
-        (el) => getComputedStyle(el).opacity === "0" && !el.closest(".scene") && el.getBoundingClientRect().height > 0,
+        (el) =>
+          getComputedStyle(el).opacity === "0" &&
+          !el.closest(".scene") &&
+          // Hover previews stay hidden until the pointer is over their row.
+          !el.matches("[data-pv] .pv-img") &&
+          el.getBoundingClientRect().height > 0,
       ).length,
   );
 
