@@ -72,7 +72,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
 
       {/* Above the datum: the finished work */}
       <section className="wrap pt-12 md:pt-16" aria-label={lang === "ar" ? "صور من الموقع" : "Site photographs"}>
-        <div className="site-strip" data-anim="stagger">
+        <div className="site-strip">
           {s.gallery.slice(0, 3).map((g, i) => (
             <Photo
               key={g.src}
@@ -194,6 +194,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
             <LevelStaff lang={lang} items={staff} />
             <Link href={href(lang, `/contact?${subject}`)} className="btn btn-primary mt-8 w-full">
               {L.discuss[lang]}
+              <span className="btn-i" aria-hidden="true"><ArrowIcon /></span>
             </Link>
           </div>
         </aside>

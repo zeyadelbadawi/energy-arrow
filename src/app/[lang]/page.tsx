@@ -7,7 +7,7 @@ import { Glyph } from "@/components/Glyph";
 import { SaudiMap } from "@/components/SaudiMap";
 import { ArrowIcon, DownloadIcon, PhoneIcon } from "@/components/Icons";
 import { company, formatPhone, regions } from "@/content/company";
-import { getProject, chains } from "@/content/projects";
+import { projects, chains } from "@/content/projects";
 import { divisions } from "@/content/services";
 import { ui } from "@/content/ui";
 import { formatDate, href, type Locale, type T } from "@/lib/i18n";
@@ -36,7 +36,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const lang = (await params).lang as Locale;
-  const featured = ["al-zulfi-water-sewerage", "nawah-center-dammam", "sultan-food-facility"].map(getProject).filter((p) => !!p);
+  // The chains get their own band below; every other project rides the track.
+  const featured = projects.filter((p) => p.slug !== "restaurant-chains");
   const facts: { k: T; v: React.ReactNode }[] = [
     { k: ui.legalName, v: company.legalName[lang] },
     { k: ui.cr, v: <bdi dir="ltr" className="ltr-value">{company.cr}</bdi> },
@@ -71,7 +72,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               {ui.profilePdf[lang]}
             </a>
           </div>
-          <dl className="facts-grid mt-10">
+          <dl className="facts-grid mt-10" data-m="draw">
             {facts.map((f) => (
               <div key={f.k.en}>
                 <dt>{f.k[lang]}</dt>
@@ -82,34 +83,33 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      {/* Projects schedule */}
-      <section className="wrap section" aria-labelledby="proj-h">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="level mb-4">{lang === "ar" ? "مشاريع منجزة" : "Delivered projects"}</p>
-            <h2 id="proj-h" className="t-h2 max-w-[24ch]">
-              {lang === "ar" ? "من شبكات الزلفي إلى نموذج مركز نواة في الدمام" : "From Al Zulfi’s networks to the Nawah Center in Dammam"}
-            </h2>
+      {/* Delivered projects: a horizontal track. Desktop pins it and scrolls it sideways with the page;
+          phones swipe it natively, with the next card peeking in. */}
+      <section className="home-track" data-m="track" aria-labelledby="proj-h">
+        <div className="wrap pt-[clamp(3.5rem,7vw,6.5rem)]">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="level mb-4">{lang === "ar" ? "مشاريع منجزة" : "Delivered projects"}</p>
+              <h2 id="proj-h" className="t-h2 max-w-[24ch]">
+                {lang === "ar" ? "من شبكات الزلفي إلى نموذج مركز نواة في الدمام" : "From Al Zulfi’s networks to the Nawah Center in Dammam"}
+              </h2>
+            </div>
+            <Link href={href(lang, "/projects")} className="link">
+              {lang === "ar" ? "جدول المشاريع الكامل" : "Full project schedule"} <ArrowIcon />
+            </Link>
           </div>
-          <Link href={href(lang, "/projects")} className="link">
-            {lang === "ar" ? "جدول المشاريع الكامل" : "Full project schedule"} <ArrowIcon />
-          </Link>
         </div>
-        <ul className="proj-bento mt-12" data-anim="stagger">
+        <ul className="trk-row" data-track-row>
           {featured.map((p, i) => (
-            <li key={p.slug} className={i === 0 ? "pb-lead" : undefined}>
+            <li key={p.slug} className={i === 0 ? "trk-lead" : undefined}>
               <Link href={href(lang, `/projects/${p.slug}`)} className="home-proj on-dark">
-                <span className="pc-media" data-anim="media">
-                  <Image
-                    src={p.hero}
-                    alt=""
-                    fill
-                    quality={80}
-                    sizes={i === 0 ? "(min-width: 64rem) 58vw, 100vw" : "(min-width: 64rem) 40vw, 100vw"}
-                  />
+                <span className="pc-media">
+                  <Image src={p.hero} alt="" fill quality={78} sizes={i === 0 ? "(min-width: 64rem) 46rem, 86vw" : "(min-width: 64rem) 34rem, 86vw"} />
                 </span>
                 <span className="pc-body">
-                  <span className="pc-sector">{p.sector[lang]}</span>
+                  <span className="pc-sector">
+                    <span className="tnum">{String(i + 1).padStart(2, "0")}</span> · {p.sector[lang]}
+                  </span>
                   <span className="pc-name">{p.name[lang]}</span>
                   {i === 0 && <span className="pc-summary">{p.summary[lang]}</span>}
                   <span className="pc-meta">
@@ -122,31 +122,49 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </li>
           ))}
         </ul>
+        <div className="wrap">
+          <div className="trk-ruler" aria-hidden="true">
+            <span className="trk-fill" />
+            {featured.map((p) => (
+              <span key={p.slug} className="trk-tick" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Restaurant chains: the ten names run past while the band is on screen. */}
+      <section className="wrap pb-[clamp(3.5rem,7vw,6.5rem)]" aria-label={lang === "ar" ? "سلاسل المطاعم" : "Restaurant chains"}>
         <Link href={href(lang, "/projects/restaurant-chains")} className="chains-band on-dark">
           <span className="cb-head">
             <span className="t-h3">{lang === "ar" ? "عشر سلاسل مطاعم، جاهزة للتشغيل في 16 مدينة" : "Ten restaurant chains, ready to operate in 16 cities"}</span>
             <span className="link">{ui.viewProject[lang]} <ArrowIcon /></span>
           </span>
-          <span className="cb-names">
-            {chains.map((c) => (
-              <span key={c.name.en} className="cb-name">{c.name[lang]}</span>
-            ))}
+          <span className="cb-names" data-m="marquee">
+            <span className="mq-row">
+              {[0, 1].map((copy) =>
+                chains.map((c) => (
+                  <span key={`${copy}-${c.name.en}`} className="cb-name" aria-hidden={copy === 1 ? true : undefined}>
+                    {c.name[lang]}
+                  </span>
+                )),
+              )}
+            </span>
           </span>
         </Link>
       </section>
 
       {/* How we deliver: a real sequence on the datum line */}
-      <section className="method-band on-dark" aria-labelledby="method-h">
+      <section className="method-band on-dark" data-m="method" aria-labelledby="method-h">
         <div className="wrap section">
           <p className="level mb-4">{lang === "ar" ? "منهجية التنفيذ" : "Delivery method"}</p>
           <h2 id="method-h" className="t-h2 max-w-[22ch]">
             {lang === "ar" ? "مسار واحد منسّق، من الفهم إلى التسليم" : "One coordinated path, from understanding to handover"}
           </h2>
-          <div className="ds-wrap mt-14">
+          <div className="ds-wrap mt-14" data-steps>
           <span className="ds-rail" aria-hidden="true" />
-          <ol className="datum-steps" data-anim="steps">
+          <ol className="datum-steps">
             {method.map((m, i) => (
-              <li key={m.t.en}>
+              <li key={m.t.en} data-step>
                 <span className="ds-n tnum">{String(i + 1).padStart(2, "0")}</span>
                 <span className="ds-t">{m.t[lang]}</span>
                 <span className="ds-b">{m.b[lang]}</span>
@@ -162,22 +180,18 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <div className="wrap section">
         <p className="level mb-4">{lang === "ar" ? "الأقسام" : "Divisions"}</p>
         <h2 id="div-h" className="t-h2 max-w-[20ch]">{lang === "ar" ? "ستة أقسام، ومقاول واحد مسؤول" : "Six divisions, one accountable contractor"}</h2>
-        <ol className="div-tiles mt-12" data-anim="stagger">
+        <ol className="div-list mt-12" data-preview>
           {divisions.map((d, i) => (
             <li key={d.slug}>
-              <Link href={href(lang, d.path)} className="div-tile">
-                <span className="dt-media" data-anim="media">
-                  <Image src={d.cover} alt="" fill quality={75} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 50vw, 100vw" />
+              <Link href={href(lang, d.path)} className="dl-row">
+                <span className="pv-img" aria-hidden="true">
+                  <Image src={d.cover} alt="" fill quality={70} sizes="(hover: hover) and (pointer: fine) 22rem, (min-width: 40rem) 50vw, 100vw" />
                 </span>
-                <span className="dt-body">
-                  <span className="dt-top">
-                    <span className="dt-n tnum">{String(i + 1).padStart(2, "0")}</span>
-                    <Glyph kind={d.glyph} className="dt-glyph" />
-                  </span>
-                  <span className="dt-name">{d.name[lang]}</span>
-                  <span className="dt-intro">{d.intro[lang]}</span>
-                  <ArrowIcon className="arrow-i size-5 text-[var(--color-deep)]" />
-                </span>
+                <span className="dl-n tnum">{String(i + 1).padStart(2, "0")}</span>
+                <Glyph kind={d.glyph} className="dl-glyph" />
+                <span className="dl-name">{d.name[lang]}</span>
+                <span className="dl-intro">{d.intro[lang]}</span>
+                <ArrowIcon className="arrow-i dl-go size-5" />
               </Link>
             </li>
           ))}
@@ -193,7 +207,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <h2 id="map-h" className="t-h2">
               {lang === "ar" ? "مقرنا الرياض، ومشاريعنا في 16 مدينة و5 مناطق" : "Based in Riyadh, delivering in 16 cities across 5 regions"}
             </h2>
-            <dl className="key-figures mt-10" data-anim="figures">
+            <dl className="key-figures mt-10">
               {figures.map((f) => (
                 <div key={f.k.en}>
                   <dt>{f.k[lang]}</dt>
@@ -218,14 +232,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <section className="wrap section" aria-labelledby="contact-h">
         <div className="grid gap-12 md:grid-cols-[1.3fr_1fr] md:items-end">
           <div>
-            <h2 id="contact-h" className="t-h2 max-w-[18ch]">{lang === "ar" ? "لنبنِ الخطوة القادمة معًا" : "Let’s build what’s next"}</h2>
+            <h2 id="contact-h" className="t-h2 max-w-[18ch]" data-m="mask">{lang === "ar" ? "لنبنِ الخطوة القادمة معًا" : "Let’s build what’s next"}</h2>
             <p className="t-lead mt-5 max-w-[48ch]">
               {lang === "ar"
                 ? "أرسل لنا مناقصة أو طلب تأهيل أو تفاصيل مشروع، ويصل طلبك مباشرة إلى الفريق المختص."
                 : "Send us a tender, a prequalification request or project details, and it goes straight to the right team."}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={href(lang, "/contact?subject=project")} className="btn btn-primary">{ui.discussProject[lang]}</Link>
+              <Link href={href(lang, "/contact?subject=project")} className="btn btn-primary">{ui.discussProject[lang]}<span className="btn-i" aria-hidden="true"><ArrowIcon /></span></Link>
               <Link href={href(lang, "/contact?subject=prequalification")} className="btn btn-outline">{ui.requestPrequal[lang]}</Link>
             </div>
           </div>

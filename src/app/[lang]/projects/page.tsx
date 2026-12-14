@@ -43,7 +43,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
 
       <section className="wrap section-tight" aria-labelledby="schedule-h">
         <h2 id="schedule-h" className="level level-line mb-8">{copy.schedule[lang]}</h2>
-        <ol className="sched-cards sm:hidden" data-anim="stagger">
+        <ol className="sched-cards sm:hidden">
           {projects.map((p, i) => (
             <li key={p.slug} className="sched-card">
               <span className="sc-n tnum" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
@@ -125,7 +125,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
       <section className="bg-[var(--color-wash)]" aria-labelledby="chains-h">
         <div className="wrap section-tight">
           <h2 id="chains-h" className="t-h2 max-w-[24ch]">{copy.chainsH[lang]}</h2>
-          <ul className="sched-cards mt-10 sm:hidden" data-anim="stagger">
+          <ul className="sched-cards mt-10 sm:hidden">
             {chains.map((c) => (
               <li key={c.name.en} className="sched-card">
                 <span className="sc-name">{c.name[lang]}</span>

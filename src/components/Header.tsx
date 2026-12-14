@@ -87,13 +87,13 @@ export function Header({ lang }: { lang: Locale }) {
           >
             {ui.langSwitch[lang]}
           </Link>
-          <a href={company.profilePdf} download className="btn btn-primary hidden !min-h-[2.6rem] !px-4 text-[0.95rem] md:inline-flex">
+          <a href={company.profilePdf} download className="btn btn-primary btn-sm hidden md:inline-flex">
             <DownloadIcon />
             {ui.profilePdf[lang]}
           </a>
           <button
             type="button"
-            className="btn btn-outline !min-h-[2.6rem] !px-4 lg:hidden"
+            className="btn btn-outline btn-sm lg:hidden"
             aria-haspopup="dialog"
             aria-expanded={open}
             onClick={() => setOpen(true)}
@@ -112,7 +112,7 @@ export function Header({ lang }: { lang: Locale }) {
       >
         <div className="wrap flex h-[var(--header-h)] items-center justify-between">
           <span className="font-semibold">{company.shortName[lang]}</span>
-          <button type="button" className="btn btn-outline !min-h-[2.6rem] !px-4" onClick={() => setOpen(false)}>
+          <button type="button" className="btn btn-outline btn-sm" onClick={() => setOpen(false)}>
             {ui.closeMenu[lang]}
           </button>
         </div>

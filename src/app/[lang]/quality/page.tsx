@@ -7,6 +7,7 @@ import { ui } from "@/content/ui";
 import { company } from "@/content/company";
 import { href, type Locale, type T } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
+import { ArrowIcon } from "@/components/Icons";
 
 const c = {
   kicker: { ar: "الجودة والتراخيص", en: "Quality & credentials" },
@@ -164,6 +165,7 @@ export default async function QualityPage({ params }: PageProps<"/[lang]/quality
             </p>
             <Link href={href(lang, "/contact?subject=prequalification")} className="btn btn-primary mt-6">
               {ui.requestPrequal[lang]}
+              <span className="btn-i" aria-hidden="true"><ArrowIcon /></span>
             </Link>
           </section>
         </div>

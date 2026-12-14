@@ -64,7 +64,7 @@ export default async function DomoPage({ params }: PageProps<"/[lang]/domo">) {
               <h1 className="t-display mt-4 max-w-[14ch]">{c.name[lang]}</h1>
               <p className="t-lead mt-6 max-w-[46ch] !text-[var(--color-ice)]">{c.tagline[lang]}</p>
               <div className="mt-10 flex flex-wrap gap-3">
-                <Link href={href(lang, "/contact?subject=domo")} className="btn domo-btn">{lang === "ar" ? "اطلب عرض سعر من دومو" : "Request a Domo quotation"}</Link>
+                <Link href={href(lang, "/contact?subject=domo")} className="btn btn-primary domo-btn">{lang === "ar" ? "اطلب عرض سعر من دومو" : "Request a Domo quotation"}<span className="btn-i" aria-hidden="true"><ArrowIcon /></span></Link>
                 <a href="#work" className="btn btn-outline">{lang === "ar" ? "شاهد أعمال دومو" : "See Domo’s work"}</a>
               </div>
               <ol className="domo-stages mt-12" aria-label={lang === "ar" ? "مراحل العمل في دومو" : "How Domo works"}>

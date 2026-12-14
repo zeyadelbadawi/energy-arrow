@@ -2,7 +2,7 @@ import Link from "next/link";
 import { company } from "@/content/company";
 import { ui } from "@/content/ui";
 import { href, type Locale, type T } from "@/lib/i18n";
-import { DownloadIcon } from "./Icons";
+import { ArrowIcon, DownloadIcon } from "./Icons";
 import { ScenePlayer } from "./scene/ScenePlayer";
 import { Splash } from "./scene/Splash";
 import { SCENE_BASE } from "@/lib/scene";
@@ -60,7 +60,7 @@ export function HomeScene({ lang }: { lang: Locale }) {
           <h1 id="hero-h" className="t-display scene-h1">{copy.h1[lang]}</h1>
           <p className="t-lead scene-offer">{copy.offer[lang]}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={href(lang, "/services")} className="btn btn-primary">{copy.primary[lang]}</Link>
+            <Link href={href(lang, "/services")} className="btn btn-primary">{copy.primary[lang]}<span className="btn-i" aria-hidden="true"><ArrowIcon /></span></Link>
             <a href={company.profilePdf} download className="btn btn-outline">
               <DownloadIcon />
               {ui.profilePdf[lang]}

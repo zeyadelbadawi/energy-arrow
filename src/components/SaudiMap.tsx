@@ -26,7 +26,7 @@ export function SaudiMap({ lang }: { lang: Locale }) {
   const names: Record<string, string> = {};
   regions.forEach((r) => r.cities.forEach((c) => (names[keys[c.en]] = c[lang])));
   return (
-    <figure className="relative" dir="ltr" data-anim="map">
+    <figure className="relative" dir="ltr" data-m="map">
       <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="h-auto w-full" role="img" aria-label={lang === "ar" ? "خريطة المملكة العربية السعودية تبين 16 مدينة نفذنا فيها مشاريع" : "Map of Saudi Arabia showing the 16 cities where we have delivered projects"}>
         <path data-outline d={saudiPath} fill="var(--color-wash)" stroke="var(--color-navy)" strokeWidth="1.6" strokeLinejoin="round" />
         <g stroke="var(--color-rule)" strokeWidth="0.6">

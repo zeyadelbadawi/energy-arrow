@@ -9,6 +9,7 @@ import { divisions } from "@/content/services";
 import { ui } from "@/content/ui";
 import { href, locales, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
+import { ArrowIcon } from "@/components/Icons";
 
 export const dynamicParams = false;
 
@@ -121,7 +122,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
             </div>
           </dl>
           <div className="mt-8 grid gap-3">
-            <Link href={href(lang, "/contact?subject=project")} className="btn btn-primary">{ui.discussProject[lang]}</Link>
+            <Link href={href(lang, "/contact?subject=project")} className="btn btn-primary">{ui.discussProject[lang]}<span className="btn-i" aria-hidden="true"><ArrowIcon /></span></Link>
             <Link href={href(lang, "/projects")} className="btn btn-outline">{ui.backToProjects[lang]}</Link>
           </div>
         </aside>

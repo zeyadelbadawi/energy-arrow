@@ -43,7 +43,7 @@ test.describe("section motion", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/about");
     await page.waitForLoadState("load");
-    expect(await page.locator("[data-rv]").count()).toBe(0);
+    expect(await page.locator("[data-ms]").count()).toBe(0);
     expect(await hiddenCount(page)).toBe(0);
   });
 

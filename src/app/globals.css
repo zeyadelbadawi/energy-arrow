@@ -23,6 +23,17 @@
   --breakpoint-xs: 30rem;
 }
 
+@property --sweep {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+@property --mk {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0.7rem;
+}
+
 :root {
   --header-h: 4.5rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
@@ -338,58 +349,208 @@ img {
 }
 
 /* ───────────────────────── Controls ───────────────────────── */
+/* Buttons. Primary: a chamfered plate with real thickness — the face sits on its edge, lifts on
+   hover while the darker tone sweeps in from the reading start, and presses down onto its edge.
+   Secondary: drawing crop marks that close into a frame on hover. Both sit on pseudo-elements
+   and custom properties, so the markup stays a plain <a>/<button>. */
 .btn {
+  --depth: 0px;
+  --pad-b: 0.7rem;
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  min-height: 3rem;
-  padding: 0.65rem 1.4rem;
-  font-weight: 500;
+  min-height: calc(3rem + var(--depth));
+  padding: var(--pad-b) 1.5rem calc(var(--pad-b) + var(--depth));
+  font-weight: 600;
   font-size: 1rem;
   line-height: 1.2;
-  border: 2px solid transparent;
-  border-radius: 2px;
+  border: 0;
+  border-radius: 0;
+  background: none;
   text-decoration: none;
-  transition:
-    background-color 160ms ease,
-    color 160ms ease,
-    border-color 160ms ease,
-    transform 160ms ease;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    translate 160ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 240ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 200ms ease;
 }
-.btn:active {
-  transform: translateY(1px);
+.btn:focus-visible {
+  outline: 3px solid var(--color-sky);
+  outline-offset: 3px;
 }
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: progress;
+  opacity: 0.7;
+}
+.btn-sm {
+  --pad-b: 0.45rem;
+  min-height: calc(2.5rem + var(--depth));
+  padding-inline: 1rem;
+  font-size: 0.95rem;
+}
+
 .btn-primary {
-  background: var(--color-deep);
+  --c: 0.8rem;
+  --depth: 5px;
+  --face: var(--color-deep);
+  --face-hi: #2a87ae;
+  --edge: #0a3a51;
+  --over: var(--color-navy);
+  --over-edge: #000;
+  --rule-i: rgb(255 255 255 / 0.3);
   color: #fff;
+  filter: drop-shadow(0 3px 3px rgb(6 24 39 / 0.2));
+  transition:
+    translate 160ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 240ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    --sweep 460ms cubic-bezier(0.77, 0, 0.18, 1),
+    color 200ms ease;
 }
-.btn-primary:hover {
-  background: var(--color-navy);
+.btn-sm.btn-primary {
+  --depth: 4px;
+  --c: 0.6rem;
 }
-.btn-outline {
-  border-color: var(--color-navy);
-  color: var(--color-navy);
+.btn-primary::before,
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)));
 }
-.btn-outline:hover {
-  background: var(--color-navy);
-  color: #fff;
+[dir="ltr"] .btn-primary::before,
+[dir="ltr"] .btn-primary::after {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%);
+}
+/* the plate's edge */
+.btn-primary::before {
+  inset: var(--depth) 0 0;
+  background:
+    linear-gradient(var(--over-edge), var(--over-edge)) right / var(--sweep) 100% no-repeat,
+    var(--edge);
+  transition: translate 160ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* the face: a lit top edge, the sweep, then the face colour */
+.btn-primary::after {
+  inset: 0 0 var(--depth);
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.3) 0 1px, rgb(255 255 255 / 0.08) 1px, transparent 60%),
+    linear-gradient(var(--over), var(--over)) right / var(--sweep) 100% no-repeat,
+    linear-gradient(to bottom, var(--face-hi), var(--face));
+}
+[dir="ltr"] .btn-primary::before {
+  background-position: left, 0 0;
+}
+[dir="ltr"] .btn-primary::after {
+  background-position: 0 0, left, 0 0;
+}
+@media (hover: hover) {
+  .btn-primary:hover {
+    --sweep: 100%;
+    translate: 0 -2px;
+    filter: drop-shadow(0 9px 10px rgb(6 24 39 / 0.3));
+  }
+}
+.btn-primary:active {
+  translate: 0 calc(var(--depth) - 1px);
+  filter: drop-shadow(0 1px 1px rgb(6 24 39 / 0.2));
+}
+.btn-primary:active::before {
+  translate: 0 calc(1px - var(--depth));
 }
 .on-dark .btn-primary {
-  background: var(--color-sky);
+  --face: var(--color-sky);
+  --face-hi: #a9d5ef;
+  --edge: #3b7ea6;
+  --over: #fff;
+  --over-edge: #8fb3c8;
+  --rule-i: rgb(6 24 39 / 0.22);
   color: var(--color-navy);
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.35));
 }
-.on-dark .btn-primary:hover {
-  background: #fff;
+@media (hover: hover) {
+  .on-dark .btn-primary:hover {
+    filter: drop-shadow(0 10px 12px rgb(0 0 0 / 0.45));
+  }
+}
+
+/* Arrow cell at the plate's end; the arrow leaves and comes back on hover. */
+.btn-i {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  margin-block: calc(-1 * var(--pad-b));
+  margin-inline: 0.5rem -0.6rem;
+  padding-inline-start: 0.95rem;
+  border-inline-start: 1px solid var(--rule-i, currentColor);
+  overflow: hidden;
+}
+.btn-i .arrow-i {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn:hover .btn-i .arrow-i {
+    animation: btn-nudge 560ms cubic-bezier(0.77, 0, 0.18, 1);
+  }
+}
+/* translate applies before the RTL mirror, so the travel direction is flipped by hand */
+@keyframes btn-nudge {
+  45% { translate: calc(var(--fwd, 1) * 1.6rem) 0; }
+  46% { translate: calc(var(--fwd, 1) * -1.6rem) 0; }
+  100% { translate: 0 0; }
+}
+[dir="rtl"] .btn-i {
+  --fwd: -1;
+}
+
+/* Secondary: crop marks that close into a frame. */
+.btn-outline {
+  --mk: 0.7rem;
+  --mw: 2px;
+  --mc: var(--color-navy);
+  color: var(--color-navy);
+  background:
+    linear-gradient(var(--mc), var(--mc)) top left / var(--mk) var(--mw) no-repeat,
+    linear-gradient(var(--mc), var(--mc)) top left / var(--mw) var(--mk) no-repeat,
+    linear-gradient(var(--mc), var(--mc)) top right / var(--mk) var(--mw) no-repeat,
+    linear-gradient(var(--mc), var(--mc)) top right / var(--mw) var(--mk) no-repeat,
+    linear-gradient(var(--mc), var(--mc)) bottom left / var(--mk) var(--mw) no-repeat,
+    linear-gradient(var(--mc), var(--mc)) bottom left / var(--mw) var(--mk) no-repeat,
+    linear-gradient(var(--mc), var(--mc)) bottom right / var(--mk) var(--mw) no-repeat,
+    linear-gradient(var(--mc), var(--mc)) bottom right / var(--mw) var(--mk) no-repeat;
+  transition:
+    --mk 380ms cubic-bezier(0.77, 0, 0.18, 1),
+    background-color 240ms ease,
+    translate 160ms ease,
+    color 200ms ease;
+}
+@media (hover: hover) {
+  .btn-outline:hover {
+    --mk: calc(50% + 1px);
+    background-color: rgb(6 24 39 / 0.04);
+  }
+}
+.btn-outline:active {
+  translate: 0 1px;
 }
 .on-dark .btn-outline {
-  border-color: var(--color-ice);
+  --mc: var(--color-ice);
   color: #fff;
 }
-.on-dark .btn-outline:hover {
-  background: var(--color-ice);
-  color: var(--color-navy);
+@media (hover: hover) {
+  .on-dark .btn-outline:hover {
+    background-color: rgb(168 216 228 / 0.1);
+  }
+}
+@media (forced-colors: active) {
+  .btn {
+    border: 2px solid ButtonText;
+  }
 }
 
 /* Text link that says where it goes; the arrow flips in RTL. */
@@ -1318,12 +1479,14 @@ a.sc-name:focus-visible {
   font-weight: 500;
   color: var(--color-brass);
 }
-.domo-btn {
-  background: var(--color-brass);
+.btn-primary.domo-btn {
+  --face: var(--color-brass);
+  --face-hi: #ecc271;
+  --edge: #8a6420;
+  --over: #fff;
+  --over-edge: #b3a68f;
+  --rule-i: rgb(6 18 42 / 0.25);
   color: var(--color-domo);
-}
-.domo-btn:hover {
-  background: #fff;
 }
 .domo-cell {
   background: var(--color-domo);
@@ -1511,23 +1674,72 @@ a.sc-name:focus-visible {
   font-weight: 450;
 }
 
-/* Delivered projects: one lead card and two stacked, each a cover with its caption on the photo. */
-.proj-bento {
-  display: grid;
+/* Delivered projects: a horizontal track of cover cards. A native swipe row everywhere; on desktop
+   motion/scroll.ts pins the section, sets data-live, and slides the cards with --p × --dist. */
+.home-track {
+  overflow: hidden;
+}
+.trk-row {
+  --edge: max(var(--gutter), (100% - var(--max)) / 2 + var(--gutter));
+  display: flex;
   gap: 1rem;
+  margin-top: 3rem;
+  padding-inline: var(--edge);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
 }
-@media (min-width: 64rem) {
-  .proj-bento {
-    grid-template-columns: 1.45fr 1fr;
-    grid-template-rows: repeat(2, minmax(17rem, 1fr));
-  }
-  .proj-bento .pb-lead {
-    grid-row: span 2;
-  }
+.trk-row::-webkit-scrollbar {
+  display: none;
 }
-.proj-bento > li {
+.trk-row > li {
+  flex: none;
   display: grid;
+  inline-size: min(84vw, 34rem);
+  scroll-snap-align: start;
 }
+.trk-row > .trk-lead {
+  inline-size: min(84vw, 46rem);
+}
+.trk-row .home-proj {
+  min-block-size: clamp(24rem, 56vh, 32rem);
+}
+[data-m~="track"][data-live] .trk-row {
+  overflow: hidden;
+  scroll-snap-type: none;
+}
+[data-m~="track"][data-live] .trk-row > li {
+  translate: calc(var(--p, 0) * var(--dist, 0px) * var(--dir, 1)) 0;
+  will-change: translate;
+}
+.trk-ruler {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  block-size: 0.7rem;
+  margin-block: 1.5rem 0;
+  border-top: 1px solid var(--color-rule);
+}
+.trk-tick {
+  inline-size: 1px;
+  block-size: 100%;
+  background: var(--color-navy);
+}
+.trk-fill {
+  position: absolute;
+  inset-block-start: -2px;
+  inset-inline: 0;
+  block-size: 3px;
+  background: var(--color-deep);
+  scale: var(--p, 0) 1;
+  transform-origin: right;
+}
+[dir="ltr"] .trk-fill {
+  transform-origin: left;
+}
+
 .home-proj {
   position: relative;
   isolation: isolate;
@@ -1645,16 +1857,33 @@ a.sc-name:focus-visible {
   padding-inline: clamp(1.25rem, 2.5vw, 2rem);
 }
 .cb-names {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 2rem;
-  padding: 1rem clamp(1.25rem, 2.5vw, 2rem) 0;
+  display: block;
+  padding-top: 1rem;
   border-top: 1px solid rgb(132 192 228 / 0.2);
+}
+.cb-names .mq-row {
+  --mq-dur: 46s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cb-names[data-m~="marquee"] {
+    mask-image: none;
+  }
+  .cb-names .mq-row {
+    flex-wrap: wrap;
+    inline-size: auto;
+    gap: 0.6rem 0;
+    padding-inline: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .cb-names .cb-name[aria-hidden] {
+    display: none;
+  }
 }
 .cb-name {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  margin-inline-end: 2.25rem;
+  white-space: nowrap;
   font-size: clamp(1.05rem, 1.5vw, 1.25rem);
   font-weight: 450;
   color: rgb(255 255 255 / 0.9);
@@ -1693,7 +1922,7 @@ a.sc-name:focus-visible {
 .ds-rail {
   display: none;
 }
-.ds-wrap.is-anim .ds-rail {
+.method-band[data-live] .ds-rail {
   display: block;
   position: absolute;
   z-index: 1;
@@ -1701,16 +1930,43 @@ a.sc-name:focus-visible {
   inset-inline: 0;
   block-size: 3px;
   background: var(--color-sky);
+  scale: var(--p, 0) 1;
+  transform-origin: right;
 }
-.ds-wrap.is-anim .datum-steps {
+[dir="ltr"] .method-band[data-live] .ds-rail {
+  transform-origin: left;
+}
+.method-band[data-live] .datum-steps {
   border-color: rgb(132 192 228 / 0.2);
+  box-shadow: none;
+}
+.method-band[data-live] [data-step] {
+  transition: opacity 320ms var(--ease-precise);
+}
+.method-band[data-live] [data-step]::before {
+  transition: scale 320ms var(--ease-precise), background-color 320ms ease;
+}
+.method-band [data-state="next"] {
+  opacity: 0.36;
+}
+.method-band [data-state="done"] {
+  opacity: 0.72;
+}
+.method-band [data-state="now"]::before {
+  background: #fff;
+  scale: 1.35;
+}
+.method-band [data-state="now"] .ds-n {
+  color: #fff;
 }
 @media (max-width: 55.99rem) {
-  .ds-wrap.is-anim .ds-rail {
+  .method-band[data-live] .ds-rail {
     inset-inline-end: auto;
     inset-block-end: 0;
     inline-size: 3px;
     block-size: auto;
+    scale: 1 var(--p, 0);
+    transform-origin: top;
   }
 }
 .method-band .ds-n {
@@ -1790,102 +2046,163 @@ a.sc-name:focus-visible {
   font-size: 0.975rem;
 }
 
-/* Divisions: six cover tiles. */
+/* Divisions. Touch and narrow screens: cover cards. Desktop with a mouse: a ruled index where the
+   hovered row's photo follows the pointer (motion/preview.ts moves --x / --y on the list). */
 .div-band {
   background: var(--color-wash);
+  overflow-x: clip;
 }
-.div-tiles {
+.div-list {
+  position: relative;
   display: grid;
   gap: 1rem;
 }
 @media (min-width: 40rem) {
-  .div-tiles {
+  .div-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (min-width: 64rem) {
-  .div-tiles {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-.div-tiles > li {
+.div-list > li {
   display: grid;
 }
-.div-tile {
+.dl-row {
   display: grid;
-  overflow: hidden;
-  grid-template-rows: auto 1fr;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: "img img" "n glyph" "name name" "intro intro" "go go";
+  align-items: end;
+  gap: 0.5rem 1rem;
+  padding-bottom: 1.4rem;
   background: var(--color-paper);
+  border-bottom: 3px solid var(--color-navy);
   color: var(--color-navy);
   text-decoration: none;
-  border-bottom: 3px solid var(--color-navy);
-  transition: border-color 250ms ease, box-shadow 300ms ease, translate 300ms ease;
 }
-.div-tile:hover {
-  border-color: var(--color-deep);
-  box-shadow: 0 18px 40px -24px rgb(6 24 39 / 0.45);
-  translate: 0 -3px;
+.dl-row > :not(.pv-img) {
+  margin-inline: 1.4rem;
 }
-.dt-media {
+.pv-img {
+  grid-area: img;
   position: relative;
   display: block;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--color-navy-2);
 }
-.dt-media img {
+.pv-img img {
   object-fit: cover;
   filter: saturate(0.85) contrast(1.04);
-  transition: scale 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.div-tile:hover .dt-media img {
-  scale: 1.05;
-}
-.dt-body {
-  display: grid;
-  align-content: start;
-  gap: 0.5rem;
-  padding: 1.25rem 1.4rem 1.4rem;
-}
-.dt-top {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: -2.9rem;
-  margin-bottom: 0.4rem;
-}
-.dt-n {
+.dl-n {
+  grid-area: n;
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--color-deep);
-  align-self: end;
 }
-.dt-glyph {
+.dl-glyph {
+  grid-area: glyph;
+  justify-self: end;
   inline-size: 3.6rem;
   block-size: 3.6rem;
+  margin-top: -2.4rem;
   padding: 0.5rem;
   background: var(--color-paper);
-  color: var(--color-navy);
   position: relative;
 }
-.dt-name {
+.dl-name {
+  grid-area: name;
   font-size: 1.25rem;
   font-weight: 540;
 }
-.dt-intro {
+.dl-intro {
+  grid-area: intro;
   color: var(--color-muted);
   font-size: 0.975rem;
 }
-.div-tile .arrow-i {
-  margin-top: 0.4rem;
-  transition: translate 250ms ease;
+.dl-go {
+  grid-area: go;
+  color: var(--color-deep);
+  transition: translate 250ms var(--ease-precise);
 }
-.div-tile:hover .arrow-i {
-  translate: 5px 0;
-}
-[dir="rtl"] .div-tile:hover .arrow-i {
-  translate: -5px 0;
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .div-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-top: 2px solid var(--color-navy);
+    container-type: inline-size;
+  }
+  .dl-row {
+    grid-template-columns: 3rem 3.4rem minmax(0, 17rem) minmax(0, 1fr) 1.5rem;
+    grid-template-areas: "n glyph name intro go";
+    align-items: center;
+    gap: 1.75rem;
+    padding: 1.35rem 0.5rem;
+    background:
+      linear-gradient(var(--color-deep), var(--color-deep)) bottom right / var(--dw) 2px no-repeat,
+      transparent;
+    border-bottom: 1px solid var(--color-rule);
+    --dw: 0%;
+    transition: --dw 520ms var(--ease-draw), background-color 240ms ease;
+  }
+  [dir="ltr"] .dl-row {
+    background-position: bottom left, 0 0;
+  }
+  .dl-row > :not(.pv-img) {
+    margin-inline: 0;
+  }
+  .dl-glyph {
+    justify-self: start;
+    margin-top: 0;
+    padding: 0;
+    inline-size: 3rem;
+    block-size: 3rem;
+    background: none;
+  }
+  .dl-name {
+    font-size: 1.4rem;
+    transition: translate 320ms var(--ease-precise);
+  }
+  .dl-row:hover,
+  .dl-row:focus-visible {
+    --dw: 100%;
+    background-color: rgb(255 255 255 / 0.55);
+  }
+  .dl-row:hover .dl-name {
+    translate: -0.5rem 0;
+  }
+  [dir="ltr"] .dl-row:hover .dl-name {
+    translate: 0.5rem 0;
+  }
+  .dl-row:hover .dl-go {
+    translate: -5px 0;
+  }
+  [dir="ltr"] .dl-row:hover .dl-go {
+    translate: 5px 0;
+  }
+  /* The preview: one image per row, all parked at the pointer; only the hovered one shows. */
+  .pv-img {
+    display: none;
+  }
+  [data-pv] .pv-img {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    inline-size: 21rem;
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.9;
+    translate: max(0px, var(--x, 0px) - 23rem) calc(var(--y, 0px) - 50%);
+    transition: opacity 220ms var(--ease-precise), scale 320ms var(--ease-precise);
+    box-shadow: 0 24px 48px -20px rgb(6 24 39 / 0.5);
+  }
+  [dir="ltr"] [data-pv] .pv-img {
+    translate: min(var(--x, 0px) + 2rem, 100cqw - 21rem) calc(var(--y, 0px) - 50%);
+  }
+  [data-pv] .dl-row:hover .pv-img {
+    opacity: 1;
+    scale: 1;
+  }
 }
 
 /* Key figures above the regions list. */
@@ -2191,38 +2508,279 @@ a.sc-name:focus-visible {
   }
 }
 
-/* ───────────────────────── Section reveals ─────────────────────────
-   Set by components/Motion.tsx on elements still below the fold; CSS transitions on opacity and
-   translate run on the compositor. Unlayered so no component rule can cancel them. */
-[data-rv] {
+/* ───────────────────────── Motion primitives ─────────────────────────
+   Driven by components/Motion.tsx (data-ms: pre → in) and motion/scroll.ts (--p, 0 → 1).
+   Every hidden state is set by script only, below the fold, without reduced motion, so the page
+   reads complete without JS. Only opacity, transforms, clip-path and stroke offsets move.
+   Unlayered so no component rule can cancel them. Plan: docs/MOTION-PLAN.html. */
+@property --dw {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+:root {
+  --dur-micro: 160ms;
+  --dur-ui: 240ms;
+  --dur-reveal: 600ms;
+  --dur-draw: 900ms;
+  --dur-sig: 1300ms;
+  --ease-precise: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-draw: cubic-bezier(0.77, 0, 0.18, 1);
+  --ease-craft: cubic-bezier(0.16, 1, 0.3, 1);
+  --m-step: 90ms;
+}
+[data-ms] > :nth-child(2) { --i: 1; }
+[data-ms] > :nth-child(3) { --i: 2; }
+[data-ms] > :nth-child(4) { --i: 3; }
+[data-ms] > :nth-child(5) { --i: 4; }
+[data-ms] > :nth-child(6) { --i: 5; }
+[data-ms] > :nth-child(7) { --i: 6; }
+[data-ms] > :nth-child(8) { --i: 7; }
+[data-ms] > :nth-child(n + 9) { --i: 8; }
+[data-ms="skip"],
+[data-ms="skip"] *,
+[data-ms="skip"]::before,
+[data-ms="skip"]::after {
+  transition: none !important;
+}
+
+/* draw — each row's bottom rule draws from the reading start, then its value shows. */
+[data-m~="draw"][data-ms] > * {
+  border-bottom-color: transparent !important;
+  background-image: linear-gradient(var(--m-line, var(--color-rule)), var(--m-line, var(--color-rule)));
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-position: bottom right;
+  background-size: var(--dw) 1px;
+}
+[dir="ltr"] [data-m~="draw"][data-ms] > * {
+  background-position: bottom left;
+}
+[data-m~="draw"][data-ms="pre"] > * {
+  --dw: 0%;
+}
+[data-m~="draw"][data-ms="pre"] > * > :last-child {
   opacity: 0;
-  translate: 0 32px;
 }
-[data-rv="in"] {
-  opacity: 1;
-  translate: none;
+[data-m~="draw"][data-ms="in"] > * {
+  transition: --dw var(--dur-draw) var(--ease-draw) calc(var(--m-d, 0ms) + var(--i, 0) * var(--m-step));
+}
+[data-m~="draw"][data-ms="in"] > * > :last-child {
+  transition: opacity var(--dur-reveal) var(--ease-precise) calc(var(--m-d, 0ms) + var(--i, 0) * var(--m-step) + 380ms);
+}
+/* rows — the same draw on table rows. */
+[data-m~="rows"][data-ms] td {
+  border-bottom-color: transparent !important;
+  background-image: linear-gradient(var(--color-rule), var(--color-rule));
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-position: bottom right;
+  background-size: var(--dw) 1px;
+}
+[dir="ltr"] [data-m~="rows"][data-ms] td {
+  background-position: bottom left;
+}
+[data-m~="rows"][data-ms="pre"] td {
+  --dw: 0%;
+}
+[data-m~="rows"][data-ms="pre"] tbody tr {
+  opacity: 0.25;
+}
+[data-m~="rows"][data-ms="in"] tbody tr {
+  transition: opacity 500ms var(--ease-precise) calc(var(--i, 0) * 45ms + 200ms);
+}
+[data-m~="rows"][data-ms="in"] td {
+  transition: --dw 800ms var(--ease-draw) calc(var(--i, 0) * 45ms);
+}
+[data-m~="rows"] tbody > :nth-child(2) { --i: 1; }
+[data-m~="rows"] tbody > :nth-child(3) { --i: 2; }
+[data-m~="rows"] tbody > :nth-child(4) { --i: 3; }
+[data-m~="rows"] tbody > :nth-child(5) { --i: 4; }
+[data-m~="rows"] tbody > :nth-child(6) { --i: 5; }
+[data-m~="rows"] tbody > :nth-child(n + 7) { --i: 6; }
+
+/* dash — list markers draw in quick order; the text itself never moves. */
+[data-m~="dash"][data-ms="pre"] > li::before {
+  scale: 0 1;
+}
+[data-m~="dash"][data-ms] > li::before {
+  transform-origin: right;
+}
+[dir="ltr"] [data-m~="dash"][data-ms] > li::before {
+  transform-origin: left;
+}
+[data-m~="dash"][data-ms="in"] > li::before {
+  transition: scale 420ms var(--ease-draw) calc(var(--m-d, 0ms) + var(--i, 0) * 45ms);
+}
+
+/* fade — opacity only, for text that should arrive without travelling. */
+[data-m~="fade"][data-ms="pre"] {
+  opacity: 0;
+}
+[data-m~="fade"][data-ms="in"] {
+  transition: opacity var(--dur-reveal) var(--ease-precise) var(--m-d, 0ms);
+}
+
+/* mask — a big line rises from behind its own baseline. Used two or three times in the whole site. */
+[data-m~="mask"][data-ms="pre"] {
+  clip-path: inset(0 0 100% 0);
+  translate: 0 0.45em;
+}
+[data-m~="mask"][data-ms="in"] {
+  clip-path: inset(-0.3em -0.3em -0.4em -0.3em);
   transition:
-    opacity 850ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-d, 0ms),
-    translate 850ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-d, 0ms);
+    clip-path var(--dur-draw) var(--ease-draw) var(--m-d, 0ms),
+    translate var(--dur-draw) var(--ease-draw) var(--m-d, 0ms);
 }
-/* Desktop: photographs wipe open from the top and settle. */
-@media (min-width: 64rem) and (pointer: fine) {
-  [data-rv]:is(.photo:not(.bolt-crop)),
-  [data-rv] :is(.pc-media, .dt-media, .photo:not(.bolt-crop)) {
-    clip-path: inset(0 0 100% 0);
+
+/* tick — check marks draw in order (svg paths carry pathLength="1"). */
+[data-m~="tick"] .tk path {
+  stroke-dasharray: 1;
+}
+[data-m~="tick"][data-ms="pre"] .tk path {
+  stroke-dashoffset: 1;
+}
+[data-m~="tick"][data-ms="in"] .tk path {
+  transition: stroke-dashoffset 420ms var(--ease-precise) calc(var(--m-d, 0ms) + var(--i, 0) * 260ms + 150ms);
+}
+
+/* glyph — a division's drawing traces itself, then its fills settle in. */
+[data-m~="glyph"] svg :is(path, line, polyline, rect, circle) {
+  stroke-dasharray: 1;
+}
+[data-m~="glyph"][data-ms="pre"] svg :is(path, line, polyline, rect, circle) {
+  stroke-dashoffset: 1;
+}
+[data-m~="glyph"][data-ms="pre"] svg [fill]:not([fill="none"]) {
+  fill-opacity: 0;
+}
+[data-m~="glyph"][data-ms="in"] svg :is(path, line, polyline, rect, circle) {
+  transition:
+    stroke-dashoffset 1100ms var(--ease-draw) var(--m-d, 0ms),
+    fill-opacity 500ms var(--ease-precise) calc(var(--m-d, 0ms) + 800ms);
+}
+
+/* frame — an empty slot's dashed outline wipes on from its corner, waiting for a stamp. */
+[data-m~="frame"][data-ms="pre"] > * {
+  clip-path: inset(0 0 100% 100%);
+}
+[dir="rtl"] [data-m~="frame"][data-ms="pre"] > * {
+  clip-path: inset(0 100% 100% 0);
+}
+[data-m~="frame"][data-ms="in"] > * {
+  clip-path: inset(0);
+  transition: clip-path 1200ms var(--ease-draw) calc(var(--m-d, 0ms) + var(--i, 0) * 160ms);
+}
+
+/* scan — a survey line sweeps down a photo and lifts the veil behind it. */
+[data-m~="scan"] {
+  position: relative;
+}
+[data-m~="scan"][data-ms]::before,
+[data-m~="scan"][data-ms]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+[data-m~="scan"][data-ms]::before {
+  background: rgb(6 24 39 / 0.62);
+  transform-origin: bottom;
+}
+[data-m~="scan"][data-ms]::after {
+  background: linear-gradient(to bottom, var(--color-sky) 0 2px, rgb(132 192 228 / 0.35) 2px, transparent 18px);
+  opacity: 0;
+}
+[data-m~="scan"][data-ms="in"]::before {
+  scale: 1 0;
+  transition: scale 1400ms var(--ease-draw) var(--m-d, 0ms);
+}
+[data-m~="scan"][data-ms="in"]::after {
+  animation: m-scan 1400ms var(--ease-draw) var(--m-d, 0ms) both;
+}
+@keyframes m-scan {
+  0% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(100%); }
+}
+
+/* slats — Domo: timber slats over a photo open in a wave (an overlay; the photo paints at once). */
+.slats {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  grid-template-columns: repeat(8, 1fr);
+  pointer-events: none;
+}
+[data-m~="slats"][data-ms] .slats {
+  display: grid;
+}
+.slats i {
+  background: var(--slat, var(--color-domo));
+  transform-origin: right;
+  box-shadow: inset -1px 0 0 rgb(220 170 70 / 0.18);
+}
+.slats i:nth-child(even) {
+  transform-origin: left;
+}
+.slats i:nth-child(2) { --i: 1; }
+.slats i:nth-child(3) { --i: 2; }
+.slats i:nth-child(4) { --i: 3; }
+.slats i:nth-child(5) { --i: 4; }
+.slats i:nth-child(6) { --i: 5; }
+.slats i:nth-child(7) { --i: 6; }
+.slats i:nth-child(8) { --i: 7; }
+[data-m~="slats"][data-ms="in"] .slats i {
+  scale: 0 1;
+  transition: scale 1000ms var(--ease-craft) calc(var(--m-d, 0ms) + var(--i, 0) * 70ms + 120ms);
+}
+
+/* assemble — Domo's stages slide in and lock together like joinery. */
+[data-m~="assemble"][data-ms="pre"] > * {
+  opacity: 0;
+  translate: 2.5rem 0;
+}
+[dir="ltr"] [data-m~="assemble"][data-ms="pre"] > * {
+  translate: -2.5rem 0;
+}
+[data-m~="assemble"][data-ms="in"] > * {
+  transition:
+    opacity 700ms var(--ease-craft) calc(var(--m-d, 0ms) + var(--i, 0) * 180ms + 250ms),
+    translate 1000ms var(--ease-craft) calc(var(--m-d, 0ms) + var(--i, 0) * 180ms + 250ms);
+}
+
+/* marquee — runs only while on screen (data-run), stops on hover and for reduced motion. */
+[data-m~="marquee"] {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.mq-row {
+  display: flex;
+  inline-size: max-content;
+}
+.mq-row > * {
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-m~="marquee"][data-run] .mq-row {
+    animation: m-marquee var(--mq-dur, 40s) linear infinite;
+    animation-play-state: paused;
   }
-  [data-rv] :is(.pc-media, .dt-media, .photo) img,
-  [data-rv].photo img {
-    scale: 1.15;
+  [data-m~="marquee"][data-run="1"] .mq-row {
+    animation-play-state: running;
   }
-  [data-rv="in"]:is(.photo:not(.bolt-crop)),
-  [data-rv="in"] :is(.pc-media, .dt-media, .photo:not(.bolt-crop)) {
-    clip-path: inset(0 0 0 0);
-    transition: clip-path 1100ms cubic-bezier(0.77, 0, 0.18, 1) var(--rv-d, 0ms);
+  [data-m~="marquee"][data-run="1"]:hover .mq-row {
+    animation-play-state: paused;
   }
-  [data-rv="in"] :is(.pc-media, .dt-media, .photo) img,
-  [data-rv="in"].photo img {
-    scale: 1;
-    transition: scale 1600ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-d, 0ms);
-  }
+}
+@keyframes m-marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes m-marquee-rtl {
+  to { transform: translateX(50%); }
+}
+[dir="rtl"] [data-m~="marquee"][data-run] .mq-row {
+  animation-name: m-marquee-rtl;
 }
