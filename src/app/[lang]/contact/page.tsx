@@ -30,7 +30,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const mapUrl = "https://maps.google.com/?q=" + encodeURIComponent("8154 Al Bilaziyah St, Al Mishael, Riyadh 14325");
   return (
     <>
-      <PageHead lang={lang} crumbs={[{ label: c.kicker[lang] }]} kicker={c.kicker[lang]} title={c.title[lang]} intro={c.intro[lang]} />
+      <PageHead lang={lang} crumbs={[{ label: c.kicker[lang] }]} kicker={c.kicker[lang]} title={c.title[lang]} intro={c.intro[lang]} image="/images/site/hero-electrical.jpg" />
       <div className="wrap grid gap-16 py-16 lg:grid-cols-[1.5fr_1fr] lg:gap-24">
         <ContactForm lang={lang} />
 

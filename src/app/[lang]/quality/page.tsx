@@ -88,7 +88,7 @@ export default async function QualityPage({ params }: PageProps<"/[lang]/quality
   const staff = (Object.keys(S) as (keyof typeof S)[]).map((id) => ({ id, label: S[id][lang] }));
   return (
     <>
-      <PageHead lang={lang} crumbs={[{ label: c.kicker[lang] }]} kicker={c.kicker[lang]} title={c.title[lang]} intro={c.intro[lang]} />
+      <PageHead lang={lang} crumbs={[{ label: c.kicker[lang] }]} kicker={c.kicker[lang]} title={c.title[lang]} intro={c.intro[lang]} image="/images/site/hero-water.jpg" />
       <div className="wrap grid gap-12 py-16 lg:grid-cols-[1fr_15rem] lg:gap-20">
         <div className="grid gap-24">
           <section id="qa" aria-labelledby="qa-h">

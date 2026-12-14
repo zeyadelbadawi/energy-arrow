@@ -46,11 +46,8 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         kicker={p.sector[lang]}
         title={p.name[lang]}
         intro={p.summary[lang]}
+        image={p.hero}
       />
-
-      <section className="wrap pt-12 md:pt-16">
-        <Photo src={p.hero} alt={p.name[lang]} ratio="21 / 9" priority sizes="100vw" />
-      </section>
 
       <div className="wrap grid gap-14 py-16 lg:grid-cols-[1fr_22rem] lg:gap-20">
         <div>

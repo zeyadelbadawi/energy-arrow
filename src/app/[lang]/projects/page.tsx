@@ -34,7 +34,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
   const divName = (slug: string) => divisions.find((d) => d.slug === slug)?.name[lang] ?? slug;
   return (
     <>
-      <PageHead lang={lang} crumbs={[{ label: copy.kicker[lang] }]} kicker={copy.kicker[lang]} title={copy.title[lang]} intro={copy.intro[lang]} />
+      <PageHead lang={lang} crumbs={[{ label: copy.kicker[lang] }]} kicker={copy.kicker[lang]} title={copy.title[lang]} intro={copy.intro[lang]} image="/images/site/hero-zulfi.jpg" />
 
       <section className="wrap section-tight" aria-labelledby="schedule-h">
         <h2 id="schedule-h" className="level level-line mb-8">{copy.schedule[lang]}</h2>

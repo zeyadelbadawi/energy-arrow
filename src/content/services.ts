@@ -297,6 +297,6 @@ export function getService(slug: string) {
 
 /** All six divisions in profile order, for indexes and navigation. */
 export const divisions = [
-  ...services.map((s) => ({ slug: s.slug, path: s.path, glyph: s.glyph, name: s.name, intro: s.intro })),
-  domoDivision,
+  ...services.map((s) => ({ slug: s.slug, path: s.path, glyph: s.glyph, name: s.name, intro: s.intro, cover: s.hero })),
+  { ...domoDivision, cover: "/images/site/hero-villa-alt.jpg" },
 ];

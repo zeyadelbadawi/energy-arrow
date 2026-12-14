@@ -29,7 +29,7 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
   const rows = [...services, { ...domoDivision, hero: "/images/site/hero-villa-alt.jpg", lead: domoDivision.intro }];
   return (
     <>
-      <PageHead lang={lang} crumbs={[{ label: copy.kicker[lang] }]} kicker={copy.kicker[lang]} title={copy.title[lang]} intro={copy.intro[lang]} />
+      <PageHead lang={lang} crumbs={[{ label: copy.kicker[lang] }]} kicker={copy.kicker[lang]} title={copy.title[lang]} intro={copy.intro[lang]} image="/images/site/hero-roads.jpg" />
       <section className="wrap section-tight">
         <ol className="division-index">
           {rows.map((s, i) => (

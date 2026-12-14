@@ -1,9 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { HomeScene } from "@/components/HomeScene";
 import { Continue } from "@/components/Continue";
 import { Glyph } from "@/components/Glyph";
-import { Photo } from "@/components/Photo";
 import { SaudiMap } from "@/components/SaudiMap";
 import { ArrowIcon, DownloadIcon, PhoneIcon } from "@/components/Icons";
 import { company, formatPhone, regions } from "@/content/company";
@@ -48,6 +48,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     { k: { ar: "الشريك الهندسي", en: "Engineering partner" }, v: company.partner[lang] },
   ];
 
+  const figures: { k: T; v: number }[] = [
+    { k: { ar: "مدينة", en: "Cities" }, v: regions.reduce((n, r) => n + r.cities.length, 0) },
+    { k: { ar: "مناطق", en: "Regions" }, v: regions.length },
+    { k: { ar: "سلاسل مطاعم", en: "Restaurant chains" }, v: chains.length },
+    { k: { ar: "أقسام", en: "Divisions" }, v: divisions.length },
+  ];
+
   return (
     <>
       <HomeScene lang={lang} />
@@ -88,42 +95,59 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             {lang === "ar" ? "جدول المشاريع الكامل" : "Full project schedule"} <ArrowIcon />
           </Link>
         </div>
-        <ol className="home-schedule mt-12">
+        <ul className="proj-bento mt-12" data-anim="stagger">
           {featured.map((p, i) => (
-            <li key={p.slug}>
-              <Link href={href(lang, `/projects/${p.slug}`)} className="home-schedule-row group">
-                <span className="hs-photo">
-                  <Photo src={p.hero} alt="" ratio="4 / 3" sizes="(min-width: 768px) 24rem, 100vw" priority={i === 0} />
+            <li key={p.slug} className={i === 0 ? "pb-lead" : undefined}>
+              <Link href={href(lang, `/projects/${p.slug}`)} className="proj-card on-dark">
+                <span className="pc-media" data-anim="media">
+                  <Image
+                    src={p.hero}
+                    alt=""
+                    fill
+                    quality={80}
+                    sizes={i === 0 ? "(min-width: 64rem) 58vw, 100vw" : "(min-width: 64rem) 40vw, 100vw"}
+                  />
                 </span>
-                <span className="hs-name">
-                  <span className="t-h3 block">{p.name[lang]}</span>
-                  <span className="mt-2 block text-[var(--color-muted)]">{p.summary[lang]}</span>
+                <span className="pc-body">
+                  <span className="pc-sector">{p.sector[lang]}</span>
+                  <span className="pc-name">{p.name[lang]}</span>
+                  {i === 0 && <span className="pc-summary">{p.summary[lang]}</span>}
+                  <span className="pc-meta">
+                    <span>{p.location[lang]}</span>
+                    {(p.endBeneficiary ?? p.client) && <span>{(p.endBeneficiary ?? p.client)![lang]}</span>}
+                  </span>
                 </span>
-                <dl className="hs-meta">
-                  <div><dt>{ui.client[lang]}</dt><dd>{p.client?.[lang] ?? "—"}</dd></div>
-                  {p.endBeneficiary && <div><dt>{ui.endBeneficiary[lang]}</dt><dd>{p.endBeneficiary[lang]}</dd></div>}
-                  <div><dt>{ui.location[lang]}</dt><dd>{p.location[lang]}</dd></div>
-                  <div><dt>{ui.sector[lang]}</dt><dd>{p.sector[lang]}</dd></div>
-                </dl>
+                <span className="pc-go" aria-hidden="true"><ArrowIcon className="size-5" /></span>
               </Link>
             </li>
           ))}
-        </ol>
-        <Link href={href(lang, "/projects/restaurant-chains")} className="chains-band group">
-          <span className="t-h3">{lang === "ar" ? "عشر سلاسل مطاعم، جاهزة للتشغيل في 16 مدينة" : "Ten restaurant chains, ready to operate in 16 cities"}</span>
-          <span className="chains-names">{chains.map((c) => c.name[lang]).join(lang === "ar" ? "، " : ", ")}</span>
-          <span className="link">{ui.viewProject[lang]} <ArrowIcon /></span>
+        </ul>
+        <Link href={href(lang, "/projects/restaurant-chains")} className="chains-band on-dark">
+          <span className="cb-head">
+            <span className="t-h3">{lang === "ar" ? "عشر سلاسل مطاعم، جاهزة للتشغيل في 16 مدينة" : "Ten restaurant chains, ready to operate in 16 cities"}</span>
+            <span className="link">{ui.viewProject[lang]} <ArrowIcon /></span>
+          </span>
+          <span className="sr-only">{chains.map((c) => c.name[lang]).join(lang === "ar" ? "، " : ", ")}</span>
+          <span className="cb-marquee" aria-hidden="true">
+            {[0, 1].map((k) => (
+              <span key={k} className="cb-track">
+                {chains.map((c) => (
+                  <span key={c.name.en} className="cb-name">{c.name[lang]}</span>
+                ))}
+              </span>
+            ))}
+          </span>
         </Link>
       </section>
 
       {/* How we deliver: a real sequence on the datum line */}
-      <section className="bg-[var(--color-wash)]" aria-labelledby="method-h">
+      <section className="method-band on-dark" aria-labelledby="method-h">
         <div className="wrap section">
           <p className="level mb-4">{lang === "ar" ? "منهجية التنفيذ" : "Delivery method"}</p>
           <h2 id="method-h" className="t-h2 max-w-[22ch]">
             {lang === "ar" ? "مسار واحد منسّق، من الفهم إلى التسليم" : "One coordinated path, from understanding to handover"}
           </h2>
-          <ol className="datum-steps mt-14">
+          <ol className="datum-steps mt-14" data-anim="steps">
             {method.map((m, i) => (
               <li key={m.t.en}>
                 <span className="ds-n tnum">{String(i + 1).padStart(2, "0")}</span>
@@ -136,21 +160,31 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* Divisions index */}
-      <section className="wrap section" aria-labelledby="div-h">
+      <section className="div-band" aria-labelledby="div-h">
+        <div className="wrap section">
         <p className="level mb-4">{lang === "ar" ? "الأقسام" : "Divisions"}</p>
         <h2 id="div-h" className="t-h2 max-w-[20ch]">{lang === "ar" ? "ستة أقسام، ومقاول واحد مسؤول" : "Six divisions, one accountable contractor"}</h2>
-        <ol className="div-index mt-12">
-          {divisions.map((d) => (
+        <ol className="div-tiles mt-12" data-anim="stagger">
+          {divisions.map((d, i) => (
             <li key={d.slug}>
-              <Link href={href(lang, d.path)} className="div-row group">
-                <Glyph kind={d.glyph} className="size-12 shrink-0" />
-                <span className="div-name">{d.name[lang]}</span>
-                <span className="div-intro">{d.intro[lang]}</span>
-                <ArrowIcon className="arrow-i size-5 shrink-0 text-[var(--color-deep)]" />
+              <Link href={href(lang, d.path)} className="div-tile">
+                <span className="dt-media" data-anim="media">
+                  <Image src={d.cover} alt="" fill quality={75} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 50vw, 100vw" />
+                </span>
+                <span className="dt-body">
+                  <span className="dt-top">
+                    <span className="dt-n tnum">{String(i + 1).padStart(2, "0")}</span>
+                    <Glyph kind={d.glyph} className="dt-glyph" />
+                  </span>
+                  <span className="dt-name">{d.name[lang]}</span>
+                  <span className="dt-intro">{d.intro[lang]}</span>
+                  <ArrowIcon className="arrow-i size-5 text-[var(--color-deep)]" />
+                </span>
               </Link>
             </li>
           ))}
         </ol>
+        </div>
       </section>
 
       {/* Map */}
@@ -161,6 +195,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <h2 id="map-h" className="t-h2">
               {lang === "ar" ? "مقرنا الرياض، ومشاريعنا في 16 مدينة و5 مناطق" : "Based in Riyadh, delivering in 16 cities across 5 regions"}
             </h2>
+            <dl className="key-figures mt-10" data-anim="figures">
+              {figures.map((f) => (
+                <div key={f.k.en}>
+                  <dt>{f.k[lang]}</dt>
+                  <dd className="tnum" data-count={f.v}>{f.v}</dd>
+                </div>
+              ))}
+            </dl>
             <dl className="mt-10 grid gap-5">
               {regions.map((r) => (
                 <div key={r.name.en} className="grid gap-1 border-b border-[var(--color-rule)] pb-4 sm:grid-cols-[9rem_1fr]">

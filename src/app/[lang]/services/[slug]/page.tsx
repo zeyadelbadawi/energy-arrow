@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHead } from "@/components/PageHead";
 import { Continue } from "@/components/Continue";
-import { Glyph } from "@/components/Glyph";
 import { LevelStaff } from "@/components/LevelStaff";
 import { Photo } from "@/components/Photo";
 import { ArrowIcon } from "@/components/Icons";
@@ -68,18 +67,22 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         kicker={L.services[lang]}
         title={s.name[lang]}
         intro={s.intro[lang]}
-        aside={<Glyph kind={s.glyph} className="ms-auto hidden size-40 text-[var(--color-navy)] md:block" />}
+        image={s.hero}
       />
 
       {/* Above the datum: the finished work */}
       <section className="wrap pt-12 md:pt-16" aria-label={lang === "ar" ? "صور من الموقع" : "Site photographs"}>
-        <div className="grid gap-4 md:grid-cols-[2fr_1fr]">
-          <Photo src={s.hero} alt={s.heroAlt[lang]} ratio="16 / 9" className="bolt-crop" priority sizes="(min-width: 768px) 66vw, 100vw" />
-          <div className="hidden gap-4 md:grid">
-            {s.gallery.slice(0, 2).map((g) => (
-              <Photo key={g.src} src={g.src} alt={g.alt[lang]} ratio="16 / 10" sizes="33vw" />
-            ))}
-          </div>
+        <div className="site-strip" data-anim="stagger">
+          {s.gallery.slice(0, 3).map((g, i) => (
+            <Photo
+              key={g.src}
+              src={g.src}
+              alt={g.alt[lang]}
+              ratio="4 / 3"
+              className={i === 0 ? "bolt-crop" : i === 2 ? "max-md:hidden" : ""}
+              sizes="(min-width: 768px) 33vw, 100vw"
+            />
+          ))}
         </div>
         <p className="t-lead measure mt-10">{s.lead[lang]}</p>
       </section>
