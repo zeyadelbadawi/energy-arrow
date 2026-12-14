@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHead } from "@/components/PageHead";
 import { Continue } from "@/components/Continue";
-import { Photo } from "@/components/Photo";
+import { Gallery } from "@/components/Gallery";
 import { getProject, projects, chains } from "@/content/projects";
 import { divisions } from "@/content/services";
 import { ui } from "@/content/ui";
@@ -53,7 +53,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
       <div className="wrap grid gap-14 py-16 lg:grid-cols-[1fr_22rem] lg:gap-20">
         <div>
           <h2 className="level level-line mb-6">{ui.scope[lang]}</h2>
-          <ul className="scope-list">
+          <ul className="scope-list" data-m="dash">
             {p.scope.map((s, k) => (
               <li key={k}>{s[lang]}</li>
             ))}
@@ -71,22 +71,16 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
           )}
 
           {p.gallery.length > 0 && (
-            <div className="mt-16 grid gap-4 sm:grid-cols-2">
-              {p.gallery.map((g, i, all) => {
-                // an odd last photo takes the full row, so the grid never ends on a gap
-                const wide = all.length % 2 === 1 && i === all.length - 1;
-                return (
-                  <Photo
-                    key={g.src}
-                    src={g.src}
-                    alt={g.alt[lang]}
-                    ratio={wide ? "21 / 9" : "4 / 3"}
-                    className={wide ? "sm:col-span-2" : undefined}
-                    sizes={wide ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 640px) 33vw, 100vw"}
-                  />
-                );
-              })}
-            </div>
+            <Gallery
+              items={p.gallery.map((g) => ({ src: g.src, alt: g.alt[lang] }))}
+              labels={{
+                open: lang === "ar" ? "تكبير الصورة" : "Enlarge photo",
+                close: lang === "ar" ? "إغلاق" : "Close",
+                prev: lang === "ar" ? "السابقة" : "Previous",
+                next: lang === "ar" ? "التالية" : "Next",
+                dialog: lang === "ar" ? "صور المشروع" : "Project photographs",
+              }}
+            />
           )}
         </div>
 

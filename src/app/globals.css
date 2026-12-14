@@ -1184,6 +1184,144 @@ a.sc-name:focus-visible {
   font-size: 0.975rem;
 }
 
+/* Service method: the steps down one rail. With motion, one step is lit at a time and the rail
+   fills as the page is read (motion/scroll.ts, kind "method"); without it, every step reads plainly. */
+.sm-steps {
+  position: relative;
+  display: grid;
+  padding-inline-start: 1.75rem;
+  border-inline-start: 2px solid var(--color-rule);
+}
+.sm-steps::after {
+  content: "";
+  display: none;
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -2px;
+  inline-size: 2px;
+  background: var(--color-deep);
+  scale: 1 var(--p, 0);
+  transform-origin: top;
+}
+.svc-method[data-live] .sm-steps::after {
+  display: block;
+}
+.sm-steps > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  row-gap: 0.2rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+.sm-steps > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(-1.75rem - 7px);
+  inset-block-start: 1.55rem;
+  inline-size: 12px;
+  block-size: 12px;
+  background: var(--color-paper);
+  border: 2px solid var(--color-deep);
+  rotate: 45deg;
+  z-index: 1;
+}
+.sm-steps .method-n {
+  grid-row: span 2;
+  margin: 0;
+  font-size: clamp(2rem, 3.2vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1;
+}
+.sm-steps .method-t,
+.sm-steps .method-b {
+  grid-column: 2;
+}
+.svc-method[data-live] [data-step],
+.svc-method[data-live] [data-step]::before {
+  transition: opacity 320ms var(--ease-precise), background-color 320ms ease, scale 320ms var(--ease-precise);
+}
+.svc-method [data-state="next"] {
+  opacity: 0.38;
+}
+.svc-method [data-state="done"] {
+  opacity: 0.75;
+}
+.svc-method [data-state="done"]::before,
+.svc-method [data-state="now"]::before {
+  background: var(--color-deep);
+}
+.svc-method [data-state="now"]::before {
+  scale: 1.3;
+}
+
+/* Step photographs: inline under each step on phones; one frame beside the steps on desktop. */
+.sm-ph {
+  position: relative;
+  display: block;
+  grid-column: 2;
+  aspect-ratio: 16 / 10;
+  margin-top: 0.75rem;
+  overflow: hidden;
+  background: var(--color-navy-2);
+}
+.sm-ph img,
+.sm-pic img {
+  object-fit: cover;
+  filter: saturate(0.9) contrast(1.03);
+}
+.sm-photos {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .sm-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .sm-ph {
+    display: none;
+  }
+  .sm-photos {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    margin-top: 0.4rem;
+    overflow: hidden;
+    background: var(--color-navy-2);
+  }
+  .sm-pic {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0);
+    transition: clip-path 760ms var(--ease-draw);
+  }
+  .sm-pic[data-state="next"] {
+    clip-path: inset(100% 0 0 0);
+  }
+  .sm-pic img {
+    transition: scale 1200ms var(--ease-precise);
+  }
+  .sm-pic[data-state="next"] img {
+    scale: 1.08;
+  }
+}
+
+/* Testing list: ticks instead of dashes. */
+.tick-list > li::before {
+  content: none;
+}
+.tick-list .tk {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.95rem;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  color: var(--color-deep);
+}
+
 .proj-card {
   display: block;
   text-decoration: none;
@@ -1293,8 +1431,12 @@ a.sc-name:focus-visible {
     grid-column: auto;
   }
 }
-.division-glyph {
-  color: var(--color-navy);
+.division-n {
+  align-self: start;
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--color-deep);
 }
 .division-row:hover .t-h3 {
   color: var(--color-deep);
@@ -2068,7 +2210,7 @@ a.sc-name:focus-visible {
 .dl-row {
   display: grid;
   grid-template-columns: auto 1fr;
-  grid-template-areas: "img img" "n glyph" "name name" "intro intro" "go go";
+  grid-template-areas: "img img" "n n" "name name" "intro intro" "go go";
   align-items: end;
   gap: 0.5rem 1rem;
   padding-bottom: 1.4rem;
@@ -2094,19 +2236,13 @@ a.sc-name:focus-visible {
 }
 .dl-n {
   grid-area: n;
+  margin-top: 0.6rem;
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--color-deep);
 }
-.dl-glyph {
-  grid-area: glyph;
-  justify-self: end;
-  inline-size: 3.6rem;
-  block-size: 3.6rem;
-  margin-top: -2.4rem;
-  padding: 0.5rem;
-  background: var(--color-paper);
-  position: relative;
+.dl-thumb {
+  display: none;
 }
 .dl-name {
   grid-area: name;
@@ -2131,8 +2267,8 @@ a.sc-name:focus-visible {
     container-type: inline-size;
   }
   .dl-row {
-    grid-template-columns: 3rem 3.4rem minmax(0, 17rem) minmax(0, 1fr) 1.5rem;
-    grid-template-areas: "n glyph name intro go";
+    grid-template-columns: 2.5rem 5.5rem minmax(0, 17rem) minmax(0, 1fr) 1.5rem;
+    grid-template-areas: "n thumb name intro go";
     align-items: center;
     gap: 1.75rem;
     padding: 1.35rem 0.5rem;
@@ -2149,13 +2285,25 @@ a.sc-name:focus-visible {
   .dl-row > :not(.pv-img) {
     margin-inline: 0;
   }
-  .dl-glyph {
-    justify-self: start;
+  .dl-n {
     margin-top: 0;
-    padding: 0;
-    inline-size: 3rem;
-    block-size: 3rem;
-    background: none;
+  }
+  .dl-thumb {
+    grid-area: thumb;
+    position: relative;
+    display: block;
+    inline-size: 5.5rem;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--color-navy-2);
+  }
+  .dl-thumb img {
+    object-fit: cover;
+    filter: saturate(0.85) contrast(1.04);
+    transition: scale 500ms var(--ease-precise);
+  }
+  .dl-row:hover .dl-thumb img {
+    scale: 1.08;
   }
   .dl-name {
     font-size: 1.4rem;
@@ -2644,20 +2792,16 @@ a.sc-name:focus-visible {
   transition: stroke-dashoffset 420ms var(--ease-precise) calc(var(--m-d, 0ms) + var(--i, 0) * 260ms + 150ms);
 }
 
-/* glyph — a division's drawing traces itself, then its fills settle in. */
-[data-m~="glyph"] svg :is(path, line, polyline, rect, circle) {
-  stroke-dasharray: 1;
+/* wipe — a photo opens from the reading side. */
+[data-m~="wipe"][data-ms="pre"] {
+  clip-path: inset(0 0 0 100%);
 }
-[data-m~="glyph"][data-ms="pre"] svg :is(path, line, polyline, rect, circle) {
-  stroke-dashoffset: 1;
+[dir="ltr"] [data-m~="wipe"][data-ms="pre"] {
+  clip-path: inset(0 100% 0 0);
 }
-[data-m~="glyph"][data-ms="pre"] svg [fill]:not([fill="none"]) {
-  fill-opacity: 0;
-}
-[data-m~="glyph"][data-ms="in"] svg :is(path, line, polyline, rect, circle) {
-  transition:
-    stroke-dashoffset 1100ms var(--ease-draw) var(--m-d, 0ms),
-    fill-opacity 500ms var(--ease-precise) calc(var(--m-d, 0ms) + 800ms);
+[data-m~="wipe"][data-ms="in"] {
+  clip-path: inset(0);
+  transition: clip-path 1000ms var(--ease-draw) var(--m-d, 0ms);
 }
 
 /* frame — an empty slot's dashed outline wipes on from its corner, waiting for a stamp. */
@@ -2783,4 +2927,261 @@ a.sc-name:focus-visible {
 }
 [dir="rtl"] [data-m~="marquee"][data-run] .mq-row {
   animation-name: m-marquee-rtl;
+}
+
+/* ruler — a section's top rules draw across from the reading start, one after another. */
+[data-m~="ruler"][data-ms] > * {
+  border-top-color: transparent;
+  box-shadow: none;
+  background:
+    linear-gradient(var(--color-navy), var(--color-navy)) top right / var(--dw) 3px no-repeat,
+    linear-gradient(var(--color-steel), var(--color-steel)) right 0 top 4px / var(--dw) 1px no-repeat;
+  background-origin: border-box;
+}
+[dir="ltr"] [data-m~="ruler"][data-ms] > * {
+  background-position: top left, left 0 top 4px;
+}
+[data-m~="ruler"][data-ms="pre"] > * {
+  --dw: 0%;
+}
+[data-m~="ruler"][data-ms="in"] > * {
+  transition: --dw var(--dur-draw) var(--ease-draw) calc(var(--m-d, 0ms) + var(--i, 0) * 140ms);
+}
+
+/* org — the chart builds from the top: board, then management, then the executive lines. */
+[data-m~="org"][data-ms="pre"] > * {
+  clip-path: inset(0 0 100% 0);
+}
+[data-m~="org"][data-ms="in"] > * {
+  clip-path: inset(0 0 -1rem 0);
+  transition: clip-path 700ms var(--ease-draw) calc(var(--m-d, 0ms) + var(--i, 0) * 260ms);
+}
+
+/* lit — words of the leadership message light up as the page scrolls (--p from scroll.ts). */
+[data-m~="lit"] .lw {
+  opacity: calc(0.22 + 0.78 * clamp(0, var(--p, 1) * var(--n) - var(--i), 1));
+}
+
+/* qa — the quality checklist ticks itself off and a progress line runs along the datum. */
+.qa-list {
+  position: relative;
+}
+.qa-list > li {
+  --k: clamp(0, var(--p, 1) * var(--n) - var(--i), 1);
+}
+.qa-list .tk {
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
+  margin-top: 0.4rem;
+  color: var(--color-deep);
+}
+.qa-list .tk path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--k));
+}
+.qa-list::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -3px;
+  inset-inline: 0;
+  block-size: 3px;
+  background: var(--color-deep);
+  scale: var(--p, 1) 1;
+  transform-origin: right;
+}
+[dir="ltr"] .qa-list::after {
+  transform-origin: left;
+}
+@media (max-width: 47.99rem) {
+  .qa-list::after {
+    display: none;
+  }
+}
+
+/* Project gallery: thumbnails open a lightbox (components/Gallery.tsx). */
+.gal-thumb {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.gal-thumb img {
+  transition: scale 700ms var(--ease-precise);
+}
+@media (hover: hover) {
+  .gal-thumb:hover img {
+    scale: 1.04;
+  }
+}
+.gal-thumb:focus-visible {
+  outline: 3px solid var(--color-deep);
+  outline-offset: 3px;
+}
+.lightbox {
+  inline-size: 100vw;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  border: 0;
+  background: rgb(6 24 39 / 0.96);
+  color: #fff;
+}
+.lightbox[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 1rem;
+}
+.lightbox::backdrop {
+  background: rgb(6 24 39 / 0.8);
+}
+.lb-fig {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  min-block-size: 0;
+}
+.lb-img {
+  position: relative;
+  min-block-size: 0;
+}
+.lb-img img {
+  object-fit: contain;
+}
+.lb-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--color-ice);
+  font-size: 0.95rem;
+}
+.lb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.lightbox .btn-outline {
+  --mc: var(--color-ice);
+  color: #fff;
+}
+::view-transition-group(lb-photo) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Projects schedule: the hovered row's photo follows the pointer (desktop with a mouse). */
+.schedule .pv-img {
+  display: none;
+}
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  [data-pv] .schedule .pv-img {
+    display: block;
+  }
+  [data-pv] .schedule tbody tr:hover .pv-img {
+    opacity: 1;
+    scale: 1;
+  }
+}
+.chains-count {
+  display: grid;
+  justify-items: end;
+  gap: 0.25rem;
+  padding-top: 0.75rem;
+  border-top: 3px solid var(--color-navy);
+  min-inline-size: 12rem;
+}
+.chains-count .tnum {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--color-deep);
+}
+.chains-count span:last-child {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+/* Domo hero: slats open and the stages lock in on first paint (CSS only, so nothing blinks). */
+@media (prefers-reduced-motion: no-preference) {
+  .slats-load {
+    display: grid;
+  }
+  .slats-load i {
+    animation: m-slat 1000ms var(--ease-craft) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 250ms);
+  }
+  .assemble-load > li {
+    animation: m-assemble 1000ms var(--ease-craft) both;
+    animation-delay: calc(var(--i, 0) * 180ms + 650ms);
+  }
+}
+@keyframes m-slat {
+  from { scale: 1 1; }
+  to { scale: 0 1; }
+}
+@keyframes m-assemble {
+  from { opacity: 0; translate: var(--from, 2.5rem) 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+[dir="ltr"] .assemble-load {
+  --from: -2.5rem;
+}
+
+/* Domo product lines: a brass line runs under the hovered line. */
+.domo-lines > li {
+  position: relative;
+}
+.domo-lines > li::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 3px;
+  background: var(--color-brass);
+  scale: 0 1;
+  transform-origin: right;
+  transition: scale 420ms var(--ease-craft);
+}
+[dir="ltr"] .domo-lines > li::after {
+  transform-origin: left;
+}
+@media (hover: hover) {
+  .domo-lines > li:hover::after {
+    scale: 1 1;
+  }
+}
+
+/* Domo work: three columns at their own speeds on desktop; a swipe row on phones. */
+.domo-work {
+  display: flex;
+  gap: 1rem;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.domo-work > li {
+  flex: none;
+  inline-size: min(78vw, 22rem);
+  scroll-snap-align: start;
+}
+@media (min-width: 48rem) {
+  .domo-work {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3.5rem 1.5rem;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+  .domo-work > li {
+    inline-size: auto;
+  }
 }

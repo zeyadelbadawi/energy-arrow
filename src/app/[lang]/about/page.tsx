@@ -119,6 +119,12 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
     { k: { ar: "ذراع التصنيع", en: "Manufacturing arm" }, v: lang === "ar" ? "مصنع دومو للأثاث والأخشاب" : "Domo Furniture & Wood factory" },
   ];
 
+  const quote = (
+    lang === "ar"
+      ? "في سهم الطاقة نبدأ بفهم احتياج العميل، ثم ننسّق الحلول الفنية وننفّذها بأمان واحتراف. هدفنا ليس إنجاز نطاق العمل فقط، بل بناء علاقة ثقة تستمر بعد التسليم."
+      : "At Energy Arrow, every project begins with understanding what the client actually needs. We then coordinate the right technical solution and deliver it safely and professionally. Our goal is not simply to complete a scope of work. It is to build a relationship of trust that continues long after handover."
+  ).split(" ");
+
   return (
     <>
       <PageHead lang={lang} crumbs={[{ label: c.kicker[lang] }]} kicker={c.kicker[lang]} title={c.title[lang]} intro={c.intro[lang]} image="/images/site/hero-about.jpg" />
@@ -129,7 +135,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
             <h2 id="overview-h" className="level level-line mb-8">{S.overview[lang]}</h2>
             <div className="grid gap-10">
               <p className="t-lead measure">{c.overview[lang]}</p>
-              <dl className="fact-sheet fact-grid">
+              <dl className="fact-sheet fact-grid" data-m="draw">
                 {facts.map((f) => (
                   <div key={f.k.en}>
                     <dt>{f.k[lang]}</dt>
@@ -142,7 +148,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
 
           <section id="solve" aria-labelledby="solve-h">
             <h2 id="solve-h" className="level level-line mb-8">{S.solve[lang]}</h2>
-            <ul className="grid gap-10 md:grid-cols-3">
+            <ul className="grid gap-10 md:grid-cols-3" data-m="ruler">
               {solve.map((s) => (
                 <li key={s.t.en} className="rule-top">
                   <h3 className="t-h3">{s.t[lang]}</h3>
@@ -152,16 +158,19 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
             </ul>
           </section>
 
-          <section id="message" aria-labelledby="message-h" className="on-dark -mx-[var(--gutter)] bg-[var(--color-navy)] px-[var(--gutter)] py-16 text-white md:py-20">
+          <section id="message" aria-labelledby="message-h" data-pin className="on-dark -mx-[var(--gutter)] bg-[var(--color-navy)] px-[var(--gutter)] py-16 text-white md:py-20">
             <h2 id="message-h" className="level mb-10">{S.message[lang]}</h2>
             <figure className="grid gap-10 md:grid-cols-[1fr_1.6fr] md:items-end">
               <Photo src="/images/site/hero-about.jpg" alt="" ratio="4 / 5" sizes="(min-width: 768px) 30vw, 100vw" />
               <div>
+                {/* The message lights up word by word as it is read (motion kind "lit"). */}
                 <blockquote className="t-h3 !font-light !leading-[1.6]">
-                  <p>
-                    {lang === "ar"
-                      ? "في سهم الطاقة نبدأ بفهم احتياج العميل، ثم ننسّق الحلول الفنية وننفّذها بأمان واحتراف. هدفنا ليس إنجاز نطاق العمل فقط، بل بناء علاقة ثقة تستمر بعد التسليم."
-                      : "At Energy Arrow, every project begins with understanding what the client actually needs. We then coordinate the right technical solution and deliver it safely and professionally. Our goal is not simply to complete a scope of work. It is to build a relationship of trust that continues long after handover."}
+                  <p data-m="lit" style={{ "--n": quote.length } as React.CSSProperties}>
+                    {quote.map((w, i) => (
+                      <span key={i} className="lw" style={{ "--i": i } as React.CSSProperties}>
+                        {w}{" "}
+                      </span>
+                    ))}
                   </p>
                 </blockquote>
                 <figcaption className="mt-8">
@@ -237,7 +246,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
                 ? "مجلس إدارة ولجنة مراجعة ومستشار قانوني، وثلاث إدارات تنفيذية تتبع المدير العام. تتبع إدارة الجودة المدير التنفيذي للمشاريع وسلاسل الإمداد."
                 : "A board of directors, an audit committee and a legal advisor, with three executive functions reporting to the General Manager. Quality Management reports to the Executive Manager of Projects & Supply Chain."}
             </p>
-            <div className="org" role="group" aria-label={lang === "ar" ? "الهيكل التنظيمي" : "Organisation chart"}>
+            <div className="org" data-m="org" role="group" aria-label={lang === "ar" ? "الهيكل التنظيمي" : "Organisation chart"}>
               <div className="org-top">
                 <div className="org-box org-strong">{org.board[lang]}</div>
                 <div className="org-box">{org.audit[lang]}</div>

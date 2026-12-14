@@ -1,4 +1,7 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHead } from "@/components/PageHead";
@@ -13,6 +16,12 @@ import { href, locales, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
+
+/** One photograph per method step: public/images/site/step-<division>-<n>.jpg */
+const stepPhoto = (slug: string, i: number) => `/images/site/step-${slug}-${i + 1}.jpg`;
+/** Pictures show only when every step of the division has one (checked at build time). */
+const hasStepPhotos = (slug: string, n: number) =>
+  Array.from({ length: n }, (_, i) => stepPhoto(slug, i)).every((src) => existsSync(join(process.cwd(), "public", src)));
 
 export function generateStaticParams() {
   return locales.flatMap((lang) => services.map((s) => ({ lang, slug: s.slug })));
@@ -58,6 +67,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
   ];
   const related = s.projects.map(getProject).filter((p) => !!p);
   const subject = `subject=project&division=${s.slug}`;
+  const photos = !!s.method && hasStepPhotos(s.slug, s.method.length);
 
   return (
     <>
@@ -73,15 +83,17 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
       {/* Above the datum: the finished work */}
       <section className="wrap pt-12 md:pt-16" aria-label={lang === "ar" ? "صور من الموقع" : "Site photographs"}>
         <div className="site-strip">
+          {/* Three frames drifting at their own speeds (desktop only). */}
           {s.gallery.slice(0, 3).map((g, i) => (
-            <Photo
-              key={g.src}
-              src={g.src}
-              alt={g.alt[lang]}
-              ratio="4 / 3"
-              className={i === 0 ? "bolt-crop" : i === 2 ? "max-md:hidden" : ""}
-              sizes="(min-width: 768px) 33vw, 100vw"
-            />
+            <div key={g.src} className={i === 2 ? "max-md:hidden" : undefined} data-m="depth" data-speed={[10, 18, 6][i]}>
+              <Photo
+                src={g.src}
+                alt={g.alt[lang]}
+                ratio="4 / 3"
+                className={i === 0 ? "bolt-crop" : ""}
+                sizes="(min-width: 768px) 33vw, 100vw"
+              />
+            </div>
           ))}
         </div>
         <p className="t-lead measure mt-10">{s.lead[lang]}</p>
@@ -98,7 +110,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         <div className="grid gap-20">
           <section id="scope" aria-labelledby="scope-h">
             <h2 id="scope-h" className="level level-line mb-6">{L.scope[lang]}</h2>
-            <ul className="scope-list">
+            <ul className="scope-list" data-m="dash">
               {s.scope.map((x, i) => (
                 <li key={i}>{x[lang]}</li>
               ))}
@@ -107,7 +119,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
 
           <section id="standards" aria-labelledby="standards-h">
             <h2 id="standards-h" className="level level-line mb-6">{L.standards[lang]}</h2>
-            <ul className="scope-list">
+            <ul className="scope-list" data-m="dash">
               {s.standards.map((x, i) => (
                 <li key={i}>{x[lang]}</li>
               ))}
@@ -128,25 +140,47 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
           </section>
 
           {s.method && (
-            <section id="method" aria-labelledby="method-h">
+            <section id="method" className="svc-method" data-m="method" aria-labelledby="method-h">
               <h2 id="method-h" className="level level-line mb-8">{L.method[lang]}</h2>
-              <ol className="method">
-                {s.method.map((m, i) => (
-                  <li key={i}>
-                    <span className="method-n tnum">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="method-t">{m.title[lang]}</span>
-                    <span className="method-b">{m.body[lang]}</span>
-                  </li>
-                ))}
-              </ol>
+              <div className={photos ? "sm-wrap" : undefined}>
+                <ol className="sm-steps" data-steps>
+                  {s.method.map((m, i) => (
+                    <li key={i} data-step>
+                      <span className="method-n tnum">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="method-t">{m.title[lang]}</span>
+                      <span className="method-b">{m.body[lang]}</span>
+                      {photos && (
+                        <span className="sm-ph">
+                          <Image src={stepPhoto(s.slug, i)} alt="" fill quality={72} sizes="90vw" />
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+                {/* Desktop: each step's photo slides up over the last one as the step is reached. */}
+                {photos && (
+                <div className="sm-photos" data-step-media aria-hidden="true">
+                  {s.method.map((m, i) => (
+                    <span key={i} className="sm-pic">
+                      <Image src={stepPhoto(s.slug, i)} alt="" fill quality={76} sizes="30rem" />
+                    </span>
+                  ))}
+                </div>
+                )}
+              </div>
             </section>
           )}
 
           <section id="testing" aria-labelledby="testing-h">
             <h2 id="testing-h" className="level level-line mb-6">{L.testing[lang]}</h2>
-            <ul className="scope-list">
+            <ul className="scope-list tick-list" data-m="tick">
               {s.testing.map((x, i) => (
-                <li key={i}>{x[lang]}</li>
+                <li key={i}>
+                  <svg className="tk" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M4 10.5l4 4 8-9" pathLength={1} fill="none" stroke="currentColor" strokeWidth="2.2" />
+                  </svg>
+                  {x[lang]}
+                </li>
               ))}
             </ul>
           </section>

@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHead } from "@/components/PageHead";
 import { Continue } from "@/components/Continue";
-import { Glyph } from "@/components/Glyph";
 import { ArrowIcon } from "@/components/Icons";
 import { Photo } from "@/components/Photo";
 import { services, domoDivision } from "@/content/services";
@@ -32,10 +31,10 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
       <PageHead lang={lang} crumbs={[{ label: copy.kicker[lang] }]} kicker={copy.kicker[lang]} title={copy.title[lang]} intro={copy.intro[lang]} image="/images/site/hero-roads.jpg" />
       <section className="wrap section-tight">
         <ol className="division-index">
-          {rows.map((s) => (
+          {rows.map((s, i) => (
             <li key={s.slug}>
               <Link href={href(lang, s.path)} className="division-row group">
-                <span className="division-glyph"><Glyph kind={s.glyph} className="size-14" /></span>
+                <span className="division-n tnum" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 <span className="division-text">
                   <span className="t-h3 block">{s.name[lang]}</span>
                   <span className="mt-2 block text-[var(--color-muted)]">{s.intro[lang]}</span>
@@ -43,7 +42,7 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
                     {copy.explore[lang]} <ArrowIcon />
                   </span>
                 </span>
-                <span className="division-photo">
+                <span className="division-photo" data-m="wipe">
                   <Photo src={s.hero} alt="" ratio="16 / 10" sizes="(min-width: 768px) 22rem, 100vw" />
                 </span>
               </Link>

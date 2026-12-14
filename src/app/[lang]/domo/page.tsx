@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Continue } from "@/components/Continue";
-import { Glyph } from "@/components/Glyph";
 import { Photo } from "@/components/Photo";
 import { ArrowIcon } from "@/components/Icons";
 import { getProject } from "@/content/projects";
@@ -67,30 +66,36 @@ export default async function DomoPage({ params }: PageProps<"/[lang]/domo">) {
                 <Link href={href(lang, "/contact?subject=domo")} className="btn btn-primary domo-btn">{lang === "ar" ? "اطلب عرض سعر من دومو" : "Request a Domo quotation"}<span className="btn-i" aria-hidden="true"><ArrowIcon /></span></Link>
                 <a href="#work" className="btn btn-outline">{lang === "ar" ? "شاهد أعمال دومو" : "See Domo’s work"}</a>
               </div>
-              <ol className="domo-stages mt-12" aria-label={lang === "ar" ? "مراحل العمل في دومو" : "How Domo works"}>
+              <ol className="domo-stages assemble-load mt-12" aria-label={lang === "ar" ? "مراحل العمل في دومو" : "How Domo works"}>
                 {stages.map((st, i) => (
-                  <li key={st.en}>
+                  <li key={st.en} style={{ "--i": i } as React.CSSProperties}>
                     <span className="ds-i tnum" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                     {st[lang]}
                   </li>
                 ))}
               </ol>
             </div>
-            <Photo src="/images/site/hero-domo-portrait.jpg" alt={lang === "ar" ? "جناح فندقي بتكسية من خشب الجوز ومشربية خشبية" : "Hotel suite with walnut panelling and a timber mashrabiya screen"} ratio="1 / 1" priority sizes="(min-width: 768px) 40vw, 100vw" />
+            {/* Timber slats open over the photo once, on first paint (CSS only). */}
+            <div className="relative">
+              <Photo src="/images/site/hero-domo-portrait.jpg" alt={lang === "ar" ? "جناح فندقي بتكسية من خشب الجوز ومشربية خشبية" : "Hotel suite with walnut panelling and a timber mashrabiya screen"} ratio="1 / 1" priority sizes="(min-width: 768px) 40vw, 100vw" />
+              <span className="slats slats-load" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <i key={i} />)}</span>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="wrap section">
         <div className="grid gap-12 md:grid-cols-[1fr_1.3fr] md:items-center">
-          <Photo
-            src="/images/site/hero-villa-alt.jpg"
-            alt={lang === "ar" ? "غرفة طعام بتكسية جدران من شرائح الجوز وطاولة وخزائن خشبية" : "Dining room with walnut slat panelling, a timber table and sideboards"}
-            ratio="4 / 5"
-            sizes="(min-width: 768px) 40vw, 100vw"
-          />
+          <div className="relative" data-m="slats">
+            <Photo
+              src="/images/site/hero-villa-alt.jpg"
+              alt={lang === "ar" ? "غرفة طعام بتكسية جدران من شرائح الجوز وطاولة وخزائن خشبية" : "Dining room with walnut slat panelling, a timber table and sideboards"}
+              ratio="4 / 5"
+              sizes="(min-width: 768px) 40vw, 100vw"
+            />
+            <span className="slats" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <i key={i} />)}</span>
+          </div>
           <div>
-            <Glyph kind="joinery" className="mb-6 size-14 text-[var(--color-domo)]" />
             <p className="t-lead">{c.intro[lang]}</p>
             <dl className="mt-10 grid gap-8 sm:grid-cols-2">
               <div>
@@ -109,7 +114,7 @@ export default async function DomoPage({ params }: PageProps<"/[lang]/domo">) {
       <section className="bg-[var(--color-wash)]" aria-labelledby="lines-h">
         <div className="wrap section-tight">
           <h2 id="lines-h" className="level level-line mb-10">{lang === "ar" ? "خطوط الإنتاج والخدمات" : "Product and service lines"}</h2>
-          <ul className="grid gap-px border border-[var(--color-rule)] bg-[var(--color-rule)] sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="domo-lines grid gap-px border border-[var(--color-rule)] bg-[var(--color-rule)] sm:grid-cols-2 lg:grid-cols-4">
             {lines.map((l) => (
               <li key={l.t.en} className="bg-white p-6">
                 <h3 className="font-medium">{l.t[lang]}</h3>
@@ -127,7 +132,7 @@ export default async function DomoPage({ params }: PageProps<"/[lang]/domo">) {
 
       <section id="work" className="wrap section" aria-labelledby="work-h">
         <h2 id="work-h" className="t-h2 mb-12">{lang === "ar" ? "من أعمال دومو" : "Work by Domo"}</h2>
-        <ul className="grid gap-x-6 gap-y-14 md:grid-cols-3">
+        <ul className="domo-work" data-m="cols">
           {work.map((p) => (
             <li key={p.slug}>
               <Link href={href(lang, `/projects/${p.slug}`)} className="proj-card group">

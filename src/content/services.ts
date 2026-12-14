@@ -227,6 +227,13 @@ export const services: Service[] = [
       { ar: "اشتراطات البلدية والدفاع المدني", en: "Municipal and Civil Defense requirements" },
       { ar: "دليل هوية العلامة التجارية للعميل", en: "The client’s brand guidelines" },
     ],
+    method: [
+      { title: { ar: "الأساسات", en: "Foundations" }, body: { ar: "حفر وصبّ القواعد والميدات بعد اعتماد المخططات.", en: "Footings and ground beams cast to approved drawings." } },
+      { title: { ar: "الهيكل", en: "Structure" }, body: { ar: "الأعمدة والبلاطات والجدران الحاملة.", en: "Columns, slabs and load-bearing walls." } },
+      { title: { ar: "الغلاف", en: "Envelope" }, body: { ar: "الجدران والعزل والواجهات الزجاجية والسقف.", en: "Walls, insulation, glazing and roof." } },
+      { title: { ar: "الخدمات", en: "Services" }, body: { ar: "تمديدات الكهرباء والتكييف والسباكة وإطفاء الحريق.", en: "Power, HVAC, plumbing and fire protection runs." } },
+      { title: { ar: "التشطيب", en: "Finishes" }, body: { ar: "الديكور والأرضيات وواجهة العلامة، ثم الاستلام.", en: "Interiors, floors and the brand façade, then acceptance." } },
+    ],
     testing: [
       { ar: "اختبار الأنظمة الكهروميكانيكية قبل التسليم", en: "MEP systems tested before handover" },
       { ar: "قائمة ملاحظات واستلام موقّعة مع العميل", en: "Snag list and signed acceptance with the client" },
@@ -263,6 +270,13 @@ export const services: Service[] = [
     standards: [
       { ar: "متطلبات التشغيل والسلامة الغذائية لدى العميل", en: "The client’s operational and food-safety requirements" },
       { ar: "اشتراطات المدن الصناعية والجهات المختصة", en: "Industrial-city and authority requirements" },
+    ],
+    method: [
+      { title: { ar: "القواعد", en: "Bases" }, body: { ar: "البلاطة الأرضية وقواعد المعدات بالمناسيب المطلوبة.", en: "Floor slab and equipment plinths to required levels." } },
+      { title: { ar: "الهيكل", en: "Frame" }, body: { ar: "الهيكل الإنشائي بفتحات تخدم مسار الإنتاج.", en: "Structural frame with spans that serve the production flow." } },
+      { title: { ar: "الغلاف", en: "Envelope" }, body: { ar: "تغليف الجدران والسقف بعزل يناسب التشغيل.", en: "Wall and roof cladding insulated for operation." } },
+      { title: { ar: "التجهيز", en: "Fit-out" }, body: { ar: "تشطيبات صحية ومسارات خدمات وتركيب المعدات.", en: "Hygienic finishes, service routes and equipment installed." } },
+      { title: { ar: "التشغيل", en: "Start-up" }, body: { ar: "اختبار المرافق والتسليم لبدء الإنتاج.", en: "Utilities tested and handed over for production." } },
     ],
     testing: [
       { ar: "فحص التشطيبات وفق متطلبات النظافة", en: "Finishes inspected against hygiene requirements" },

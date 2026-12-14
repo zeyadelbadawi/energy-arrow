@@ -121,10 +121,14 @@ export async function initScroll(root: HTMLElement): Promise<Cleanup> {
         /* Delivery method: one active step at a time; the datum rail fills with the scroll. */
         q("[data-m~='method']").forEach((sec) => {
           const steps = Array.from(sec.querySelectorAll<HTMLElement>("[data-step]"));
+          // Optional pictures that follow the steps (service pages): same index, same state.
+          const media = Array.from(sec.querySelectorAll<HTMLElement>("[data-step-media] > *"));
           const n = steps.length;
           const setActive = (p: number) => {
             const a = Math.min(n - 1, Math.floor(p * n));
-            steps.forEach((s, i) => (s.dataset.state = i < a ? "done" : i === a ? "now" : "next"));
+            const state = (i: number) => (i < a ? "done" : i === a ? "now" : "next");
+            steps.forEach((s, i) => (s.dataset.state = state(i)));
+            media.forEach((m, i) => (m.dataset.state = state(i)));
           };
           sec.dataset.live = "";
           gsap.set(sec, { "--p": 0 });
@@ -146,7 +150,7 @@ export async function initScroll(root: HTMLElement): Promise<Cleanup> {
           });
           undo.push(() => {
             delete sec.dataset.live;
-            steps.forEach((s) => delete s.dataset.state);
+            [...steps, ...media].forEach((s) => delete s.dataset.state);
           });
         });
 

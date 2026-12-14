@@ -19,7 +19,7 @@ import { usePathname } from "next/navigation";
  *    stays focusable and readable to assistive tech throughout.
  */
 
-const ONCE = ["draw", "mask", "tick", "slats", "scan", "org", "fade", "dash", "glyph", "frame", "assemble", "rows", "ruler"];
+const ONCE = ["draw", "mask", "tick", "slats", "scan", "org", "fade", "dash", "wipe", "frame", "assemble", "rows", "ruler"];
 const ONCE_SEL = ONCE.map((k) => `[data-m~="${k}"]`).join(",");
 const SCROLL_SEL =
   "[data-m~='stack'],[data-m~='lit'],[data-m~='track'],[data-m~='method'],[data-m~='depth'],[data-m~='cols'],[data-m~='qa'],[data-count],[data-m~='map'],.ph-media";

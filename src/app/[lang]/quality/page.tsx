@@ -94,9 +94,13 @@ export default async function QualityPage({ params }: PageProps<"/[lang]/quality
         <div className="grid gap-24">
           <section id="qa" aria-labelledby="qa-h">
             <h2 id="qa-h" className="level level-line mb-8">{S.qa[lang]}</h2>
-            <ol className="method method-4">
+            {/* A checklist that ticks itself off as it is read (motion kind "qa"). */}
+            <ol className="method method-4 qa-list" data-m="qa" data-n={qa.length} style={{ "--n": qa.length } as React.CSSProperties}>
               {qa.map((m, i) => (
-                <li key={m.t.en}>
+                <li key={m.t.en} style={{ "--i": i } as React.CSSProperties}>
+                  <svg className="tk" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M4 10.5l4 4 8-9" pathLength={1} fill="none" stroke="currentColor" strokeWidth="2.2" />
+                  </svg>
                   <span className="method-n tnum">{String(i + 1).padStart(2, "0")}</span>
                   <span className="method-t">{m.t[lang]}</span>
                   <span className="method-b">{m.b[lang]}</span>
@@ -112,7 +116,7 @@ export default async function QualityPage({ params }: PageProps<"/[lang]/quality
 
           <section id="hse" aria-labelledby="hse-h">
             <h2 id="hse-h" className="level level-line mb-4">{S.hse[lang]}</h2>
-            <p className="t-h3 mb-10">{lang === "ar" ? "كل عامل يعود إلى بيته سالمًا." : "Every worker goes home safe."}</p>
+            <p className="t-h3 mb-10" data-m="mask">{lang === "ar" ? "كل عامل يعود إلى بيته سالمًا." : "Every worker goes home safe."}</p>
             <ul className="grid gap-px border border-[var(--color-rule)] bg-[var(--color-rule)] sm:grid-cols-2">
               {hse.map((h) => (
                 <li key={h.t.en} className="bg-white p-6">
@@ -130,7 +134,7 @@ export default async function QualityPage({ params }: PageProps<"/[lang]/quality
                 ? "يدعم نهجنا مستهدفات رؤية المملكة 2030: بناء القدرات المحلية، والتنفيذ المسؤول، والحوكمة السليمة."
                 : "Our approach supports the goals of Saudi Vision 2030: local capability, responsible construction and sound governance."}
             </p>
-            <div className="grid gap-10 md:grid-cols-3">
+            <div className="grid gap-10 md:grid-cols-3" data-m="ruler">
               {esg.map((e) => (
                 <div key={e.t.en} className="rule-top">
                   <h3 className="t-h3">{e.t[lang]}</h3>
@@ -146,7 +150,7 @@ export default async function QualityPage({ params }: PageProps<"/[lang]/quality
 
           <section id="credentials" aria-labelledby="credentials-h">
             <h2 id="credentials-h" className="level level-line mb-8">{S.credentials[lang]}</h2>
-            <ul className="grid gap-4 sm:grid-cols-3">
+            <ul className="grid gap-4 sm:grid-cols-3" data-m="frame">
               {credentialSlots.map((s) => (
                 <li key={s.name.en} className="cred-slot">
                   <span className="font-medium">{s.name[lang]}</span>

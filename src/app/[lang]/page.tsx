@@ -3,7 +3,6 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { HomeScene } from "@/components/HomeScene";
 import { Continue } from "@/components/Continue";
-import { Glyph } from "@/components/Glyph";
 import { SaudiMap } from "@/components/SaudiMap";
 import { ArrowIcon, DownloadIcon, PhoneIcon } from "@/components/Icons";
 import { company, formatPhone, regions } from "@/content/company";
@@ -188,7 +187,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   <Image src={d.cover} alt="" fill quality={70} sizes="(hover: hover) and (pointer: fine) 22rem, (min-width: 40rem) 50vw, 100vw" />
                 </span>
                 <span className="dl-n tnum">{String(i + 1).padStart(2, "0")}</span>
-                <Glyph kind={d.glyph} className="dl-glyph" />
+                <span className="dl-thumb" aria-hidden="true">
+                  <Image src={d.cover} alt="" fill quality={70} sizes="5.5rem" />
+                </span>
                 <span className="dl-name">{d.name[lang]}</span>
                 <span className="dl-intro">{d.intro[lang]}</span>
                 <ArrowIcon className="arrow-i dl-go size-5" />

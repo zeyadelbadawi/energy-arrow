@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHead } from "@/components/PageHead";
@@ -41,7 +42,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
     <>
       <PageHead lang={lang} crumbs={[{ label: copy.kicker[lang] }]} kicker={copy.kicker[lang]} title={copy.title[lang]} intro={copy.intro[lang]} image="/images/site/hero-zulfi.jpg" />
 
-      <section className="wrap section-tight" aria-labelledby="schedule-h">
+      <section className="wrap section-tight relative" aria-labelledby="schedule-h" data-preview>
         <h2 id="schedule-h" className="level level-line mb-8">{copy.schedule[lang]}</h2>
         <ol className="sched-cards sm:hidden">
           {projects.map((p, i) => (
@@ -67,7 +68,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
           ))}
         </ol>
         <div className="max-sm:hidden overflow-x-auto" role="region" aria-label={scrollLabel(copy.schedule[lang], lang)} tabIndex={0}>
-          <table className="schedule min-w-[44rem]">
+          <table className="schedule min-w-[44rem]" data-m="rows">
             <thead>
               <tr>
                 <th scope="col">{copy.project[lang]}</th>
@@ -84,6 +85,9 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
                     <Link href={href(lang, `/projects/${p.slug}`)} className="link">
                       {p.name[lang]}
                     </Link>
+                    <span className="pv-img" aria-hidden="true">
+                      <Image src={p.hero} alt="" fill quality={70} sizes="21rem" />
+                    </span>
                   </td>
                   <td>{p.location[lang]}</td>
                   <td>{p.sector[lang]}</td>
@@ -124,7 +128,13 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
 
       <section className="bg-[var(--color-wash)]" aria-labelledby="chains-h">
         <div className="wrap section-tight">
-          <h2 id="chains-h" className="t-h2 max-w-[24ch]">{copy.chainsH[lang]}</h2>
+          <div className="flex flex-wrap items-end justify-between gap-8">
+            <h2 id="chains-h" className="t-h2 max-w-[24ch]">{copy.chainsH[lang]}</h2>
+            <p className="chains-count" aria-hidden="true">
+              <span className="tnum" data-count={chains.length}>{chains.length}</span>
+              <span>{lang === "ar" ? "سلاسل في 16 مدينة" : "chains in 16 cities"}</span>
+            </p>
+          </div>
           <ul className="sched-cards mt-10 sm:hidden">
             {chains.map((c) => (
               <li key={c.name.en} className="sched-card">
@@ -137,7 +147,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
             ))}
           </ul>
           <div className="mt-10 max-sm:hidden overflow-x-auto" role="region" aria-label={scrollLabel(copy.chainsH[lang], lang)} tabIndex={0}>
-            <table className="schedule min-w-[36rem]">
+            <table className="schedule min-w-[36rem]" data-m="rows">
               <thead>
                 <tr>
                   <th scope="col">{copy.chain[lang]}</th>
